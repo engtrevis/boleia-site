@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controle de frota pequena grátis: fretes, diesel e sobra por caminhão | Boleia</title><meta name="description" content="Para o dono de poucos caminhões: cada motorista anota no celular dele, manda o fechamento do mês e você vê fretes, gastos, diesel e quanto sobrou por caminhão. Grátis, sem instalar nada."><link rel="canonical" href="https://engtrevis.github.io/boleia-site/para-frotas/">
+<meta name="theme-color" content="#171B22"><link rel="icon" href="../app/icone-192.png"><link rel="stylesheet" href="../site.css"><meta property="og:title" content="Quanto cada caminhão deixou no mês?"><meta property="og:description" content="Para o dono de poucos caminhões: cada motorista anota no celular dele, manda o fechamento do mês e você vê fretes, gastos, diesel e quanto sobrou por caminhão. Grátis, sem instalar nada."><meta property="og:image" content="https://engtrevis.github.io/boleia-site/img/compartilhar.png"></head>
+<body class="pagina"><header class="topo"><div class="envolve"><a class="marca" href="../"><img src="../app/icone-192.png" alt="" width="44" height="44">Boleia</a><nav aria-label="Calculadoras"><a href="../calculadora-de-frete/">Frete</a><a href="../custo-por-km-caminhao/">Custo por km</a><a href="../calculadora-de-estadia/">Estadia</a><a href="../mei-caminhoneiro/">MEI</a><a href="../para-frotas/">Frotas</a></nav></div></header><main><section class="heroi"><div class="envolve estreito" style="display:block">
+<h1>Quanto cada caminhão deixou no mês?</h1>
+<p class="sub">Para quem tem de 2 a 20 caminhões. O motorista anota na estrada, você confere aqui. De graça e sem instalar nada.</p>
+</div></section><section class="texto"><div class="envolve estreito"><ol class="passos-num">
+<li><strong>O motorista usa o Boleia</strong> no celular dele: fotografa os recibos e anota os fretes.</li>
+<li><strong>No fim do mês</strong>, ele abre o Caderno, toca em <strong>Mandar o fechamento</strong> e envia o arquivo para você no WhatsApp.</li>
+<li><strong>Você abre os arquivos aqui embaixo</strong> e vê tudo junto, por caminhão.</li>
+</ol>
+<div class="painel-frota" id="painel">
+<button type="button" class="btn btn-placa" id="fr-escolher">Abrir os fechamentos</button>
+<input type="file" id="fr-arq" accept=".csv,text/csv" multiple hidden>
+<p id="fr-aviso" aria-live="polite">Pode escolher vários arquivos de uma vez. Eles ficam só neste aparelho: nada é enviado para a internet.</p>
+<div id="fr-resultado" hidden>
+<label for="fr-mes">Mês</label> <select id="fr-mes"></select>
+<p class="fr-sobra"><span>Sobrou na frota</span><b id="fr-total"></b></p>
+<p class="fr-somas">Fretes <b id="fr-fretes"></b> · Gastos <b id="fr-gastos"></b> · Sem nota <b id="fr-semnota"></b></p>
+<ul id="fr-lista"></ul>
+<div class="botoes"><button type="button" class="btn btn-claro" id="fr-planilha">Baixar planilha</button><button type="button" class="btn btn-claro" id="fr-imprimir">Imprimir</button></div>
+</div></div>
+<h2>O que você passa a saber</h2>
+<ul class="lista-check">
+<li>Qual caminhão está dando lucro e qual está dando prejuízo.</li>
+<li>Quanto foi de diesel e quanto cada caminhão gasta por km.</li>
+<li>Quanto dinheiro saiu sem nota.</li>
+</ul>
+<h2>O que ele ainda não faz</h2>
+<p>Não rastreia caminhão e não mostra os dados em tempo real. É o fechamento do mês, sem mensalidade. Para receber o arquivo certo, peça ao motorista para preencher o nome e a placa na aba Caminhão.</p>
+<div class="botoes"><a class="btn btn-claro" href="../app/">Abrir o Boleia do motorista</a></div>
+
+</div></section></main><footer><div class="envolve"><span><strong>Boleia</strong></span><span><a href="../direitos-do-caminhoneiro/">Seus direitos</a></span><span><a href="../para-frotas/">Para frotas</a></span><span><a href="../app/">Abrir o app</a></span><span><a href="../privacidade.html">Privacidade</a></span><span><a href="../apagar-conta/">Apagar conta</a></span><span><a href="mailto:eng.trevis@gmail.com">eng.trevis@gmail.com</a></span></div></footer><script src="../frota.js"></script></body></html>

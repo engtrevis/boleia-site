@@ -2,8 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-fOaoYw6yFPhwHud8ii70lwasZLQY31dMRYp0ff1REi8='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1D4ED8">
+<meta name="theme-color" content="#171B22">
 <meta name="color-scheme" content="light">
 <title>Boleia: caderno do caminhoneiro MEI</title>
 <meta name="description" content="Fretes, gastos, foto do recibo, boleto do MEI e Imposto de Renda do caminhoneiro. Grátis e funciona sem internet.">
@@ -13,11 +14,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Boleia">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
-  --fundo:#F8FAFC; --cartao:#FFFFFF; --borda:#CBD5E1; --borda-forte:#64748B;
+  --asfalto:#171B22; --asfalto2:#2A303B; --faixa:#FFC400; --barra:0px; --fundo:#ECEFF3; --cartao:#FFFFFF; --borda:#CBD5E1; --borda-forte:#64748B;
   --texto:#0F172A; --texto2:#334155; --texto3:#475569;
   --verde:#15803D; --verde-fundo:#DCFCE7;
   --vermelho:#B91C1C; --vermelho-fundo:#FEE2E2;
@@ -40,37 +41,73 @@ strong{font-weight:800}
 a{color:var(--azul)}
 :focus-visible{outline:4px solid var(--ambar);outline-offset:3px}
 
-/* ---------- Topo ---------- */
-.topo{background:#fff;border-bottom:2px solid var(--borda);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}
-.topo-linha{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+/* ---------- Topo: asfalto com a faixa amarela da pista ---------- */
+.topo{background:var(--asfalto);color:#fff;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 14px;position:relative}
+.topo::after,.faixa::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(90deg,var(--faixa) 0 34px,transparent 34px 54px)}
+.topo-linha{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .marca{display:flex;align-items:center;gap:10px;min-width:0}
-.marca-icone{font-size:40px;line-height:1}
-.marca strong{display:block;font-size:22px;line-height:1.15}
-.marca small{display:block;font-size:17px;color:var(--texto3);font-weight:600}
-.ano-escolha{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px}
+.marca-icone{display:block;width:44px;height:44px;border-radius:11px;flex:none}
+.marca strong{display:block;font-size:25px;line-height:1.05;letter-spacing:-.02em}
+.marca small{display:block;font-size:16px;line-height:1.2;color:#D5DAE2;font-weight:600}
+.ano-escolha{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;flex:none}
 select{
   font:inherit;font-size:22px;font-weight:800;color:var(--texto);background:#fff;
   min-height:58px;padding:6px 12px;border:3px solid var(--azul);border-radius:12px;max-width:100%;
 }
+.topo select{background:var(--asfalto2);color:#fff;border:2px solid #7C8797;min-height:48px;font-size:20px;padding:4px 8px}
+@media (max-width:360px){.marca small{display:none}}
 
-/* ---------- Abas ---------- */
-.abas{position:sticky;top:0;z-index:30;background:var(--fundo);border-bottom:2px solid var(--borda);padding:8px 8px;padding-top:calc(8px + env(safe-area-inset-top,0px))}
-.abas-dentro{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+/* ---------- Abas: embaixo no celular (perto do polegar), no alto no computador ---------- */
+.ic{width:1em;height:1em;display:block}
+.abas{position:sticky;top:0;z-index:30;background:var(--asfalto);padding:8px}
+.abas-dentro{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .aba-btn{
-  min-height:74px;border:2px solid var(--azul);background:#fff;color:var(--azul);border-radius:14px;
-  font:inherit;font-weight:800;font-size:clamp(14px,3.7vw,19px);line-height:1.1;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 2px;cursor:pointer;
+  --tinta:var(--asfalto);min-width:0;min-height:66px;border:0;background:none;color:#fff;border-radius:12px;
+  font:inherit;font-weight:700;font-size:clamp(12.5px,3.65vw,19px);letter-spacing:-.02em;line-height:1.1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:4px 0;cursor:pointer;
 }
-.aba-btn .ico{font-size:28px;line-height:1}
-.aba-btn[aria-selected="true"]{background:var(--azul);color:#fff}
+.aba-btn .ico{font-size:29px;line-height:1}
+.aba-btn[aria-selected="true"]{--tinta:var(--faixa);background:var(--faixa);color:#171B22;font-weight:800}
+@media (max-width:719px){
+  :root{--barra:calc(78px + env(safe-area-inset-bottom,0px))}
+  .abas{position:fixed;top:auto;bottom:0;left:0;right:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+  /* com o teclado aberto, a barra sai da frente do que está sendo digitado */
+  body:has(main input:not([type=checkbox]):focus) .abas{visibility:hidden}
+}
 
 /* ---------- Estrutura ---------- */
-main{max-width:960px;margin:0 auto;padding:18px 14px 80px}
+main{max-width:960px;margin:0 auto;padding:16px 14px calc(40px + var(--barra))}
 .aba[hidden]{display:none}
 [hidden]{display:none !important}
 .titulo-aba{font-size:30px;line-height:1.2;margin:6px 0 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.titulo-aba.saudacao{display:block;font-size:30px}
-.titulo-aba.saudacao small{display:block;font-size:20px;font-weight:600;color:var(--texto3);margin-top:4px}
+.titulo-aba.saudacao{display:block;font-size:27px;margin:2px 0 12px}
+.titulo-aba.saudacao small{display:block;font-size:18px;font-weight:600;color:var(--texto3);margin-top:2px}
+.selo-nuvem{margin:0 0 14px}
+
+/* ---------- Painel do mês: o número que o motorista quer ver ---------- */
+.painel{background:var(--asfalto);color:#fff;border-radius:18px;padding:12px 14px 18px;margin-bottom:16px;position:relative;overflow:hidden}
+.painel h2{font-size:20px;margin:0;color:#fff;text-align:center;line-height:1.2}
+.painel-mes{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;gap:6px}
+.painel-seta{min-height:52px;border:0;border-radius:12px;background:var(--asfalto2);color:#fff;font:inherit;font-size:22px;cursor:pointer}
+.painel-sobra{text-align:center;margin:8px 0 12px}
+.painel-sobra span{display:block;font-size:19px;font-weight:700;color:#D5DAE2}
+.painel-sobra b{display:block;font-size:clamp(36px,11.5vw,56px);line-height:1.08;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--faixa);overflow-wrap:anywhere}
+.painel-sobra.ruim b{color:#FF9C94}
+.painel-contas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.painel-contas div{background:var(--asfalto2);border-radius:12px;padding:8px 12px;min-width:0}
+.painel-contas span{display:block;font-size:17px;font-weight:600;color:#D5DAE2}
+.painel-contas b{display:block;white-space:nowrap;font-size:clamp(16px,4.9vw,25px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.painel-contas .entrou span::before{content:"+ ";color:#6EE79A;font-weight:900}
+.painel-contas .saiu span::before{content:"− ";color:#FF9C94;font-weight:900}
+.painel .btn-link{display:block;width:100%;color:#fff;margin-top:8px}
+
+.lista-datas{list-style:none;margin:0 0 10px;padding:0}
+.lista-datas li{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--borda)}
+.lista-datas li:first-child{border-top:0;padding-top:0}
+.lista-datas strong,.lista-datas .ajuda{display:block}
+.lista-datas a{display:inline-block;padding:8px 0;font-weight:700}
+.folhinha{flex:none;width:62px;height:66px;border-radius:10px;background:var(--asfalto);color:#fff;text-align:center;font-weight:700;font-size:17px;line-height:1.2;border-top:8px solid var(--faixa)}
+.folhinha b{display:block;font-size:27px;line-height:1.1}
 .bv-item{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:2px dashed var(--borda)}
 .bv-item:last-of-type{border-bottom:none}
 .bv-item>span{font-size:34px;line-height:1;flex:none;width:42px;text-align:center}
@@ -83,7 +120,7 @@ main{max-width:960px;margin:0 auto;padding:18px 14px 80px}
 .chip-ano{font-size:19px;font-weight:800;background:var(--azul-fundo);color:var(--azul);border:2px solid var(--azul);border-radius:999px;padding:2px 14px}
 h2{font-size:26px;line-height:1.25;margin:0 0 12px}
 h3{font-size:23px;line-height:1.25;margin:0 0 8px}
-.cartao{background:var(--cartao);border:2px solid var(--borda);border-radius:16px;padding:20px 18px;margin-bottom:22px}
+.cartao{background:var(--cartao);border:1px solid var(--borda);border-radius:16px;padding:20px 18px;margin-bottom:18px}
 .ajuda{font-size:19px;color:var(--texto3)}
 .grade-2{display:grid;grid-template-columns:1fr;gap:0 16px}
 @media (min-width:640px){.grade-2{grid-template-columns:1fr 1fr}}
@@ -110,10 +147,15 @@ h3{font-size:23px;line-height:1.25;margin:0 0 8px}
 #m-tit:focus{outline:none}
 
 /* Os dois botões principais imitam placas de estrada */
-.acoes-topo{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:24px}
-@media (min-width:720px){.acoes-topo{grid-template-columns:1fr 1fr}}
+.acoes-topo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.acoes-topo .inteiro,.acoes-topo .acao-foto{grid-column:1/-1}
+.acoes-topo .placa-verde,.acoes-topo .placa-vermelha{flex-direction:column;gap:2px;font-size:clamp(20px,5.6vw,25px);padding:12px 8px}
+.btn-placa .ic{font-size:46px}
+.atalhos-inicio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;grid-column:1/-1}
+.atalho-inicio{min-height:96px;border:2px solid var(--borda-forte);border-radius:16px;background:#fff;color:var(--texto);font:inherit;font-size:19px;font-weight:800;line-height:1.2;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 8px;--tinta:#fff}
+.atalho-inicio .ic{font-size:34px;color:var(--azul)}
 .btn-placa{
-  min-height:110px;font-size:25px;border-radius:18px;border:none;padding:16px 20px;
+  min-height:104px;font-size:25px;border-radius:18px;border:none;padding:16px 20px;
   box-shadow:inset 0 0 0 6px var(--cor-placa),inset 0 0 0 10px #fff,0 5px 0 rgba(15,23,42,.35);
   background:var(--cor-placa);color:#fff;
 }
@@ -121,13 +163,12 @@ h3{font-size:23px;line-height:1.25;margin:0 0 8px}
 .btn-placa .sinal{font-size:44px;line-height:1;font-weight:900}
 .placa-verde{--cor-placa:var(--verde)}
 .placa-vermelha{--cor-placa:var(--vermelho)}
-.placa-azul{--cor-placa:var(--azul);min-height:124px}
+.placa-azul{--cor-placa:var(--azul)}
 .placa-ambar{--cor-placa:#FBBF24;color:#0F172A;box-shadow:inset 0 0 0 6px var(--cor-placa),inset 0 0 0 10px #0F172A,0 5px 0 rgba(15,23,42,.35)}
 .placa-ambar:active{box-shadow:inset 0 0 0 6px var(--cor-placa),inset 0 0 0 10px #0F172A,0 2px 0 rgba(15,23,42,.35)}
 .placa-ambar small{opacity:1}
 .btn-placa small{display:block;font-size:18px;font-weight:700;text-transform:none;letter-spacing:0;margin-top:4px;opacity:.95}
 .acao-foto{display:flex;flex-direction:column;gap:6px}
-@media (min-width:720px){.acao-foto{grid-column:1/-1}}
 .btn-link{background:none;border:none;font:inherit;font-size:20px;font-weight:700;color:var(--azul);text-decoration:underline;min-height:52px;cursor:pointer;padding:6px}
 .foto-botao{display:block;width:100%;background:none;border:none;padding:0;margin:0 0 14px;cursor:pointer;font:inherit;color:var(--azul);font-weight:800;font-size:18px}
 .foto-recibo{display:block;max-width:100%;max-height:28vh;margin:0 auto 8px;border:2px solid var(--borda-forte);border-radius:12px;object-fit:contain;background:#0F172A}
@@ -392,8 +433,8 @@ input::placeholder{color:#64748B;opacity:1}
 
 /* ---------- Aviso flutuante ---------- */
 .toast{
-  position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:200;
-  transform:translate(-50%,180%);transition:transform .25s ease;
+  position:fixed;left:50%;bottom:calc(18px + var(--barra));z-index:200;
+  transform:translate(-50%,calc(100% + 40px + var(--barra)));transition:transform .25s ease;
   background:var(--texto);color:#fff;padding:16px 22px;border-radius:14px;font-size:20px;font-weight:800;
   max-width:92vw;width:max-content;text-align:center;box-shadow:0 8px 24px rgba(15,23,42,.35);
 }
@@ -428,8 +469,8 @@ input::placeholder{color:#64748B;opacity:1}
   <header class="topo">
     <div class="topo-linha">
       <div class="marca">
-        <span class="marca-icone" aria-hidden="true">🚚</span>
-        <div><strong>Boleia</strong><small>O caderno do caminhoneiro MEI</small></div>
+        <img class="marca-icone" src="icone-192.png" alt="" width="44" height="44">
+        <div><strong>Boleia</strong><small>Caderno do caminhoneiro</small></div>
       </div>
       <label class="ano-escolha" for="seletorAno">Ano <select id="seletorAno" aria-label="Escolher o ano das contas"></select></label>
     </div>
@@ -437,11 +478,11 @@ input::placeholder{color:#64748B;opacity:1}
 
   <nav class="abas" aria-label="Partes do aplicativo">
     <div class="abas-dentro" role="tablist">
-      <button type="button" class="aba-btn" role="tab" id="tab-inicio" aria-controls="aba-inicio" data-acao="aba" data-aba="inicio"><span class="ico" aria-hidden="true">🏠</span>Início</button>
-      <button type="button" class="aba-btn" role="tab" id="tab-caderno" aria-controls="aba-caderno" data-acao="aba" data-aba="caderno"><span class="ico" aria-hidden="true">📒</span>Caderno</button>
-      <button type="button" class="aba-btn" role="tab" id="tab-imposto" aria-controls="aba-imposto" data-acao="aba" data-aba="imposto"><span class="ico" aria-hidden="true">🧮</span>Imposto</button>
-      <button type="button" class="aba-btn" role="tab" id="tab-caminhao" aria-controls="aba-caminhao" data-acao="aba" data-aba="caminhao"><span class="ico" aria-hidden="true">🚛</span>Caminhão</button>
-      <button type="button" class="aba-btn" role="tab" id="tab-manual" aria-controls="aba-manual" data-acao="aba" data-aba="manual"><span class="ico" aria-hidden="true">❓</span>Ajuda</button>
+      <button type="button" class="aba-btn" role="tab" id="tab-inicio" aria-controls="aba-inicio" data-acao="aba" data-aba="inicio"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5.5h4V20"/></svg></span>Início</button>
+      <button type="button" class="aba-btn" role="tab" id="tab-caderno" aria-controls="aba-caderno" data-acao="aba" data-aba="caderno"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M3.5 7.5H8M3.5 12H8M3.5 16.500H8M11.500 8.500H15.500M11.500 12.500H15.500"/></svg></span>Caderno</button>
+      <button type="button" class="aba-btn" role="tab" id="tab-imposto" aria-controls="aba-imposto" data-acao="aba" data-aba="imposto"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.500h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 7.500h6M9 11.500h6M9 15.500h3"/></svg></span>Imposto</button>
+      <button type="button" class="aba-btn" role="tab" id="tab-caminhao" aria-controls="aba-caminhao" data-acao="aba" data-aba="caminhao"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v11H2z"/><path d="M14 10h4l4 4v3h-8z"/><circle cx="6.500" cy="18" r="2.200" fill="var(--tinta,#fff)"/><circle cx="17.500" cy="18" r="2.200" fill="var(--tinta,#fff)"/></svg></span>Caminhão</button>
+      <button type="button" class="aba-btn" role="tab" id="tab-manual" aria-controls="aba-manual" data-acao="aba" data-aba="manual"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.500"/><path d="M9.200 9.200a2.900 2.900 0 1 1 4.300 2.600c-1 .6-1.500 1.200-1.500 2.300"/><path d="M12 17.300v.1"/></svg></span>Ajuda</button>
     </div>
   </nav>
 
@@ -478,10 +519,17 @@ input::placeholder{color:#64748B;opacity:1}
    CONSTANTES
    ========================================================= */
 var CHAVE = 'boleia-v1';
-var APP_NOME = 'Boleia', VERSAO_APP = '20261223102547', PASSOS_ATALHO = {"android": "<ol class=\"atalho-passos\"><li><p>No alto da tela, à direita, toque nos <strong>três pontinhos ⋮</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Chrome com os três pontinhos marcados no alto, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"16\" y=\"22\" width=\"162\" height=\"28\" rx=\"14\" fill=\"#E2E8F0\"/><text x=\"30\" y=\"41\" font-size=\"13\" fill=\"#0F172A\">engtrevis.github.io</text><circle cx=\"208\" cy=\"36\" r=\"21\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><circle cx=\"208\" cy=\"26\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"36\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"46\" r=\"3.6\" fill=\"#0F172A\"/><rect x=\"22\" y=\"74\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"92\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"110\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Na lista, toque em <strong>\"Adicionar à tela inicial\"</strong> (em alguns celulares está escrito \"Instalar app\")</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar à tela inicial marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à tela inicial</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Instalar\"</strong> ou <strong>\"Adicionar\"</strong>. Pronto: o ícone 🚚 fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Instalar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"22\" width=\"46\" height=\"46\" rx=\"11\" fill=\"#1D4ED8\"/><text x=\"45\" y=\"55\" font-size=\"27\" text-anchor=\"middle\">🚚</text><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"128\" y=\"80\" width=\"96\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"176.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Instalar</text></svg></li></ol>", "samsung": "<ol class=\"atalho-passos\"><li><p>Embaixo da tela, à direita, toque nos <strong>três risquinhos ☰</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do navegador da Samsung com os três risquinhos marcados embaixo, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"208\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g stroke=\"#0F172A\" stroke-width=\"3.5\" stroke-linecap=\"round\"><path d=\"M199 97h18M199 104h18M199 111h18\"/></g></svg></li><li><p>Toque em <strong>\"Adicionar página a\"</strong> e depois em <strong>\"Tela inicial\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar página a marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar página a</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone 🚚 fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"22\" width=\"46\" height=\"46\" rx=\"11\" fill=\"#1D4ED8\"/><text x=\"45\" y=\"55\" font-size=\"27\" text-anchor=\"middle\">🚚</text><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>", "iphone": "<ol class=\"atalho-passos\"><li><p>Toque no botão <strong>Compartilhar</strong>: o quadrado com a seta para cima. Se ele não aparecer, toque antes nos <strong>três pontinhos •••</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Safari com o botão Compartilhar marcado embaixo: um quadrado com uma seta para cima\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#1D4ED8\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M115 101h-4v16h18v-16h-4M120 109v-17M115 97l5-5 5 5\"/></g><g fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M34 96l-7 8 7 8M206 96l7 8-7 8\"/></g></svg></li><li><p>Arraste a lista para cima e toque em <strong>\"Adicionar à Tela de Início\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Lista com a opção Adicionar à Tela de Início marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à Tela de Início</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone 🚚 fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"22\" width=\"46\" height=\"46\" rx=\"11\" fill=\"#1D4ED8\"/><text x=\"45\" y=\"55\" font-size=\"27\" text-anchor=\"middle\">🚚</text><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>"};
+var APP_NOME = 'Boleia', VERSAO_APP = '20261223105504', PASSOS_ATALHO = {"android": "<ol class=\"atalho-passos\"><li><p>No alto da tela, à direita, toque nos <strong>três pontinhos ⋮</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Chrome com os três pontinhos marcados no alto, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"16\" y=\"22\" width=\"162\" height=\"28\" rx=\"14\" fill=\"#E2E8F0\"/><text x=\"30\" y=\"41\" font-size=\"13\" fill=\"#0F172A\">engtrevis.github.io</text><circle cx=\"208\" cy=\"36\" r=\"21\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><circle cx=\"208\" cy=\"26\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"36\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"46\" r=\"3.6\" fill=\"#0F172A\"/><rect x=\"22\" y=\"74\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"92\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"110\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Na lista, toque em <strong>\"Adicionar à tela inicial\"</strong> (em alguns celulares está escrito \"Instalar app\")</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar à tela inicial marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à tela inicial</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Instalar\"</strong> ou <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Instalar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"128\" y=\"80\" width=\"96\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"176.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Instalar</text></svg></li></ol>", "samsung": "<ol class=\"atalho-passos\"><li><p>Embaixo da tela, à direita, toque nos <strong>três risquinhos ☰</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do navegador da Samsung com os três risquinhos marcados embaixo, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"208\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g stroke=\"#0F172A\" stroke-width=\"3.5\" stroke-linecap=\"round\"><path d=\"M199 97h18M199 104h18M199 111h18\"/></g></svg></li><li><p>Toque em <strong>\"Adicionar página a\"</strong> e depois em <strong>\"Tela inicial\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar página a marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar página a</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>", "iphone": "<ol class=\"atalho-passos\"><li><p>Toque no botão <strong>Compartilhar</strong>: o quadrado com a seta para cima. Se ele não aparecer, toque antes nos <strong>três pontinhos •••</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Safari com o botão Compartilhar marcado embaixo: um quadrado com uma seta para cima\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#1D4ED8\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M115 101h-4v16h18v-16h-4M120 109v-17M115 97l5-5 5 5\"/></g><g fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M34 96l-7 8 7 8M206 96l7 8-7 8\"/></g></svg></li><li><p>Arraste a lista para cima e toque em <strong>\"Adicionar à Tela de Início\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Lista com a opção Adicionar à Tela de Início marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à Tela de Início</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>"};
+var ICONES = {"camera": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 8a2 2 0 0 1 2-2h2.500L9 3.500h6L16.500 6H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/></svg>", "rota": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"6\" cy=\"19\" r=\"2.500\"/><path d=\"M18 9.500s4-3.300 4-5.500a4 4 0 0 0-8 0c0 2.200 4 5.500 4 5.500z\" transform=\"translate(0 1.500)\"/><path d=\"M8.500 19H16a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h2\"/></svg>", "relogio": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9.500\"/><path d=\"M12 6.500V12l3.500 2.500\"/></svg>"};
 var UFS = ['AC','AL','AM','AP','BA','CE','DF','ES','GO','MA','MG','MS','MT','PA','PB','PE','PI','PR','RJ','RN','RO','RR','RS','SC','SE','SP','TO'];
 var TETO_ANUAL = 251600;
 var TETO_MENSAL = TETO_ANUAL / 12;
+/* Imposto de Renda e estadia (usados no mei.js) */
+var IR_BASE = 2026;                 /* ano das tabelas abaixo */
+/* tabela mensal vezes 12: até, alíquota, parcela a deduzir (Leis 15.191 e 15.270 de 2025) */
+var IR_FAIXAS = [[29145.60, 0, 0], [33919.80, 0.075, 2185.92], [45012.60, 0.15, 4729.92], [55976.16, 0.225, 8105.88], [Infinity, 0.275, 10904.76]];
+var IR_ZERO = 60000, IR_REDUZ_ATE = 88200;
+var ESTADIA_VALOR = 2.50, ESTADIA_HORAS = 5;   /* ANTT, Nota Técnica SUROC 4102/2026; muda todo ano, por volta de abril */
 var MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 var MESES_CURTO = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 
@@ -543,14 +591,14 @@ var MANUAL = [
   {id:'p3', icone:'🪪', titulo:'Passo 3: Atualizar o RNTRC na ANTT',
    texto:'<p>O RNTRC é o registro de transportador na ANTT. Com o MEI aberto, o cadastro de <strong>TAC</strong> (Transportador Autônomo de Cargas) passa do seu CPF para o <strong>CNPJ do MEI</strong>.</p>',
    itens:[
-     ['ponto','Procurei o sindicato ou a associação de caminhoneiros credenciada pela ANTT na minha região (ou o portal da ANTT)'],
-     ['levar','Levei o CCMEI, a CNH, o CRLV do caminhão e o comprovante de endereço'],
+     ['ponto','Entrei no serviço do RNTRC em <strong>gov.br/antt</strong> com a conta gov.br Prata ou Ouro. É <strong>de graça</strong> e dá para fazer pela internet, com foto do rosto'],
+     ['levar','Deixei perto o CCMEI, a CNH, o CRLV do caminhão e o comprovante de endereço. Se não consegui pela internet, procurei o sindicato credenciado pela ANTT'],
      ['feito','Atualizei o RNTRC para o CNPJ do MEI, como TAC'],
      ['guardar','Guardei o certificado novo do RNTRC na pasta e uma cópia no caminhão'],
-     ['validade','Anotei a validade do RNTRC na aba <strong>Caminhão</strong>']
+     ['validade','Anotei a validade do RNTRC na aba <strong>Caminhão</strong>. A lei pede para confirmar o cadastro todo ano']
    ]},
   {id:'p4', icone:'🧾', titulo:'Passo 4: Nota do frete (CT-e)',
-   texto:'<p>Cada frete pede um documento fiscal. Qual usar depende do caminho da carga:</p><ul class="lista-simples"><li><strong>Entre cidades ou entre estados:</strong> CT-e (conhecimento de transporte) e MDF-e (manifesto). Para isso o MEI precisa de <strong>Inscrição Estadual</strong> na Secretaria da Fazenda (SEFAZ) do seu estado.</li><li><strong>Dentro da mesma cidade:</strong> Nota Fiscal de Serviço eletrônica (NFS-e). Para o MEI, ela é feita no Emissor Nacional, pelo site ou aplicativo <strong>gov.br/nfse</strong>.</li></ul><p>O aplicativo gratuito <strong>NFF (Nota Fiscal Fácil)</strong> permite ao transportador autônomo emitir o CT-e e o MDF-e pelo celular nos estados que aderiram a ele. Confira no site da Fazenda do seu estado.</p>',
+   texto:'<p>Cada frete pede um documento fiscal. Qual usar depende do caminho da carga:</p><ul class="lista-simples"><li><strong>Entre cidades ou entre estados:</strong> CT-e (conhecimento de transporte) e MDF-e (manifesto). Para isso o MEI precisa de <strong>Inscrição Estadual</strong> na Secretaria da Fazenda (SEFAZ) do seu estado.</li><li><strong>Dentro da mesma cidade:</strong> Nota Fiscal de Serviço eletrônica (NFS-e). Para o MEI, ela é feita no Emissor Nacional, pelo site ou aplicativo <strong>gov.br/nfse</strong>.</li></ul><p>O aplicativo gratuito <strong>NFF (Nota Fiscal Fácil)</strong> permite ao transportador autônomo emitir o CT-e e o MDF-e pelo celular nos estados que aderiram a ele, sem pagar certificado digital. Confira no site da Fazenda do seu estado.</p><p>Trabalha para uma transportadora (subcontratado)? Em alguns estados o CT-e dela já basta. Pergunte à transportadora ou na Fazenda.</p>',
    itens:[
      ['ie','Pedi a Inscrição Estadual na Secretaria da Fazenda (SEFAZ) do meu estado'],
      ['cred','Fiz o credenciamento na nota fiscal eletrônica do meu estado, se a SEFAZ pedir'],
@@ -644,6 +692,9 @@ function uid(){ return Date.now().toString(36) + Math.random().toString(36).slic
 function soma(lista){ return r2(lista.reduce(function(t, l){ return t + (+l.valor || 0); }, 0)); }
 function nomeCat(id){ var c = CATEGORIAS.filter(function(x){ return x.id === id; })[0]; return c ? c.nome : 'Outros'; }
 function iconeCat(id){ var c = CATEGORIAS.filter(function(x){ return x.id === id; })[0]; return c ? c.icone : '📦'; }
+/* só letras, números, traço: serve para o banco e não carrega código */
+function idLimpo(v){ return String(v == null ? '' : v).replace(/[^\w-]/g, '').slice(0, 60); }
+function quandoUpd(v){ return Math.min(+v || 0, Date.now() + 864e5); }   /* data no futuro não ganha das correções */
 function str(v){ return v == null ? '' : String(v).slice(0, 300); }
 
 /* =========================================================
@@ -659,6 +710,7 @@ function padrao(){
     caminhao: { km:null, kmData:'', placa:'', rntrc:'', cnpj:'', tacografo:'', rntrcValidade:'', licAno:null },
     manut: {},
     pessoais: [],
+    outraRenda: {},
     viagens: [],
     dicas: {},
     check: {},
@@ -682,13 +734,13 @@ function normalizar(o){
   if (!o || typeof o !== 'object') return d;
   if (Array.isArray(o.lanc)){
     d.lanc = o.lanc.filter(function(l){
-      return l && typeof l === 'object' && l.id && ehISO(l.data) && (l.tipo === 'frete' || l.tipo === 'gasto');
+      return l && typeof l === 'object' && idLimpo(l.id) && ehISO(l.data) && (l.tipo === 'frete' || l.tipo === 'gasto');
     }).map(function(l){
       var cat = '';
       if (l.tipo === 'gasto') cat = CATEGORIAS.some(function(c){ return c.id === l.categoria; }) ? l.categoria : 'outros';
-      var x = { id:String(l.id), tipo:l.tipo, data:l.data, valor:r2(l.valor), origem:str(l.origem), destino:str(l.destino),
+      var x = { id:idLimpo(l.id), tipo:l.tipo, data:l.data, valor:r2(l.valor), origem:str(l.origem), destino:str(l.destino),
                obs:str(l.obs), categoria:cat, nota: l.tipo === 'gasto' ? !!l.nota : false, criado: +l.criado || 0, temFoto: !!l.temFoto,
-               upd: +l.upd || +l.criado || 1 };
+               upd: quandoUpd(l.upd) || quandoUpd(l.criado) || 1 };
       if (cat === 'diesel'){
         var lt = numOuNulo(l.litros, 1, 2000), km = numOuNulo(l.kmPainel, 1, 9999999);
         if (lt) x.litros = Math.round(lt * 100) / 100;
@@ -733,10 +785,11 @@ function normalizar(o){
     });
   }
   if (Array.isArray(o.pessoais)){
-    d.pessoais = o.pessoais.filter(function(p){ return p && p.id && ehISO(p.data); }).map(function(p){
-      return { id:String(p.id), data:p.data, tipo:str(p.tipo), nome:str(p.nome), doc:str(p.doc), valor:r2(p.valor), upd: +p.upd || 1 };
+    d.pessoais = o.pessoais.filter(function(p){ return p && idLimpo(p.id) && ehISO(p.data); }).map(function(p){
+      return { id:idLimpo(p.id), data:p.data, tipo:str(p.tipo), nome:str(p.nome), doc:str(p.doc), valor:r2(p.valor), upd: quandoUpd(p.upd) || 1 };
     });
   }
+  if (o.outraRenda && typeof o.outraRenda === 'object') Object.keys(o.outraRenda).forEach(function(a){ var v = +o.outraRenda[a]; if (/^\d{4}$/.test(a) && v > 0 && v < 1e9) d.outraRenda[a] = r2(v); });
   if (Array.isArray(o.viagens)) d.viagens = o.viagens.map(normalizarViagem).filter(Boolean);
   if (o.dicas && typeof o.dicas === 'object') Object.keys(o.dicas).forEach(function(k){ if (o.dicas[k] === true) d.dicas[k] = true; });
   if (o.check && typeof o.check === 'object'){
@@ -757,7 +810,7 @@ function normalizar(o){
     d.perfil.pneus = (+o.perfil.pneus >= 4 && +o.perfil.pneus <= 40) ? Math.round(+o.perfil.pneus) : 10;
   }
   ['apagados','secUpd'].forEach(function(k){
-    if (o[k] && typeof o[k] === 'object') Object.keys(o[k]).forEach(function(id){ if (+o[k][id] > 0) d[k][id] = +o[k][id]; });
+    if (o[k] && typeof o[k] === 'object') Object.keys(o[k]).forEach(function(id){ if (+o[k][id] > 0) d[k][id] = quandoUpd(o[k][id]); });
   });
   if (typeof o.dono === 'string') d.dono = o.dono.slice(0, 64);
   return d;
@@ -971,7 +1024,7 @@ function dasHtml(){
     '<p style="font-size:21px">Pagos em ' + ano + ': <strong>' + n + ' de ' + aplic + '</strong>, somando <strong>' + brl(n * S.dasValor) + '</strong> (boleto de ' + brl(S.dasValor) + ').</p>' +
     '<details class="config"><summary>⚙️ Mudar o valor do boleto ou o mês em que abri o MEI</summary><div class="dentro">' +
       campoDinheiro('cfg-das-valor', 'Valor do boleto DAS', S.dasValor) +
-      '<p class="ajuda">Toque no tipo de frete que você faz. Valores de 2026: 12% do salário mínimo (R$ 1.621) mais o imposto fixo. O valor muda todo ano; confira no boleto do app MEI.</p>' +
+      '<p class="ajuda">Toque no tipo de frete que você faz. Valores de 2026: 12% do salário mínimo (R$ 1.621) mais o imposto fixo. O valor <strong>muda todo mês de janeiro</strong>, junto com o salário mínimo: quando chegar o boleto novo, digite aqui o valor dele.</p>' +
       '<div class="botoes-valor">' +
         '<button type="button" class="btn btn-claro" data-acao="das-valor-rapido" data-valor="195.52">R$ 195,52: frete entre cidades ou estados (ICMS)</button>' +
         '<button type="button" class="btn btn-claro" data-acao="das-valor-rapido" data-valor="199.52">R$ 199,52: frete só dentro da cidade (ISS)</button>' +
@@ -1020,7 +1073,7 @@ function termometroHtml(){
       '<span class="termo-rotulo" style="left:' + p100.toFixed(2) + '%">Teto</span>' +
     '</div>' +
     msg +
-    '<p class="ajuda">O teto do MEI Caminhoneiro é de <strong>R$ 251.600,00 por ano</strong> (média de R$ 20.966,67 por mês). Até 80% (' + brl(aviso80) + ') fica verde. Até 20% acima do teto (' + brl(tolerancia) + ') ainda dá para continuar MEI até o fim do ano.' +
+    '<p class="ajuda">O teto do MEI Caminhoneiro é de <strong>R$ 251.600,00 por ano</strong> (média de R$ 20.966,67 por mês). O limite de R$ 110 mil que vale em 2027 é do MEI comum, não o seu. Até 80% (' + brl(aviso80) + ') fica verde. Até 20% acima do teto (' + brl(tolerancia) + ') ainda dá para continuar MEI até o fim do ano.' +
     (lim.proporcional ? ' <strong>Como você abriu o MEI em ' + MESES[S.inicioMei.mes - 1] + ' de ' + ano + ', o teto deste ano é proporcional: ' + lim.meses + ' meses × R$ 20.966,67 = ' + brl(teto) + '.</strong>' : '') +
     '</p></section>';
 }
@@ -1051,30 +1104,26 @@ function renderInicio(){
   h += dicaHtml('inicio', 'Comece por aqui: toda vez que pagar alguma coisa, toque em <strong>FOTO DO RECIBO</strong> e fotografe o papel. O app lê o valor sozinho. Quando receber um frete, toque em <strong>ANOTAR FRETE</strong>.');
   if (!nuvemConfigurada()) h += nuvemAvisoHtml();
   h += alertaDasHtml();
+  h += '<section class="painel faixa" aria-labelledby="t-resumo"><div class="painel-mes">' +
+      '<button type="button" class="painel-seta" data-acao="mes-anterior" aria-label="Mês anterior">◀</button>' +
+      '<h2 id="t-resumo" aria-live="polite">' + MESES[mes - 1] + ' de ' + ano + '</h2>' +
+      '<button type="button" class="painel-seta" data-acao="mes-seguinte" aria-label="Próximo mês">▶</button></div>' +
+    '<div class="painel-sobra' + (lucro < 0 ? ' ruim' : '') + '"><span>' + (lucro < 0 ? 'Faltou no mês' : 'Sobrou no seu bolso') + '</span><b>' + brl(lucro) + '</b></div>' +
+    '<div class="painel-contas"><div class="entrou"><span>Fretes</span><b>' + brl(fretes) + '</b></div><div class="saiu"><span>Gastos</span><b>' + brl(gastos) + '</b></div></div>' +
+    (doMes.length ? '<button type="button" class="btn-link" data-acao="ver-caderno-mes">Ver as anotações do mês</button>' : '') +
+  '</section>';
   h += '<div class="acoes-topo">' +
     '<div class="acao-foto">' +
-      '<button type="button" class="btn btn-placa placa-azul btn-largo" data-acao="foto-recibo"><span class="sinal" aria-hidden="true">📷</span><span>Foto do recibo<small>o aplicativo lê o valor sozinho</small></span></button>' +
+      '<button type="button" class="btn btn-placa placa-azul btn-largo" data-acao="foto-recibo">' + ICONES.camera + '<span>Foto do recibo<small>o aplicativo lê o valor sozinho</small></span></button>' +
       '<button type="button" class="btn-link" data-acao="foto-galeria">ou escolher uma foto já tirada</button>' +
     '</div>' +
-    '<button type="button" class="btn btn-placa placa-verde" data-acao="novo-frete"><span class="sinal" aria-hidden="true">+</span><span>Anotar frete recebido</span></button>' +
-    '<button type="button" class="btn btn-placa placa-vermelha" data-acao="novo-gasto"><span class="sinal" aria-hidden="true">−</span><span>Anotar gasto do caminhão</span></button>' +
-    '<button type="button" class="btn btn-placa placa-ambar" data-acao="simular"><span class="sinal" aria-hidden="true">?</span><span>Vale a pena esse frete?<small>faça a conta antes de aceitar</small></span></button>' +
-    '<button type="button" class="btn btn-claro btn-largo btn-viagem" data-acao="viagem">🗺️ Planejar a viagem<small>dinheiro, diesel, paradas e o caminho</small></button>' +
+    '<button type="button" class="btn btn-placa placa-verde" data-acao="novo-frete"><span class="sinal" aria-hidden="true">+</span><span>Anotar frete</span></button>' +
+    '<button type="button" class="btn btn-placa placa-vermelha" data-acao="novo-gasto"><span class="sinal" aria-hidden="true">−</span><span>Anotar gasto</span></button>' +
+    '<button type="button" class="btn btn-placa placa-ambar inteiro" data-acao="simular"><span class="sinal" aria-hidden="true">?</span><span>Vale a pena esse frete?<small>faça a conta antes de aceitar</small></span></button>' +
+    '<div class="atalhos-inicio"><button type="button" class="atalho-inicio" data-acao="viagem">' + ICONES.rota + 'Planejar a viagem</button>' +
+    '<button type="button" class="atalho-inicio" data-acao="estadia">' + ICONES.relogio + 'Cobrar a espera</button></div>' +
   '</div>';
   h += viagensHtml();
-  h += '<section class="cartao" aria-labelledby="t-resumo"><h2 id="t-resumo">📊 Resumo do mês</h2>' +
-    '<div class="seletor-mes">' +
-      '<button type="button" class="btn btn-claro" data-acao="mes-anterior" aria-label="Mês anterior">◀</button>' +
-      '<div class="mes-nome" aria-live="polite">' + MESES[mes - 1] + '<br>' + ano + '</div>' +
-      '<button type="button" class="btn btn-claro" data-acao="mes-seguinte" aria-label="Próximo mês">▶</button>' +
-    '</div>' +
-    '<div class="linha-valor"><span class="rotulo">Fretes recebidos</span><span class="valor verde">' + brl(fretes) + '</span></div>' +
-    '<div class="linha-valor"><span class="rotulo">Gastos do caminhão</span><span class="valor vermelho">' + brl(gastos) + '</span></div>' +
-    '<div class="caixa-lucro' + (lucro < 0 ? ' negativo' : '') + '"><span class="rotulo">' + (lucro < 0 ? 'Prejuízo no mês' : 'Lucro livre no bolso') + '</span>' +
-      '<span class="valor-gigante ' + (lucro < 0 ? 'vermelho' : 'verde') + '">' + brl(lucro) + '</span>' +
-      '<p class="ajuda" style="margin:4px 0 0">Fretes menos gastos deste mês.</p></div>' +
-    (doMes.length ? '<div class="fila-botoes"><button type="button" class="btn btn-claro" data-acao="ver-caderno-mes">📒 Ver as anotações deste mês</button></div>' : '') +
-  '</section>';
   h += dasHtml();
   h += termometroHtml();
   h += nuvemConfigurada() ? (logado() ? '' : contaHtml()) : nuvemRodapeHtml();
@@ -1159,7 +1208,8 @@ function renderCaderno(){
     h += '<p style="font-weight:700">' + lista.length + (lista.length === 1 ? ' anotação' : ' anotações') + ' em ' + nomePeriodo + ', da mais nova para a mais antiga:</p>';
     h += lista.map(itemHtml).join('');
   }
-  h += '<div class="fila-botoes" style="margin-top:24px"><button type="button" class="btn btn-claro" data-acao="csv">📄 Baixar planilha (.csv) de ' + ano + '</button></div>';
+  h += '<div class="fila-botoes" style="margin-top:24px"><button type="button" class="btn btn-azul" data-acao="fechamento">📤 Mandar o fechamento de ' + MESES[mes - 1] + '</button><button type="button" class="btn btn-claro" data-acao="csv">📄 Baixar planilha (.csv) de ' + ano + '</button></div>';
+  h += '<p class="ajuda" style="margin-top:10px">O fechamento é um arquivo com os fretes e gastos do mês, para o dono da frota ou para quem cuida das suas contas. Só vai para quem você mandar.</p>';
   $('#aba-caderno').innerHTML = h;
 }
 
@@ -1176,6 +1226,8 @@ function renderImposto(){
   h += '<div class="alerta alerta-azul"><p>A conta abaixo é feita sozinha com o que você anotou em <strong>' + ano + '</strong>. As declarações deste ano são entregues em <strong>' + (ano + 1) + '</strong>.' +
     (ano === anoAtual ? ' O ano ainda não acabou: os números vão mudar até 31 de dezembro.' : '') + '</p></div>';
 
+  h += contadorHtml(ano) + datasHtml();
+
   /* 1. DASN-SIMEI */
   h += '<section class="cartao" aria-labelledby="t-dasn">' +
     '<h2 id="t-dasn">1. Declaração Anual do MEI (DASN-SIMEI)</h2>' +
@@ -1183,6 +1235,7 @@ function renderImposto(){
     '<p class="valor-gigante verde">' + brl(c.bruto) + '</p>' +
     '<div class="alerta alerta-ambar"><strong>Digite este valor no aplicativo MEI ou em gov.br/mei, em "Declaração Anual", até 31 de maio de ' + (ano + 1) + '.</strong>' +
     '<p>É de graça. Se perder o prazo, paga multa.</p></div>' +
+    '<p class="ajuda" style="margin-top:12px">A declaração tem dois campos. Frete <strong>entre cidades ou estados</strong> vai no campo de comércio, indústria e transporte. Frete <strong>dentro da mesma cidade</strong> vai no campo de serviços.</p>' +
   '</section>';
 
   /* 2. Conta do IRPF */
@@ -1202,12 +1255,13 @@ function renderImposto(){
       '<div class="conta-linha resultado"><span class="op" aria-hidden="true">=</span><span class="txt">Lucro líquido apurado<small>O que sobrou do caminhão no ano</small></span><span class="valor">' + brl(c.lucro) + '</span></div>' +
       '<div class="conta-linha"><span class="op verde" aria-hidden="true">−</span><span class="txt">Parcela isenta de 8%<small>Regra do transporte de cargas: 8% do faturamento (' + brl(c.isenta8) + ')' + (c.limitada ? ', limitada ao valor do lucro' : '') + '</small></span><span class="valor verde">' + brl(c.isenta) + '</span></div>' +
       '<div class="conta-linha resultado"><span class="op" aria-hidden="true">=</span><span class="txt">Parcela tributável<small>Parte do lucro que entra no cálculo do imposto</small></span><span class="valor">' + brl(c.trib) + '</span></div>' +
-    '</div>' +
+    '</div>' + impostoEstimadoHtml(ano, c) +
   '</section>';
 
   /* 3. Onde digitar */
   h += '<section class="cartao" aria-labelledby="t-onde"><h2 id="t-onde">3. Onde digitar no programa do Imposto de Renda</h2>' +
     '<p>Faça a declaração de ' + ano + ' em ' + (ano + 1) + ', no programa ou no aplicativo "Meu Imposto de Renda" da Receita Federal.</p>' +
+    '<details class="config" style="margin-bottom:18px"><summary>Sou obrigado a declarar?</summary><div class="dentro"><p>Na declaração entregue em 2026, era obrigado quem, no ano anterior, teve <strong>um destes</strong>:</p><ul class="lista-simples"><li>renda tributável acima de R$ 35.584 (no app: "Parcela tributável" mais outras rendas);</li><li>renda isenta acima de R$ 200 mil;</li><li>bens (caminhão, casa, terra) somando mais de R$ 800 mil.</li></ul><p>Os valores mudam de ano para ano: confira em março no site da Receita. Não pagar imposto não é o mesmo que não precisar declarar.</p></div></details>' +
     '<div class="cartao guia"><span class="numero-cartao">Cartão 1</span>' +
       '<p class="caminho">Vá em <strong>Rendimentos Isentos e Não Tributáveis</strong>, toque em <strong>Novo</strong>, escolha o <strong>Código 13</strong> e informe ' + cnpjTxt + '.</p>' +
       '<div class="digite">Digite: <span class="valor verde">' + brl(c.isenta) + '</span></div>' +
@@ -1256,7 +1310,6 @@ function renderImposto(){
     '<p>Pela regra simples, só 8% do faturamento é isento. Se a <strong>parcela tributável</strong> ficar alta, vale pagar um contador uma vez por ano.</p>' +
     '<p>Com a escrituração contábil (os livros que o contador faz com as suas notas), o lucro inteiro comprovado pode ser lançado como <strong>isento no Código 13</strong>, e a parte tributável pode cair a zero.</p>' +
     '<p>Leve o resumo impresso e a pasta de notas. O contador consegue fazer tudo a partir deles.</p>' +
-    '<p class="ajuda">Para os ganhos a partir de 2026, a nova lei do Imposto de Renda zera o imposto de quem tem renda tributável de até cerca de R$ 5 mil por mês. O programa da Receita faz essa conta sozinho.</p>' +
   '</section>';
 
   h += '<section class="cartao destaque-relatorio" aria-labelledby="t-rel"><h2 id="t-rel">📄 Relatório para o contador</h2>' +
@@ -1439,6 +1492,7 @@ function renderManual(){
     (podeInstalar() && !noComputador() ? '<button type="button" class="btn btn-azul btn-largo" data-acao="instalar">📲 Pôr o ' + APP_NOME + ' na tela do celular</button>' : '') +
   '</section>';
   h += planoHtml() + sugestaoHtml() + indicarHtml();
+  h += direitosHtml();
   h += '<h2 style="margin:28px 0 12px">🏢 Regularizar o MEI, passo a passo</h2>';
   h += '<section class="cartao"><p style="font-size:21px">Faça com calma, um passo por dia se quiser. Marque cada item quando terminar: o aplicativo guarda o que já foi feito.</p>' +
     '<div class="progresso" aria-hidden="true"><div id="prog-barra" style="width:' + (p.total ? p.feitos / p.total * 100 : 0).toFixed(1) + '%"></div></div>' +
@@ -1502,6 +1556,7 @@ function abrirModal(html){
   atualizarGuarda();
 }
 function formAlterado(){
+  if (FORM && FORM.tipo === 'estadia') return false;   /* só uma conta: não há o que salvar */
   if (!FORM || FORM.tipo === 'sim' || FORM.tipo === 'resultado' || FORM.tipo === 'viagem') return false;
   var mudou = $$('#modal input').some(function(i){ return i.value !== i.defaultValue; });
   if (FORM.inicial && (FORM.categoria !== FORM.inicial.categoria || FORM.nota !== FORM.inicial.nota)) mudou = true;
@@ -1565,7 +1620,7 @@ function abrirFrete(l, pre){
     '<div class="modal-topo"><h2 id="m-tit" tabindex="-1">' + (l ? '✏️ Corrigir frete' : '🚚 Anotar frete recebido') + '</h2>' +
       '<button type="button" class="btn btn-claro fechar" data-acao="fechar-modal" aria-label="Fechar sem salvar">✕</button></div>' +
     campoData('f-data', 'Data do frete', l ? l.data : hojeISO()) +
-    campoDinheiro('f-valor', 'Valor bruto do frete', l ? l.valor : (pre.valor || ''), 'O valor cheio que você recebeu, sem tirar diesel nem pedágio.') +
+    campoDinheiro('f-valor', 'Valor bruto do frete', l ? l.valor : (pre.valor || ''), 'O valor cheio do frete, sem tirar o diesel. O vale-pedágio que o contratante adiantou não entra aqui: não é ganho seu.') +
     '<div class="grade-2">' +
       campoTexto('f-origem', 'Saiu de (origem)', l ? l.origem : (pre.origem || ''), 'Ex.: Ribeirão Preto') +
       campoTexto('f-destino', 'Foi para (destino)', l ? l.destino : (pre.destino || ''), 'Ex.: Santos') +
@@ -1876,7 +1931,7 @@ function baixar(nome, conteudo, tipo){
 }
 function celCsv(v){
   v = String(v == null ? '' : v);
-  if (/^[=+\-@]/.test(v)) v = "'" + v;
+  if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;
   if (/[";\r\n]/.test(v)) v = '"' + v.replace(/"/g, '""') + '"';
   return v;
 }
@@ -2175,10 +2230,19 @@ function bancoOp(loja, modo, fn){
 function bancoGuardarDados(chave){
   return bancoOp('dados', 'readwrite', function(st){ return st.put(JSON.parse(JSON.stringify(S)), chave || 'principal'); });
 }
-function fotoLer(id){ return bancoOp('fotos', 'readonly', function(st){ return st.get(id); }); }
+function fotoLer(id){ return bancoOp('fotos', 'readonly', function(st){ return st.get(id); }).then(fotoAbrir); }
+/* A aba anônima do iPhone não aceita guardar a foto como arquivo (Blob): vai como bytes e volta a ser arquivo na leitura */
+function fotoAbrir(f){ if (f && !f.blob && f.bytes) f.blob = new Blob([f.bytes], { type:'image/jpeg' }); return f; }
 function fotoApagar(id){ return bancoOp('fotos', 'readwrite', function(st){ return st.delete(id); }); }
-function fotosTodas(){ return bancoOp('fotos', 'readonly', function(st){ return st.getAll(); }); }
-function fotoGuardar(reg){ return bancoOp('fotos', 'readwrite', function(st){ return st.put(reg); }); }
+function fotosTodas(){ return bancoOp('fotos', 'readonly', function(st){ return st.getAll(); }).then(function(l){ return (l || []).map(fotoAbrir); }); }
+function fotoGuardar(reg){
+  return bancoOp('fotos', 'readwrite', function(st){ return st.put(reg); }).catch(function(e){
+    return new Response(reg.blob).arrayBuffer().then(function(b){
+      var r = Object.assign({}, reg, { bytes:b }); delete r.blob;
+      return bancoOp('fotos', 'readwrite', function(st){ return st.put(r); });
+    }).catch(function(){ throw e; });
+  });
+}
 
 function contarFotos(){
   return fotosTodas().then(function(fs){
@@ -2345,6 +2409,7 @@ function lerArquivoTexto(f){
 function importarArquivos(lista){
   lista = Array.prototype.slice.call(lista || []);
   if (!lista.length) return;
+  if (lista.some(function(f){ return f.size > 80 * 1024 * 1024; })){ aviso('Arquivo grande demais', 'Uma cópia do Boleia tem no máximo uns 40 MB. Confira se escolheu o arquivo certo.'); return; }
   Promise.all(lista.map(lerArquivoTexto)).then(function(lidos){
     var pacotes = [];
     lidos.forEach(function(x){
@@ -2365,14 +2430,14 @@ function importarArquivos(lista){
         '.<br><br>As anotações que estão agora no celular (' + S.lanc.length + ') serão <strong>trocadas</strong> pelas da cópia.',
       sim:'Sim, recuperar', nao:'Não, cancelar', perigo:true }).then(function(ok){
       if (!ok) return;
-      bancoGuardarDados('antes-de-recuperar-' + Date.now()).catch(function(){});
+      bancoGuardarDados('antes-de-recuperar').catch(function(){});
+      n.dono = S.dono;   /* a cópia não muda de quem é este celular */
       S = n;
       var promessas = Object.keys(fotos).map(function(id){
         var f = fotos[id], l = S.lanc.filter(function(x){ return x.id === id; })[0];
         if (!l) return Promise.resolve();
         l.temFoto = true;
-        return fetch('data:image/jpeg;base64,' + f.base64).then(function(r){ return r.blob(); })
-          .catch(function(){ return new Blob([base64ParaBytes(f.base64)], { type:'image/jpeg' }); })
+        return Promise.resolve().then(function(){ return new Blob([base64ParaBytes(f.base64)], { type:'image/jpeg' }); })
           .then(function(blob){ return fotoGuardar({ id:id, blob:blob, data:f.data, valor:f.valor, categoria:f.categoria, criado:f.criado || Date.now(), naNuvem:true }); });
       });
       Promise.all(promessas).catch(function(){}).then(function(){
@@ -2503,7 +2568,7 @@ function logado(){ return !!NUVEM.user; }
 function online(){ return navigator.onLine !== false; }
 
 /* ---------- Registro de mudanças (para juntar dois celulares) ---------- */
-var SECOES = ['das','dasValor','inicioMei','caminhao','manut','check','soComNota','nome','perfil','fotoNaGaleria','custos'];
+var SECOES = ['das','dasValor','inicioMei','caminhao','manut','check','soComNota','nome','perfil','fotoNaGaleria','custos','outraRenda'];
 var SNAP = null;
 function semUpd(o){ return JSON.stringify(o, function(k, v){ return k === 'upd' ? undefined : v; }); }
 function fotografar(s){
@@ -2584,7 +2649,9 @@ function aoEntrar(u){
   return entrarOuTrocar(u).then(function(){ NUVEM.entrando = null; }, function(){ NUVEM.entrando = null; });
 }
 function entrarOuTrocar(u){
-  if (S.dono && S.dono !== u.id && temAnotacoes()){
+  /* celular que era de outra conta: nada dela (nem nome, placa ou boletos) pode ir para a conta nova */
+  if (S.dono && S.dono !== u.id && !temAnotacoes()) return limparLocal().then(function(){ return entrarDeVez(u); });
+  if (S.dono && S.dono !== u.id){
     return confirmar({ titulo:'Este celular tem anotações de outra conta',
       texto:'Para entrar com <strong>' + esc(u.email || 'esta conta') + '</strong>, as anotações que estão neste celular serão tiradas daqui. Elas continuam guardadas na nuvem da outra conta.',
       sim:'Tirar daqui e entrar', nao:'Não, cancelar', perigo:true }).then(function(ok){
@@ -2608,8 +2675,11 @@ function entrarDeVez(u){
 function temAnotacoes(){ return S.lanc.length > 0 || S.pessoais.length > 0 || S.viagens.length > 0; }
 function limparLocal(){
   gravarJson(CHAVE_VISTO, null);
-  S = padrao(); S.boasVindas = true; zerarRegistro(); salvarLocalSemMarcar();
-  return fotosTodas().then(function(fs){ return Promise.all(fs.map(function(f){ return fotoApagar(f.id); })); })
+  try { localStorage.removeItem(CHAVE); localStorage.removeItem(CHAVE_PLANO); } catch (e) {}
+  gravarLixeira([]);
+  S = padrao(); S.boasVindas = true; S.salvoEm = Date.now(); zerarRegistro();
+  /* apaga também as cópias guardadas antes de recuperar um arquivo */
+  return bancoOp('dados', 'readwrite', function(st){ return st.clear(); }).catch(function(){}).then(function(){ salvarLocalSemMarcar(); return fotosTodas(); }).then(function(fs){ return Promise.all(fs.map(function(f){ return fotoApagar(f.id); })); })
     .catch(function(){}).then(function(){ return contarFotos(); }).then(function(){ render(); });
 }
 
@@ -2749,6 +2819,19 @@ function loginEsqueci(){
     aviso('Veja o seu e-mail', 'Se <strong>' + esc(email) + '</strong> tiver conta, chega um e-mail para trocar a senha. Olhe também no lixo eletrônico (spam). Depois volte aqui e entre com a senha nova.');
   }).catch(function(e){ $('#l-erro').innerHTML = erroLogin(e); });
 }
+function sairLimpando(){
+  confirmar({ titulo:'Sair e tirar tudo deste aparelho?', texto:'Bom para celular emprestado, vendido ou computador de outra pessoa. As anotações e fotos saem <strong>deste aparelho</strong> e continuam na sua conta.',
+              sim:'Sair e tirar tudo', nao:'Não', perigo:true }).then(function(ok){
+    if (!ok) return;
+    return sincronizar().catch(function(){}).then(function(){
+      if (NUVEM.estado !== 'ok'){ aviso('Ainda não deu', 'As últimas anotações não subiram para a nuvem. Tente de novo com internet, para não perder nada.'); return; }
+      return contarFotos().then(function(){
+        fecharSessao(); NUVEM.user = null; NUVEM.estado = 'desligado';
+        return limparLocal().then(function(){ toast('Pronto. Não ficou nada neste aparelho.'); });
+      });
+    });
+  });
+}
 function sair(){
   confirmar({ titulo:'Sair da conta?', texto:'As anotações continuam neste celular e na nuvem. Para voltar a guardar na nuvem, é só entrar de novo.',
               sim:'Sim, sair', nao:'Não' }).then(function(ok){
@@ -2843,6 +2926,7 @@ function contaHtml(){
     '<div class="fila-botoes coluna">' +
       '<button type="button" class="btn btn-claro btn-largo" data-acao="sync-agora">🔄 Guardar na nuvem agora</button>' +
       '<button type="button" class="btn btn-claro btn-largo" data-acao="sair">Sair da conta</button>' +
+      '<button type="button" class="btn btn-claro btn-largo" data-acao="sair-limpar">Sair e tirar tudo deste aparelho</button>' +
     '</div>' +
     '<details class="config"><summary>Apagar minha conta</summary><div class="dentro">' +
       '<p>Apaga da nuvem e deste celular todas as anotações e fotos.</p>' +
@@ -2943,6 +3027,7 @@ document.addEventListener('click', function(e){
     case 'login-esqueci': loginEsqueci(); break;
     case 'apagar-senha': apagarComSenha(); break;
     case 'sair': sair(); break;
+    case 'sair-limpar': sairLimpando(); break;
     case 'apagar-conta': apagarConta(); break;
     case 'sync-agora': sincronizar().then(function(){ render(); toast(NUVEM.estado === 'ok' ? 'Guardado na nuvem' : 'Sem internet agora. Fica guardado no celular.'); }); break;
     case 'ver-conta': mostrarAba('manual', true); setTimeout(function(){ var c = $('#conta'); if (c) c.scrollIntoView({ block:'start' }); }, 50); break;
@@ -2972,6 +3057,11 @@ document.addEventListener('click', function(e){
     case 'backup-baixar': prepararCopia(false); break;
     case 'backup-carregar': var arq = $('#arquivoImport'); arq.value = ''; arq.click(); break;
     case 'csv': exportarCSV(); break;
+    case 'fechamento': mandarFechamento(); break;
+    case 'outra-renda': salvarOutraRenda(); break;
+    case 'estadia': abrirEstadia(); break;
+    case 'estadia-calcular': calcularEstadia(); break;
+    case 'estadia-mandar': mandarWhats(textoEstadia()); break;
     case 'fechar-modal': fecharModal(); break;
     case 'escolher-cat': FORM.categoria = v; atualizarEscolhas(); break;
     case 'escolher-nota': FORM.nota = v === 'sim'; atualizarEscolhas(); break;
@@ -3007,7 +3097,7 @@ window.addEventListener('storage', function(e){
 });
 document.addEventListener('change', function(e){ if (e.target.id === 'l-ver') $('#l-senha').type = e.target.checked ? 'text' : 'password'; });
 
-if (window.__TESTE__) window.__boleia = { lerFoto:function(i, p){ return lerFoto(i, p || function(){}); }, carregarImagem:carregarImagem, iniciarOCR:iniciarOCR, planoAtivo:planoAtivo, atualizarPlano:atualizarPlano, NUVEM:NUVEM, fbBanco:function(c, o){ return fbBanco(c, o); }, fotoParaNuvem:function(b){ return fotoParaNuvem(b); }, sincronizar:sincronizar, custoPorKm:custoPorKm, contaFrete:contaFrete, agendaViagem:agendaViagem, contaViagem:contaViagem, salvar:function(){ salvar(); }, estado:function(){ return S; } };
+if (window.__TESTE__) window.__boleia = { fotoLer:fotoLer, impostoAnual:impostoAnual, contaEstadia:contaEstadia, normalizar:normalizar, celCsv:celCsv, lerFoto:function(i, p){ return lerFoto(i, p || function(){}); }, carregarImagem:carregarImagem, iniciarOCR:iniciarOCR, planoAtivo:planoAtivo, atualizarPlano:atualizarPlano, NUVEM:NUVEM, fbBanco:function(c, o){ return fbBanco(c, o); }, fotoParaNuvem:function(b){ return fotoParaNuvem(b); }, sincronizar:sincronizar, custoPorKm:custoPorKm, contaFrete:contaFrete, agendaViagem:agendaViagem, contaViagem:contaViagem, salvar:function(){ salvar(); }, estado:function(){ return S; } };
 /* Recarregou com a "página extra" do botão voltar por cima: só tira a marca, sem voltar
    (voltar aqui podia levar para fora do app quando ele é a primeira página aberta) */
 try { if (history.state && history.state.cadernoGuarda) history.replaceState(null, ''); } catch (e) {}
@@ -3030,7 +3120,7 @@ abrirBanco().then(function(ok){
 }).then(function(){
   render();
   var link = (location.hash || '').replace('#', '');
-  if (['simular', 'viagem', 'custos'].indexOf(link) >= 0 && !NUVEM.entrando) abrirPeloLink();   /* veio de uma página do site: abre a calculadora direto (as boas-vindas ficam para a próxima vez) */
+  if (['simular', 'viagem', 'custos', 'estadia', 'direitos', 'imposto'].indexOf(link) >= 0 && !NUVEM.entrando) abrirPeloLink();   /* veio de uma página do site: abre a calculadora direto (as boas-vindas ficam para a próxima vez) */
   else if (!S.boasVindas && !logado() && !NUVEM.entrando){
     if (S.nome) terminarBoasVindas(); else if (aparelho() === 'iphone') avisoAtalho(function(){ if (!logado() && !NUVEM.entrando && !S.boasVindas && $('#modal').hidden) boasVindas(1); }); else boasVindas(1);
   }
@@ -3138,7 +3228,7 @@ function irParaGoogle(email){
 function voltaDoGoogle(){
   var h = (location.hash || '').slice(1);
   if (!/(^|&)state=/.test(h) || !/(^|&)(id_token|error)=/.test(h)) return Promise.resolve(null);
-  var v = {}; h.split('&').forEach(function(p){ var i = p.indexOf('='); v[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1).replace(/\+/g, ' ')); });
+  var v = {}; h.split('&').forEach(function(p){ var i = p.indexOf('='); try { v[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1).replace(/\+/g, ' ')); } catch (e) {} });
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
   var g = lerJson(CHAVE_GOOGLE); gravarJson(CHAVE_GOOGLE, null);
   if (v.error) return Promise.resolve(null);   /* a pessoa desistiu na tela do Google */
@@ -3239,7 +3329,7 @@ function tentarSync(uidAtual, tentativa){
 function caminhoFoto(uidAtual, id){ return 'cadernos/' + uidAtual + '/fotos/' + encodeURIComponent(id); }
 function fotoParaNuvem(blob){
   if (blob.size <= FB_FOTO) return Promise.resolve(blob);
-  var modos = [[1400, 0.6], [1200, 0.55], [1000, 0.5], [900, 0.4]];
+  var modos = [[1400, 0.6], [1200, 0.55], [1000, 0.5], [900, 0.4], [700, 0.35]];
   return carregarImagem(blob).then(function(o){
     function tentar(i){
       var w = o.img.naturalWidth, h = o.img.naturalHeight, e = Math.min(1, modos[i][0] / Math.max(w, h));
@@ -4146,11 +4236,11 @@ function dataDeLocal(t){
 function numV(v, min, max){ v = (v === '' || v === null || v === undefined) ? NaN : +v; return (isFinite(v) && v >= min && v <= max) ? v : null; }
 /* Viagem guardada: só o que ele digitou. Nenhum valor daqui entra no caderno nem no Imposto de Renda. */
 function normalizarViagem(v){
-  if (!v || typeof v !== 'object' || !v.id || !dataDeLocal(v.saida)) return null;
+  if (!v || typeof v !== 'object' || !idLimpo(v.id) || !dataDeLocal(v.saida)) return null;
   var km = numV(v.km, 1, 10000); if (!km) return null;
-  return { id:String(v.id), origem:str(v.origem), destino:str(v.destino), km:Math.round(km), saida:String(v.saida).slice(0, 16),
+  return { id:idLimpo(v.id), origem:str(v.origem), destino:str(v.destino), km:Math.round(km), saida:String(v.saida).slice(0, 16),
            vel:numV(v.vel, 20, 90), kml:numV(v.kml, 0.8, 15), preco:numV(v.preco, 0.5, 30), ped:numV(v.ped, 0, 100000), porDia:numV(v.porDia, 0, 10000),
-           criado:+v.criado || 0, upd:+v.upd || +v.criado || 1 };
+           criado:+v.criado || 0, upd:quandoUpd(v.upd) || quandoUpd(v.criado) || 1 };
 }
 
 /* ---------- Mapas: abrem o Google Maps ou o Waze já com o destino (link comum, sem custo) ---------- */
@@ -4430,6 +4520,9 @@ function abrirPeloLink(){
   try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
   if (h === 'simular') abrirSimulador();
   else if (h === 'viagem') abrirViagem();
+  else if (h === 'estadia') abrirEstadia();
+  else if (h === 'imposto') mostrarAba('imposto', true);
+  else if (h === 'direitos'){ mostrarAba('manual', true); setTimeout(function(){ var d = $('#direitos'); if (d) d.scrollIntoView({ block:'start' }); }, 50); }
   else if (h === 'custos'){ mostrarAba('caminhao', true); setTimeout(function(){ var c = $('#custo-km'); if (c) c.scrollIntoView({ block:'start' }); }, 50); }
 }
 
@@ -4525,7 +4618,7 @@ function montarPdf(JsPDF, d, fotos){
   function novaPagina(){ rodape(); doc.addPage(); pagina++; y = 18; }
   function precisa(h){ if (y + h > 278) novaPagina(); }
   function titulo(t){
-    precisa(16); y += 4;
+    precisa(34); y += 4;
     doc.setFont('helvetica', 'bold'); doc.setFontSize(13.5); cor(AZUL); doc.text(pdfTxt(t), M, y); y += 2.5;
     doc.setDrawColor(AZUL[0], AZUL[1], AZUL[2]); doc.setLineWidth(0.5); doc.line(M, y, W - M, y); y += 6;
   }
@@ -4595,6 +4688,16 @@ function montarPdf(JsPDF, d, fotos){
   if (d.c.gSem > 0) paragrafo('Gastos sem nota guardada, fora da conta: ' + brl(d.c.gSem) + ' (' + d.c.qtdSemNota + (d.c.qtdSemNota === 1 ? ' anotação' : ' anotações') + ').', 9.5);
   y += 1;
   paragrafo('Onde lançar: parcela isenta em Rendimentos Isentos e Não Tributáveis, código 13 (ou 09, a critério do contador), com o CNPJ do MEI. Parcela tributável em Rendimentos Tributáveis Recebidos de Pessoa Jurídica.', 9.5);
+
+  var est = estimarImposto(d.ano, d.c.trib);
+  if (est) paragrafo('Imposto estimado do ano: ' + brl(est.imposto) + ' (tabela de ' + IR_BASE + ', desconto simplificado' + (est.outra ? ', somando ' + brl(est.outra) + ' de outra renda tributável informada' : ', sem outra renda informada') + ').', 9.5);
+
+  titulo('Receita bruta mês a mês e boletos DAS');
+  var linMes = [];
+  for (var mm = 1; mm <= 12; mm++) linMes.push([MESES[mm - 1], brl(soma(d.fretes.filter(function(f){ return mesDe(f.data) === mm; }))), brl(soma(d.gastos.filter(function(g){ return mesDe(g.data) === mm; }))),
+    dasPago(d.ano, mm) ? 'Pago' : (dasAplica(d.ano, mm) ? 'Não marcado' : 'Antes do MEI')]);
+  tabela([{ t:'Mês', w:44 }, { t:'Receita bruta (fretes)', w:48, dir:true }, { t:'Gastos', w:44, dir:true }, { t:'Boleto DAS', w:larg - 136, dir:true }], linMes, null);
+  paragrafo('Base para o Relatório Mensal das Receitas Brutas do MEI e para conferir o limite de ' + brl(limiteDoAno(d.ano).valor) + ' em ' + d.ano + '.', 9.5);
 
   titulo('3. Gastos do caminhão por tipo');
   tabela([{ t:'Tipo', w:70 }, { t:'Com nota', w:36, dir:true }, { t:'Sem nota', w:36, dir:true }, { t:'Total', w:larg - 142, dir:true }],
@@ -4823,7 +4926,7 @@ function conferirPlano(){
   toast('Conferindo...');
   atualizarPlano().then(function(){
     if (planoAtivo()){ fecharModal(true); render(); abrirPlano(); }
-    else aviso('Ainda não chegou', 'O pagamento ainda não apareceu. Pix e cartão costumam levar poucos minutos; boleto leva até 3 dias úteis. Confira se pagou com o e-mail ' + ((NUVEM.user && NUVEM.user.email) || 'da sua conta') + '.');
+    else aviso('Ainda não chegou', 'O pagamento ainda não apareceu. Pix e cartão costumam levar poucos minutos; boleto leva até 3 dias úteis. Confira se pagou com o e-mail ' + esc((NUVEM.user && NUVEM.user.email) || 'da sua conta') + '.');
   });
 }
 /* Cartão na aba Ajuda (só aparece com a cobrança ligada) */
@@ -4882,7 +4985,7 @@ function atalhoHtml(){
       '<div class="modal-botoes"><button type="button" class="btn btn-azul btn-largo" data-acao="fechar-modal">Entendi</button></div>';
     return h;
   }
-  h += '<p class="atalho-porque">Ele vira um ícone 🚚 e abre com <strong>um toque</strong>, mesmo sem internet.</p>';
+  h += '<p class="atalho-porque">Ele vira um ícone e abre com <strong>um toque</strong>, mesmo sem internet.</p>';
   if (ap === 'iphone' && temAnotacoes() && !logado() && nuvemConfigurada())
     h += '<div class="alerta alerta-ambar"><strong>Primeiro, entre na sua conta.</strong><p>No iPhone, o ícone abre com o caderno vazio. Entrando com a mesma conta, tudo o que você já anotou aparece lá.</p>' +
       '<button type="button" class="btn btn-azul btn-largo" data-acao="login">Entrar na minha conta</button></div>';
@@ -4930,6 +5033,174 @@ function sugestaoHtml(){
     '<a class="btn btn-azul btn-largo" id="link-sugestao" href="' + esc(linkSugestao()) + '">Mandar sugestão ou problema</a>' +
     '<p class="ajuda" style="margin:12px 0 0">Se o e-mail não abrir, escreva para <strong style="overflow-wrap:anywhere">' + esc(CFG.contato) + '</strong></p>' +
     '<button type="button" class="btn-link" data-acao="copiar-contato">Copiar o e-mail</button></section>';
+}
+
+
+/* =========================================================
+   MEI SEM APERTO: imposto estimado, preciso de contador?,
+   datas do ano, direitos no frete, estadia e fechamento do mês.
+   Regras conferidas em 23/12/2026 nas leis e na Receita/ANTT.
+   ========================================================= */
+/* os números das tabelas ficam no começo do app.js (IR_BASE, IR_FAIXAS, ESTADIA_VALOR...) */
+
+function impostoAnual(tributavel){
+  var t = Math.max(0, +tributavel || 0), base = t - Math.min(t * 0.20, 17640), i, bruto = 0;
+  for (i = 0; i < IR_FAIXAS.length; i++) if (base <= IR_FAIXAS[i][0]){ bruto = Math.max(0, base * IR_FAIXAS[i][1] - IR_FAIXAS[i][2]); break; }
+  if (t <= IR_ZERO) return 0;
+  var reduz = t <= IR_REDUZ_ATE ? Math.max(0, 8429.73 - 0.095575 * t) : 0;
+  return r2(Math.max(0, bruto - reduz));
+}
+function outraRenda(ano){ return +(S.outraRenda || {})[ano] || 0; }
+function estimarImposto(ano, trib){
+  if (ano < IR_BASE) return null;
+  var outra = outraRenda(ano), total = r2(trib + outra);
+  return { outra:outra, total:total, imposto:impostoAnual(total) };
+}
+
+function impostoEstimadoHtml(ano, c){
+  var e = estimarImposto(ano, c.trib);
+  if (!e) return '';
+  var h = '<div class="caixa-lucro' + (e.imposto > 0 ? ' atencao' : '') + '"><span class="rotulo">Imposto estimado do ano</span>' +
+    '<span class="valor-gigante" id="ir-estimado">' + brl(e.imposto) + '</span>' +
+    '<p class="ajuda" style="margin:6px 0 0">' + (e.imposto > 0 ?
+      'Conta com ' + brl(e.total) + ' de renda tributável e o desconto simplificado.' :
+      'Quem tem até <strong>R$ 60 mil por ano</strong> de renda tributável não paga imposto. A sua, até agora, é de ' + brl(e.total) + '.') + '</p></div>';
+  h += '<details class="config" style="margin-top:14px"' + (e.outra ? ' open' : '') + '><summary>Tem outra renda? Aposentadoria, salário, aluguel</summary><div class="dentro">' +
+    '<p>O imposto é sobre a soma. Coloque só a parte <strong>tributável</strong> do ano inteiro: ela está no informe de rendimentos de quem paga.</p>' +
+    campoDinheiro('ir-outra', 'Outra renda tributável em ' + ano, e.outra || '') +
+    '<button type="button" class="btn btn-azul btn-largo" data-acao="outra-renda">Calcular de novo</button></div></details>';
+  return h + '<p class="ajuda" style="margin-top:12px">É uma estimativa com as regras de ' + IR_BASE + '. Quem dá o valor final é o programa da Receita.</p>';
+}
+function salvarOutraRenda(){
+  var t = $('#ir-outra').value.trim(), v = t ? lerValor(t) : 0;
+  if (!(v >= 0)){ aviso('Outra renda', 'Digite o valor do ano inteiro. Exemplo: 24000. Se não tem, deixe em branco.'); return; }
+  if (v > 0) S.outraRenda[UI.ano] = r2(v); else delete S.outraRenda[UI.ano];
+  salvar(); renderImposto(); toast('Conta do imposto atualizada');
+}
+
+/* ---------- Preciso de contador? ---------- */
+function precisaContador(ano){
+  var c = calcularIR(ano), lim = limiteDoAno(ano).valor, e = estimarImposto(ano, c.trib);
+  if (c.bruto > lim) return { nivel:'sim', motivo:'Você passou do limite do MEI Caminhoneiro (' + brl(lim) + '). Um contador precisa cuidar da mudança para Microempresa.' };
+  if (e ? e.imposto > 0 : c.trib > 33888) return { nivel:'talvez', motivo:'Pela conta simples ' + (e ? 'daria cerca de <strong>' + brl(e.imposto) + '</strong> de imposto' : 'pode haver imposto a pagar') + '. Com a escrituração feita por um contador, o lucro comprovado pode ficar isento. Peça o preço e compare.' };
+  if (c.bruto > lim * 0.8) return { nivel:'talvez', motivo:'Você já usou mais de 80% do limite do MEI. Uma conversa agora evita susto no fim do ano.' };
+  return { nivel:'nao', motivo:'Pelo que está anotado, dá para fazer sozinho: pagar o DAS todo mês e entregar as duas declarações do ano, com os números desta tela.' };
+}
+function contadorHtml(ano){
+  var p = precisaContador(ano), t = { nao:['ok', '🟢 Dá para fazer sozinho'], talvez:['atencao', '🟡 Vale consultar uma vez'], sim:['vencido', '🔴 Procure um contador'] }[p.nivel];
+  return '<section class="cartao" id="precisa-contador" aria-labelledby="t-prec"><h2 id="t-prec">Preciso de contador?</h2>' +
+    '<p><span class="status ' + t[0] + '">' + t[1] + '</span></p><p>' + p.motivo + '</p>' +
+    '<details class="config"><summary>Quando o contador faz falta</summary><div class="dentro"><ul class="lista-simples">' +
+      '<li>Passou do limite de faturamento do MEI.</li><li>Contratou empregado.</li><li>Quer comprovar um lucro isento maior que 8%.</li>' +
+      '<li>Comprou ou vendeu caminhão, casa ou terreno no ano.</li><li>Recebeu carta ou aviso da Receita.</li></ul>' +
+      '<p>Nesses casos, mande o <strong>relatório do ano</strong> (botão no fim desta tela). Ele já leva fretes, gastos por tipo, mês a mês, boletos e as fotos dos recibos.</p></div></details></section>';
+}
+
+/* ---------- Datas do ano ---------- */
+function datasDoMei(){
+  var a = new Date().getFullYear(), hoje = hojeISO(), h = new Date();
+  var das = isoDe(h.getDate() <= 20 ? new Date(a, h.getMonth(), 20) : new Date(a, h.getMonth() + 1, 20));
+  var dasn = a + '-05-31'; if (dasn < hoje) dasn = (a + 1) + '-05-31';
+  var l = [
+    { id:'das', data:das, titulo:'Pagar o boleto DAS', explica:'Todo mês, dia 20, no aplicativo MEI ou em gov.br/mei.', regra:'RRULE:FREQ=MONTHLY;BYMONTHDAY=18', avisa:-2 },
+    { id:'dasn', data:dasn, titulo:'Entregar a declaração anual do MEI', explica:'De graça em gov.br/mei. Obrigatória mesmo sem faturamento.', regra:'RRULE:FREQ=YEARLY', avisa:-30 },
+    { id:'irpf', data:dasn, titulo:'Entregar o Imposto de Renda', explica:'Só para quem é obrigado. A Receita confirma o prazo todo ano, em março.', regra:'RRULE:FREQ=YEARLY', avisa:-45 }
+  ];
+  if (ehISO(S.caminhao.rntrcValidade) && S.caminhao.rntrcValidade >= hoje) l.push({ id:'rntrc', data:S.caminhao.rntrcValidade, titulo:'Renovar o RNTRC', explica:'De graça, pela internet, com a conta gov.br.', regra:'', avisa:-30 });
+  if (ehISO(S.caminhao.tacografo) && S.caminhao.tacografo >= hoje) l.push({ id:'taco', data:S.caminhao.tacografo, titulo:'Aferir o tacógrafo', explica:'Data do certificado do Inmetro.', regra:'', avisa:-15 });
+  return l.sort(function(x, y){ return x.data < y.data ? -1 : 1; });
+}
+function dataLembrete(d){ var x = dataDeISO(d.data); x.setDate(x.getDate() + d.avisa); if (x < inicioDia(new Date())) x = inicioDia(new Date()); return isoDe(x); }
+function linkLembrete(d){
+  var ini = dataLembrete(d), dep = dataDeISO(ini); dep.setDate(dep.getDate() + 1);
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(d.titulo) + '&details=' + encodeURIComponent(d.explica) +
+    '&dates=' + ini.replace(/-/g, '') + '/' + isoDe(dep).replace(/-/g, '') + (d.regra ? '&recur=' + encodeURIComponent(d.regra) : '');
+}
+function datasHtml(){
+  return '<section class="cartao" id="datas-mei" aria-labelledby="t-datas"><h2 id="t-datas">Datas para não esquecer</h2><ul class="lista-datas">' + datasDoMei().map(function(d){
+    var n = diasAte(d.data);
+    return '<li><div class="folhinha" aria-hidden="true"><b>' + d.data.slice(8) + '</b>' + MESES_CURTO[mesDe(d.data) - 1] + '</div><div><strong>' + d.titulo + '</strong>' +
+      '<span class="ajuda">' + (n === 0 ? 'É hoje. ' : n === 1 ? 'É amanhã. ' : 'Faltam ' + n + ' dias. ') + d.explica + '</span>' +
+      '<a href="' + esc(linkLembrete(d)) + '" target="_blank" rel="noopener noreferrer">Pôr aviso na agenda do Google</a></div></li>';
+  }).join('') + '</ul><p class="ajuda">O Boleia não manda mensagem. O aviso na agenda toca no celular mesmo com o Boleia fechado.</p></section>';
+}
+
+/* ---------- Direitos no frete ---------- */
+function direitosHtml(){
+  function d(t, x){ return '<details class="config"><summary>' + t + '</summary><div class="dentro">' + x + '</div></details>'; }
+  return '<section class="cartao" id="direitos" aria-labelledby="t-dir"><h2 id="t-dir">⚖️ Seus direitos no frete</h2><p>O que a lei garante para o caminhoneiro autônomo. Toque para abrir.</p>' +
+    d('Pedágio é de quem contrata', '<p>O <strong>vale-pedágio</strong> deve ser pago <strong>adiantado</strong> e <strong>separado do frete</strong>. Quem não paga pode ter que indenizar o motorista em duas vezes o valor do frete. O prazo para cobrar é de 12 meses.</p><p>No Boleia, não some o vale-pedágio no valor do frete: ele não é ganho seu.</p><p class="ajuda">Lei 10.209/2001, arts. 1º a 3º e 8º.</p>') +
+    d('Frete tem preço mínimo', '<p>A ANTT publica o <strong>piso mínimo</strong>. Quem contrata abaixo dele pode ser multado e ter que indenizar o motorista. O autônomo não é multado por ter aceitado.</p><p><a href="https://calculadorafrete.antt.gov.br/" target="_blank" rel="noopener noreferrer">Abrir a calculadora oficial da ANTT</a></p><p class="ajuda">Lei 13.703/2018, art. 5º, atualizada pela Lei 15.485/2026.</p>') +
+    d('Esperou mais de 5 horas? Tem estadia', '<p>Passou de 5 horas para carregar ou descarregar, você tem direito a receber por tonelada e por hora. A empresa é obrigada a dar um papel com a <strong>hora em que você chegou</strong>. Peça sempre.</p><button type="button" class="btn btn-azul btn-largo" data-acao="estadia">Calcular a estadia</button><p class="ajuda">Lei 11.442/2007, art. 11.</p>') +
+    d('CIOT é obrigação de quem contrata', '<p>Todo frete pago precisa do <strong>CIOT</strong>, o número que registra a viagem na ANTT. Quando o motorista é autônomo (TAC), quem faz é o <strong>contratante</strong>. Peça o número antes de carregar e não pague por ele.</p><p class="ajuda">Lei 13.703/2018, art. 7º, com a redação da Lei 15.485/2026.</p>') +
+    d('Você escolhe onde recebe', '<p>O frete vai para a conta que <strong>você</strong> escolher, sua ou de parente próximo. O contratante não pode obrigar a usar um banco ou cartão dele.</p><p class="ajuda">Lei 11.442/2007, art. 5º-A.</p>') +
+    '<p class="ajuda" style="margin-top:14px">Conferido em dezembro de 2026. Para reclamar: ANTT, telefone 166. Numa briga na Justiça, procure o sindicato ou um advogado.</p></section>';
+}
+
+/* ---------- Estadia ---------- */
+function contaEstadia(horas, ton, valor){
+  var h = Math.max(0, +horas || 0), passou = Math.max(0, h - ESTADIA_HORAS);
+  var cobra = Math.ceil(r2(passou));                       /* "por tonelada/hora ou fração" */
+  return { horas:h, passou:passou, cobra:cobra, total:r2(cobra * ton * valor) };
+}
+var ESTADIA = null;
+function abrirEstadia(){
+  FORM = { tipo:'estadia' };
+  abrirModal('<div class="modal-topo"><h2 id="m-tit" tabindex="-1">⏱️ Quanto vale a espera?</h2><button type="button" class="btn btn-claro fechar" data-acao="fechar-modal" aria-label="Fechar">✕</button></div>' +
+    '<p>As primeiras <strong>5 horas</strong> são livres. Depois disso, a espera é paga.</p>' +
+    campoTexto('e-horas', 'Quantas horas você ficou esperando', '', 'Ex.: 9 ou 9:30', ' inputmode="text"') +
+    campoTexto('e-ton', 'Quantas toneladas o caminhão carrega', '', 'Ex.: 14', ' inputmode="decimal"') +
+    '<p class="ajuda">Vale a capacidade do caminhão, mesmo que a carga seja menor.</p>' +
+    '<div id="e-erro" class="erro" role="alert"></div><div id="e-res" aria-live="polite"></div>' +
+    '<div class="modal-botoes"><button type="button" class="btn btn-verde btn-largo" data-acao="estadia-calcular">Calcular</button></div>');
+}
+function lerHoras(t){
+  t = String(t || '').trim().toLowerCase().replace(/\s+/g, '');
+  var m = /^(\d{1,3})(?::|h)(\d{1,2})?(?:min|m)?$/.exec(t);
+  if (m) return (+(m[2] || 0) < 60) ? +m[1] + (+(m[2] || 0)) / 60 : null;
+  var n = +t.replace('h', '').replace(',', '.'); return t && isFinite(n) && n > 0 && n <= 720 ? n : null;
+}
+function calcularEstadia(){
+  var h = lerHoras($('#e-horas').value), t = +$('#e-ton').value.trim().replace(',', '.'), erros = [];
+  if (!h) erros.push('Digite as horas. Exemplo: 9 ou 9:30');
+  if (!(t > 0 && t <= 200)) erros.push('Digite as toneladas do caminhão. Exemplo: 14');
+  if (erros.length){ $('#e-res').innerHTML = ''; return mostrarErro('e-erro', erros); }
+  $('#e-erro').textContent = '';
+  var r = contaEstadia(h, t, ESTADIA_VALOR); r.ton = t; ESTADIA = r;
+  $('#e-res').innerHTML = r.total > 0 ?
+    '<div class="caixa-lucro"><span class="rotulo">Você tem direito a</span><span class="valor-gigante verde">' + brl(r.total) + '</span><p class="ajuda" style="margin:6px 0 0">' + r.cobra + (r.cobra === 1 ? ' hora' : ' horas') + ' além das 5 × ' + fmtNum(t, t % 1 ? 1 : 0) + ' t × ' + brl(ESTADIA_VALOR) + '. Hora quebrada conta inteira.</p></div>' +
+    '<button type="button" class="btn btn-whats btn-largo" style="margin-top:14px" data-acao="estadia-mandar">Mandar a cobrança no WhatsApp</button>' +
+    '<p class="ajuda" style="margin-top:12px">Valor da ANTT em 2026. Se o contrato combinou outra coisa por escrito, confira o contrato. Guarde o papel com a hora da chegada.</p>' :
+    '<div class="alerta alerta-azul"><p>Ainda está dentro das <strong>5 horas</strong> livres. Peça o papel com a hora da chegada, para o caso de demorar mais.</p></div>';
+}
+function textoEstadia(){
+  if (!ESTADIA) return '';
+  return 'Estadia a receber: ' + brl(ESTADIA.total) + '\n' + 'Espera de ' + fmtNum(ESTADIA.horas, ESTADIA.horas % 1 ? 1 : 0) + ' h, caminhão de ' + fmtNum(ESTADIA.ton, ESTADIA.ton % 1 ? 1 : 0) + ' t.\n' +
+    'Lei 11.442/2007, art. 11: depois de 5 horas, ' + brl(ESTADIA_VALOR) + ' por tonelada/hora (valor da ANTT em 2026).\n\nConta feita no Boleia: ' + enderecoApp().replace(/app\/$/, '') + 'calculadora-de-estadia/';
+}
+
+/* ---------- Fechamento do mês (para o dono da frota ou a família) ---------- */
+function linhasFechamento(ano, mes){
+  var L = lancDoMes(ano, mes).slice().sort(function(a, b){ return a.data < b.data ? -1 : 1; });
+  var l = [['Boleia fechamento', '1', S.nome || '', S.caminhao.placa || '', S.perfil.modelo || '', String(ano), pad(mes)],
+           ['Data', 'Tipo', 'Categoria', 'Valor', 'Origem', 'Destino', 'Observação', 'Nota', 'Litros', 'KM']];
+  L.forEach(function(x){
+    l.push([x.data, x.tipo, x.tipo === 'gasto' ? x.categoria : '', numBR(x.valor), x.origem, x.destino, x.obs, x.tipo === 'gasto' ? (x.nota ? 'sim' : 'nao') : '', x.litros ? String(x.litros).replace('.', ',') : '', x.kmPainel || '']);
+  });
+  return l;
+}
+function mandarFechamento(){
+  var ano = UI.ano, mes = UI.mes;
+  if (!lancDoMes(ano, mes).length){ aviso('Nada para mandar', 'Não há anotações em ' + MESES[mes - 1] + ' de ' + ano + '.'); return; }
+  var csv = '\ufeff' + linhasFechamento(ano, mes).map(function(r){ return r.map(celCsv).join(';'); }).join('\r\n');
+  var quem = semAcento(S.caminhao.placa || S.nome || 'caminhao').replace(/[^A-Za-z0-9]/g, '');
+  var nome = 'fechamento-' + quem + '-' + ano + '-' + pad(mes) + '.csv', arq = null;
+  if (window.__TESTE__) window.__ultimoFechamento = csv;
+  try { arq = new File([csv], nome, { type:'text/csv' }); } catch (e) {}
+  if (!window.__TESTE__ && !noComputador() && arq && navigator.canShare && navigator.canShare({ files:[arq] })){
+    navigator.share({ files:[arq], title:'Fechamento de ' + MESES[mes - 1] }).catch(function(){}); return;
+  }
+  if (baixar(nome, csv, 'text/csv;charset=utf-8')) toast('Fechamento salvo na pasta Downloads. Mande esse arquivo.');
 }
 
 })();

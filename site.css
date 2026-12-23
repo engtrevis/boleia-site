@@ -1,5 +1,5 @@
 :root{
-  --fundo:#F8FAFC; --borda:#CBD5E1; --texto:#0F172A; --texto2:#334155; --texto3:#475569;
+  --asfalto:#171B22; --asfalto2:#2A303B; --faixa:#FFC400; --fundo:#ECEFF3; --borda:#CBD5E1; --texto:#0F172A; --texto2:#334155; --texto3:#475569;
   --verde:#15803D; --verde-fundo:#DCFCE7; --vermelho:#B91C1C; --azul:#1D4ED8; --azul-fundo:#DBEAFE;
   --ambar:#FBBF24; --ambar-fundo:#FEF3C7;
 }
@@ -67,3 +67,49 @@ footer a{font-weight:700}
 .atalho-passos li::before{content:counter(at);position:absolute;left:0;top:8px;width:38px;height:38px;border-radius:50%;background:var(--azul);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
 .atalho-passos p{margin:4px 0 8px}
 .atalho-desenho{display:block;width:100%;max-width:260px;height:auto}
+
+/* ---------- Identidade: asfalto e faixa amarela ---------- */
+header.topo,.heroi{background:var(--asfalto);color:#fff}
+header.topo{border:0}
+.marca,.topo nav a{color:#fff}
+.topo nav a:hover{color:var(--faixa)}
+.heroi{padding:36px 0 56px;position:relative}
+.heroi::after{content:"";position:absolute;left:0;right:0;bottom:18px;height:7px;background:repeating-linear-gradient(90deg,var(--faixa) 0 56px,transparent 56px 92px)}
+.heroi h1{letter-spacing:-.03em;font-weight:900;text-wrap:balance}
+.heroi .sub{color:#E3E7ED}
+.heroi>.envolve>div>.nota{color:#C3CAD5}
+.heroi .btn-azul{background:var(--faixa);color:var(--asfalto);border:none;min-height:76px;font-size:25px;padding:14px 34px;box-shadow:inset 0 0 0 5px var(--faixa),inset 0 0 0 9px var(--asfalto)}
+.heroi .destaque{background:#fff;color:var(--texto);border:0}
+.celular{border-width:9px;border-radius:34px;box-shadow:none}
+section.bloco{border-top:0}
+.placas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.placa{display:block;text-decoration:none;color:#fff;background:var(--cor);border-radius:18px;padding:26px 28px;box-shadow:inset 0 0 0 6px var(--cor),inset 0 0 0 10px var(--linha,#fff)}
+.placa b{display:block;font-size:clamp(24px,4vw,30px);line-height:1.12;font-weight:900;letter-spacing:-.02em}
+.placa span{display:block;margin-top:6px;font-size:19px}
+.placa:hover{transform:translateY(-2px)}
+.placa-ambar{--cor:var(--faixa);--linha:#171B22;color:#171B22}
+.placa-verde{--cor:var(--verde)}.placa-azul{--cor:var(--azul)}.placa-asfalto{--cor:var(--asfalto);--linha:var(--faixa)}
+@media (prefers-reduced-motion:no-preference){.placa{transition:transform .12s}}
+/* páginas de assunto: título no asfalto, texto no claro */
+.pagina .heroi{padding-bottom:52px}
+.pagina .texto{padding:28px 0 56px}
+.pagina .texto h2{margin-top:36px}
+.painel-frota{background:var(--asfalto);color:#fff;border-radius:18px;padding:22px 18px;margin:26px 0}
+.painel-frota .btn-placa{width:100%;font:inherit;font-weight:900;font-size:23px;cursor:pointer}
+.painel-frota .btn-claro{font:inherit;font-weight:900;cursor:pointer;flex:1 1 180px}
+.painel-frota select{font:inherit;font-weight:800;min-height:52px;border-radius:10px;padding:4px 12px;margin-left:8px}
+.fr-sobra{text-align:center;margin:20px 0 4px}.fr-sobra b{display:block;font-size:clamp(36px,10vw,56px);line-height:1.1;font-weight:900;color:var(--faixa);letter-spacing:-.03em}
+.fr-somas{text-align:center;color:#D5DAE2}.fr-somas b{color:#fff;white-space:nowrap}
+#fr-lista{list-style:none;padding:0;margin:18px 0;display:grid;gap:12px}
+.fr-item{background:#fff;color:var(--texto);border-radius:14px;padding:16px}
+.fr-item h3{margin:0;overflow-wrap:anywhere}.fr-sub{margin:0 0 10px;color:var(--texto3)}
+.fr-item dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0}
+.fr-item dt{font-size:16px;color:var(--texto3)}.fr-item dd{margin:0;font-weight:800;font-size:20px}
+.fr-item .bom{color:var(--verde)}.fr-item .ruim{color:var(--vermelho)}
+@media print{header,footer,.heroi,.texto>.envolve>:not(.painel-frota),.painel-frota .btn,#fr-aviso{display:none!important}.painel-frota{background:#fff;color:#000}.fr-sobra b,.fr-somas,.fr-somas b{color:#000}.fr-item{border:1px solid #999;break-inside:avoid}}
+.heroi>.envolve>div:not(.destaque) .nota{color:#C3CAD5}
+.pagina .heroi .nota{color:#C3CAD5}
+.so-pc{margin-top:28px;max-height:330px;border-bottom:0;border-radius:34px 34px 0 0}
+@media (max-width:820px){.so-pc{display:none}}
+.cartao h3 a{color:var(--azul)}
+.heroi .so-pc{border-color:var(--faixa)}
