@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-e7I3Q55pn0U6KVNYJOzkb4KrmFxbQ+EadqPFRh1+aZ8='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://valhalla1.openstreetmap.de; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-iTszYLV3j8hdm4ZJhh0Gj/EbVdDq54zDipOKcddUCbo='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://valhalla1.openstreetmap.de; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#171B22">
 <meta name="color-scheme" content="light">
@@ -309,6 +309,7 @@ details.mais[open]>summary{margin-bottom:8px}
 .btn[disabled]{opacity:.6;cursor:wait}
 
 /* ---------- DAS ---------- */
+.lista-reservas{list-style:none;margin:0 0 14px;padding:0}.lista-reservas li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--borda-forte);font-size:20px}.lista-reservas .progresso{flex:1 0 100%;margin:4px 0}.lista-reservas small{flex:1 0 100%;font-size:17px}
 .das-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
 @media (max-width:389px){.das-grade{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:720px){.das-grade{grid-template-columns:repeat(4,1fr)}}
@@ -523,7 +524,7 @@ input::placeholder{color:#64748B;opacity:1}
   <div class="aviso-armaz" id="avisoArmaz" hidden>
     <div class="alerta alerta-ambar" role="alert">
       <strong>⚠️ Este aparelho não está guardando as anotações.</strong>
-      <p>Antes de fechar, vá em <strong>Ajuda</strong> e toque em <strong>Guardar cópia na nuvem</strong>. Para resolver de vez, abra o Caderno pelo Google Chrome (fora da janela anônima) ou pelo ícone na tela do celular.</p>
+      <p>Antes de fechar, vá em <strong>Ajuda</strong> e toque em <strong>cópia em arquivo</strong>. Para resolver de vez, abra o Caderno pelo Google Chrome (fora da janela anônima) ou pelo ícone na tela do celular.</p>
     </div>
   </div>
 
@@ -553,7 +554,7 @@ input::placeholder{color:#64748B;opacity:1}
    CONSTANTES
    ========================================================= */
 var CHAVE = 'boleia-v1';
-var APP_NOME = 'Boleia', VERSAO_APP = '20261223135648', PASSOS_ATALHO = {"android": "<ol class=\"atalho-passos\"><li><p>No alto da tela, à direita, toque nos <strong>três pontinhos ⋮</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Chrome com os três pontinhos marcados no alto, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"16\" y=\"22\" width=\"162\" height=\"28\" rx=\"14\" fill=\"#E2E8F0\"/><text x=\"30\" y=\"41\" font-size=\"13\" fill=\"#0F172A\">boleia.pages.dev</text><circle cx=\"208\" cy=\"36\" r=\"21\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><circle cx=\"208\" cy=\"26\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"36\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"46\" r=\"3.6\" fill=\"#0F172A\"/><rect x=\"22\" y=\"74\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"92\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"110\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Na lista, toque em <strong>\"Adicionar à tela inicial\"</strong> (em alguns celulares está escrito \"Instalar app\")</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar à tela inicial marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à tela inicial</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Instalar\"</strong> ou <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Instalar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"128\" y=\"80\" width=\"96\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"176.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Instalar</text></svg></li></ol>", "samsung": "<ol class=\"atalho-passos\"><li><p>Embaixo da tela, à direita, toque nos <strong>três risquinhos ☰</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do navegador da Samsung com os três risquinhos marcados embaixo, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"208\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g stroke=\"#0F172A\" stroke-width=\"3.5\" stroke-linecap=\"round\"><path d=\"M199 97h18M199 104h18M199 111h18\"/></g></svg></li><li><p>Toque em <strong>\"Adicionar página a\"</strong> e depois em <strong>\"Tela inicial\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar página a marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar página a</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>", "iphone": "<ol class=\"atalho-passos\"><li><p>Toque no botão <strong>Compartilhar</strong>: o quadrado com a seta para cima. Se ele não aparecer, toque antes nos <strong>três pontinhos •••</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Safari com o botão Compartilhar marcado embaixo: um quadrado com uma seta para cima\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#1D4ED8\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M115 101h-4v16h18v-16h-4M120 109v-17M115 97l5-5 5 5\"/></g><g fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M34 96l-7 8 7 8M206 96l7 8-7 8\"/></g></svg></li><li><p>Arraste a lista para cima e toque em <strong>\"Adicionar à Tela de Início\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Lista com a opção Adicionar à Tela de Início marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à Tela de Início</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>"};
+var APP_NOME = 'Boleia', VERSAO_APP = '20261223142325', PASSOS_ATALHO = {"android": "<ol class=\"atalho-passos\"><li><p>No alto da tela, à direita, toque nos <strong>três pontinhos ⋮</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Chrome com os três pontinhos marcados no alto, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"16\" y=\"22\" width=\"162\" height=\"28\" rx=\"14\" fill=\"#E2E8F0\"/><text x=\"30\" y=\"41\" font-size=\"13\" fill=\"#0F172A\">boleia.pages.dev</text><circle cx=\"208\" cy=\"36\" r=\"21\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><circle cx=\"208\" cy=\"26\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"36\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"46\" r=\"3.6\" fill=\"#0F172A\"/><rect x=\"22\" y=\"74\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"92\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"110\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Na lista, toque em <strong>\"Adicionar à tela inicial\"</strong> (em alguns celulares está escrito \"Instalar app\")</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar à tela inicial marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à tela inicial</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Instalar\"</strong> ou <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Instalar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"128\" y=\"80\" width=\"96\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"176.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Instalar</text></svg></li></ol>", "samsung": "<ol class=\"atalho-passos\"><li><p>Embaixo da tela, à direita, toque nos <strong>três risquinhos ☰</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do navegador da Samsung com os três risquinhos marcados embaixo, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"208\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g stroke=\"#0F172A\" stroke-width=\"3.5\" stroke-linecap=\"round\"><path d=\"M199 97h18M199 104h18M199 111h18\"/></g></svg></li><li><p>Toque em <strong>\"Adicionar página a\"</strong> e depois em <strong>\"Tela inicial\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar página a marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar página a</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>", "iphone": "<ol class=\"atalho-passos\"><li><p>Toque no botão <strong>Compartilhar</strong>: o quadrado com a seta para cima. Se ele não aparecer, toque antes nos <strong>três pontinhos •••</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Safari com o botão Compartilhar marcado embaixo: um quadrado com uma seta para cima\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#1D4ED8\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M115 101h-4v16h18v-16h-4M120 109v-17M115 97l5-5 5 5\"/></g><g fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M34 96l-7 8 7 8M206 96l7 8-7 8\"/></g></svg></li><li><p>Arraste a lista para cima e toque em <strong>\"Adicionar à Tela de Início\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Lista com a opção Adicionar à Tela de Início marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à Tela de Início</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>"};
 var ICONES = {"camera": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 8a2 2 0 0 1 2-2h2.500L9 3.500h6L16.500 6H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/></svg>", "rota": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"6\" cy=\"19\" r=\"2.500\"/><path d=\"M18 9.500s4-3.300 4-5.500a4 4 0 0 0-8 0c0 2.200 4 5.500 4 5.500z\" transform=\"translate(0 1.500)\"/><path d=\"M8.500 19H16a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h2\"/></svg>", "relogio": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9.500\"/><path d=\"M12 6.500V12l3.500 2.500\"/></svg>"};
 var UFS = ['AC','AL','AM','AP','BA','CE','DF','ES','GO','MA','MG','MS','MT','PA','PB','PE','PI','PR','RJ','RN','RO','RR','RS','SC','SE','SP','TO'];
 var TETO_ANUAL = 251600;
@@ -575,6 +576,10 @@ var CATEGORIAS = [
   {id:'seguro',     nome:'Seguro / Rastreador',        icone:'🛡️'},
   {id:'documentos', nome:'Licenciamento / Documentos', icone:'📄'},
   {id:'das',        nome:'Boleto DAS do MEI',          icone:'🧾'},
+  {id:'comida',     nome:'Comida',                     icone:'🍽️'},
+  {id:'pernoite',   nome:'Pernoite / Banho',           icone:'🛏️'},
+  {id:'estacionamento', nome:'Estacionamento',         icone:'🅿️'},
+  {id:'comissao',   nome:'Comissão do agenciador',     icone:'🤝'},
   {id:'outros',     nome:'Outros',                     icone:'📦'}
 ];
 
@@ -741,6 +746,9 @@ function padrao(){
     lanc: [],
     das: {},
     dasValor: 200.52,
+    dasTipo: '',          /* '' = ainda não disse que frete faz: o app pergunta em vez de supor */
+    dasPagos: {},         /* quanto pagou em cada mês: mudar o valor do boleto não mexe no que já foi pago */
+    reserva: normalizarReserva(null),
     inicioMei: null,
     caminhao: { km:null, kmData:'', placa:'', rntrc:'', cnpj:'', tacografo:'', rntrcValidade:'', licAno:null },
     manut: {},
@@ -759,7 +767,7 @@ function padrao(){
     secUpd: {},
     dono: '',
     boasVindas: false,
-    fotoNaGaleria: true,
+    fotoNaGaleria: false,
     salvoEm: 0
   };
 }
@@ -781,6 +789,7 @@ function normalizar(o){
         if (lt) x.litros = Math.round(lt * 100) / 100;
         if (km) x.kmPainel = Math.round(km);
       }
+      if (l.tipo === 'frete'){ var kf = numOuNulo(l.km, 1, 30000), sp = normalizarSep(l.sep); if (kf) x.km = Math.round(kf); if (sp) x.sep = sp; }
       return x;
     });
   }
@@ -793,6 +802,12 @@ function normalizar(o){
     });
   }
   if (isFinite(+o.dasValor) && +o.dasValor > 0) d.dasValor = r2(o.dasValor);
+  d.dasTipo = ['icms','iss','dois','outro'].indexOf(o.dasTipo) >= 0 ? o.dasTipo : (o.secUpd && o.secUpd.dasValor ? 'outro' : '');
+  if (o.dasPagos && typeof o.dasPagos === 'object') Object.keys(o.dasPagos).forEach(function(a){
+    if (!/^\d{4}$/.test(a) || !o.dasPagos[a] || typeof o.dasPagos[a] !== 'object') return;
+    Object.keys(o.dasPagos[a]).forEach(function(m){ var v = +o.dasPagos[a][m]; if (+m >= 1 && +m <= 12 && v > 0 && v < 1e5){ if (!d.dasPagos[a]) d.dasPagos[a] = {}; d.dasPagos[a][+m] = r2(v); } });
+  });
+  d.reserva = normalizarReserva(o.reserva);
   if (o.inicioMei && typeof o.inicioMei === 'object'){
     var ia = +o.inicioMei.ano, im = +o.inicioMei.mes;
     if (ia >= 2000 && ia <= 2100 && im >= 1 && im <= 12) d.inicioMei = {ano:ia, mes:im};
@@ -836,7 +851,8 @@ function normalizar(o){
   if (ehISO(o.ultimaNuvem)) d.ultimaNuvem = o.ultimaNuvem;
   if (typeof o.nome === 'string' && o.nome.trim()) d.nome = str(o.nome).trim().slice(0, 40);
   if (typeof o.boasVindas === 'boolean') d.boasVindas = o.boasVindas;
-  if (typeof o.fotoNaGaleria === 'boolean') d.fotoNaGaleria = o.fotoNaGaleria;
+  /* antes vinha ligado sem ninguém escolher: só continua ligado para quem mexeu na opção */
+  if (typeof o.fotoNaGaleria === 'boolean') d.fotoNaGaleria = o.fotoNaGaleria && !!(o.secUpd && o.secUpd.fotoNaGaleria);
   if (+o.salvoEm > 0) d.salvoEm = +o.salvoEm;
   if (o.perfil && typeof o.perfil === 'object'){
     d.perfil.modelo = str(o.perfil.modelo).slice(0, 60);
@@ -915,6 +931,8 @@ function anosDisponiveis(){
 
 /* ---------- DAS ---------- */
 function dasPago(ano, mes){ return !!(S.das[ano] && S.das[ano][mes]); }
+/* Quanto foi pago no mês; quem marcou antes desta versão não tem o valor, então vale o do boleto atual */
+function dasValorPago(ano, mes){ return (S.dasPagos[ano] && S.dasPagos[ano][mes]) || S.dasValor; }
 function dasAplica(ano, mes){
   if (!S.inicioMei) return true;
   return ano * 12 + mes >= S.inicioMei.ano * 12 + S.inicioMei.mes;
@@ -1025,14 +1043,30 @@ function alertaDasHtml(){
   return '';
 }
 
+/* Primeiro uso: pergunta que frete faz, em vez de supor o valor */
+var DAS_TIPOS = { icms:195.52, iss:199.52, dois:200.52 };
+function dasPerguntaHtml(){
+  if (S.dasTipo) return '';
+  return '<div class="alerta alerta-ambar" id="das-pergunta"><strong>Que frete você faz?</strong><p>O valor do boleto depende disso. Se tiver o boleto na mão, vale o que está escrito nele.</p><div class="botoes-valor">' +
+    '<button type="button" class="btn btn-claro" data-acao="das-tipo" data-valor="icms">Entre cidades ou estados</button><button type="button" class="btn btn-claro" data-acao="das-tipo" data-valor="iss">Só dentro da cidade</button><button type="button" class="btn btn-claro" data-acao="das-tipo" data-valor="dois">Os dois</button></div></div>';
+}
+function escolherDasTipo(t){ if (!DAS_TIPOS[t]) return; congelarDasPagos(); S.dasTipo = t; S.dasValor = DAS_TIPOS[t]; salvar(); render(); toast('Boleto de ' + brl(S.dasValor)); }
+/* Antes de mudar o valor: grava nos meses já pagos quanto eles custaram */
+function congelarDasPagos(){
+  Object.keys(S.das).forEach(function(a){ Object.keys(S.das[a]).forEach(function(m){
+    if (!S.das[a][m] || (S.dasPagos[a] && S.dasPagos[a][m])) return;
+    if (!S.dasPagos[a]) S.dasPagos[a] = {}; S.dasPagos[a][m] = S.dasValor;
+  }); });
+}
+
 function dasHtml(){
-  var ano = UI.ano, n = 0, aplic = 0, atrasados = [], naoMarcados = 0;
+  var ano = UI.ano, n = 0, totalPago = 0, aplic = 0, atrasados = [], naoMarcados = 0;
   var rotulos = { pago:'✓ Pago', atrasado:'Atrasado', naomarcado:'Não marcado', vence:'Vence dia 20', pendente:'Pendente', futuro:'Ainda não', naoaplica:'Antes do MEI' };
   var grade = '';
   for (var m = 1; m <= 12; m++){
     var st = dasStatus(ano, m);
     if (st !== 'naoaplica') aplic++;
-    if (st === 'pago') n++;
+    if (st === 'pago'){ n++; totalPago += dasValorPago(ano, m); }
     if (st === 'atrasado') atrasados.push(MESES[m - 1]);
     if (st === 'naomarcado') naoMarcados++;
     var venc = vencimentoDas(ano, m);
@@ -1057,11 +1091,12 @@ function dasHtml(){
   return '<section class="cartao" aria-labelledby="t-das">' +
     '<h2 id="t-das">🧾 Boletos DAS do MEI em ' + ano + '</h2>' +
     '<p>O boleto de cada mês vence no <strong>dia 20 do mês seguinte</strong>. Exemplo: o de Janeiro vence em 20 de Fevereiro. Depois de pagar, toque no mês para marcar.</p>' +
+    dasPerguntaHtml() + (ano > IR_BASE ? '<div class="alerta alerta-azul"><p>O valor do boleto <strong>muda em janeiro</strong>, com o salário mínimo. Em ' + ano + ', confira o valor no próprio boleto.</p></div>' : '') +
     alertaAtraso +
     '<div class="das-grade">' + grade + '</div>' +
-    '<p style="font-size:21px">Pagos em ' + ano + ': <strong>' + n + ' de ' + aplic + '</strong>, somando <strong>' + brl(n * S.dasValor) + '</strong> (boleto de ' + brl(S.dasValor) + ').</p>' +
+    '<p style="font-size:21px">Pagos em ' + ano + ': <strong>' + n + ' de ' + aplic + '</strong>' + (n ? ', somando <strong>' + brl(totalPago) + '</strong>' : '') + (S.dasTipo ? '. Boleto atual: ' + brl(S.dasValor) : '') + '.</p>' +
     '<details class="config"><summary>⚙️ Mudar o valor do boleto ou o mês em que abri o MEI</summary><div class="dentro">' +
-      campoDinheiro('cfg-das-valor', 'Valor do boleto DAS', S.dasValor) +
+      campoDinheiro('cfg-das-valor', 'Valor do boleto DAS', S.dasTipo ? S.dasValor : '', 'Vale para os próximos boletos. Os meses já pagos <strong>não mudam</strong>.', 'Ex.: 195,52') +
       '<p class="ajuda">Toque no tipo de frete que você faz. Valores de 2026: 12% do salário mínimo (R$ 1.621) mais o imposto fixo. O valor <strong>muda todo mês de janeiro</strong>, junto com o salário mínimo: quando chegar o boleto novo, digite aqui o valor dele.</p>' +
       '<div class="botoes-valor">' +
         '<button type="button" class="btn btn-claro" data-acao="das-valor-rapido" data-valor="195.52">R$ 195,52: frete entre cidades ou estados (ICMS)</button>' +
@@ -1121,16 +1156,16 @@ function nuvemAvisoHtml(){
   if (!S.lanc.length) return '';
   var dias = diasDesde(S.ultimaNuvem);
   if (dias < 7) return '';
-  return '<div class="alerta alerta-azul nuvem-aviso"><strong>☁️ ' + (S.ultimaNuvem ? 'Faz ' + dias + ' dias da última cópia na nuvem.' : 'Você ainda não guardou uma cópia na nuvem.') + '</strong>' +
+  return '<div class="alerta alerta-azul nuvem-aviso"><strong>☁️ ' + (S.ultimaNuvem ? 'Faz ' + dias + ' dias da última cópia.' : 'Você ainda não guardou uma cópia.') + '</strong>' +
     '<p>É rapidinho e protege tudo se o celular quebrar ou for roubado.</p>' +
-    '<button type="button" class="btn btn-azul btn-largo" data-acao="copia-nuvem">☁️ Guardar cópia na nuvem</button></div>';
+    '<button type="button" class="btn btn-azul btn-largo" data-acao="copia-nuvem">💾 Guardar uma cópia</button></div>';
 }
 function nuvemRodapeHtml(){
   var fotosTxt = BANCO.fotosFora ? ' Tem ' + BANCO.fotosFora + (BANCO.fotosFora === 1 ? ' foto nova' : ' fotos novas') + ' para mandar.' : '';
   return '<section class="cartao seguranca"><h2>🔒 Seus dados</h2>' +
     '<p>' + (guardandoNoCelular() ? '✅ Tudo que você anota fica <strong>guardado neste celular</strong> na hora, mesmo sem internet.' : '⚠️ Este navegador não está guardando as anotações.') + '</p>' +
-    '<p>☁️ Última cópia na nuvem: <strong>' + (S.ultimaNuvem ? fmtData(S.ultimaNuvem) : 'nunca') + '</strong>.' + fotosTxt + '</p>' +
-    '<button type="button" class="btn ' + (diasDesde(S.ultimaNuvem) >= 7 && S.lanc.length ? 'btn-azul' : 'btn-claro') + ' btn-largo" data-acao="copia-nuvem">☁️ Guardar cópia na nuvem</button></section>';
+    '<p>💾 Última cópia guardada fora do celular: <strong>' + (S.ultimaNuvem ? fmtData(S.ultimaNuvem) : 'nunca') + '</strong>.' + fotosTxt + '</p>' +
+    '<button type="button" class="btn ' + (diasDesde(S.ultimaNuvem) >= 7 && S.lanc.length ? 'btn-azul' : 'btn-claro') + ' btn-largo" data-acao="copia-nuvem">💾 Guardar uma cópia</button></section>';
 }
 
 /* Só no endereço antigo (GitHub): leva a pessoa e as anotações para o novo */
@@ -1178,6 +1213,7 @@ function renderInicio(){
   '</div>';
   h += S.lanc.length ? painel + acoes : acoes + painel;
   h += viagensHtml();
+  h += reservaHtml();
   h += dasHtml();
   h += termometroHtml();
   h += nuvemConfigurada() ? (logado() ? '' : contaHtml()) : nuvemRodapeHtml();
@@ -1200,7 +1236,8 @@ function itemHtml(l){
   if (frete){
     var rota = [l.origem, l.destino].filter(Boolean).join(' → ');
     desc = '🚚 Frete' + (rota ? ': ' + esc(rota) : '');
-    if (l.obs) obs = '<div class="item-obs">' + esc(l.obs) + '</div>';
+    var ex = [l.obs ? esc(l.obs) : '', l.km ? fmtNum(l.km, 0) + ' km' : '', l.sep ? 'separado ' + brl(Object.keys(l.sep).reduce(function(t, k){ return t + l.sep[k]; }, 0)) : ''].filter(Boolean).join(' · ');
+    if (ex) obs = '<div class="item-obs">' + ex + '</div>';
   } else {
     desc = iconeCat(l.categoria) + ' ' + esc(nomeCat(l.categoria));
     var extra = [l.obs ? esc(l.obs) : '', l.litros ? fmtNum(l.litros, l.litros % 1 ? 2 : 0) + ' litros' : '', l.kmPainel ? 'painel ' + fmtNum(l.kmPainel, 0) + ' km' : ''].filter(Boolean).join(' · ');
@@ -1216,6 +1253,7 @@ function itemHtml(l){
     '<div class="item-botoes">' +
       (l.temFoto ? '<button type="button" class="btn btn-claro" data-acao="ver-foto" data-id="' + esc(l.id) + '">📷 Ver foto</button>' : '') +
       (!frete && !l.nota ? '<button type="button" class="btn btn-claro-verde" data-acao="nota-guardada" data-id="' + esc(l.id) + '">📁 Já guardei a nota</button>' : '') +
+      (frete && l.km && !l.sep && reservaDoFrete(l).length ? '<button type="button" class="btn btn-claro-verde" data-acao="reserva" data-id="' + esc(l.id) + '">💰 Quanto separar</button>' : '') +
       '<button type="button" class="btn btn-claro" data-acao="editar" data-id="' + esc(l.id) + '">✏️ Corrigir</button>' +
       '<button type="button" class="btn btn-claro-vermelho" data-acao="apagar" data-id="' + esc(l.id) + '">🗑️ Apagar</button>' +
     '</div></article>';
@@ -1230,7 +1268,7 @@ function renderCaderno(){
   else if (UI.filtro === 'semnota') lista = soGastos(base).filter(function(g){ return !g.nota; });
   lista = ordenar(lista);
   var tf = soma(soFretes(lista)), tg = soma(soGastos(lista));
-  var nomePeriodo = UI.periodo === 'mes' ? MESES[mes - 1] + ' de ' + ano : 'o ano de ' + ano;
+  var nomePeriodo = UI.periodo === 'mes' ? 'em ' + MESES[mes - 1] + ' de ' + ano : 'no ano de ' + ano;
 
   function botaoFiltro(v, t){ return '<button type="button" class="filtro" data-acao="filtro" data-valor="' + v + '" aria-pressed="' + (UI.filtro === v) + '">' + t + '</button>'; }
 
@@ -1258,12 +1296,12 @@ function renderCaderno(){
 
   if (!lista.length){
     h += '<div class="vazio"><span class="grande" aria-hidden="true">📭</span><p><strong>Nenhuma anotação ' +
-      (UI.filtro === 'semnota' ? 'sem nota ' : '') + 'em ' + nomePeriodo + '.</strong></p>' +
+      (UI.filtro === 'semnota' ? 'sem nota ' : '') + nomePeriodo + '.</strong></p>' +
       (UI.filtro === 'semnota' ? '<p>Ótimo: todos os gastos estão com a nota guardada.</p>' :
       '<div class="fila-botoes"><button type="button" class="btn btn-verde" data-acao="novo-frete">+ Anotar frete</button><button type="button" class="btn btn-vermelho" data-acao="novo-gasto">− Anotar gasto</button></div>') +
       '</div>';
   } else {
-    h += '<p style="font-weight:700">' + lista.length + (lista.length === 1 ? ' anotação' : ' anotações') + ' em ' + nomePeriodo + ', da mais nova para a mais antiga:</p>';
+    h += '<p style="font-weight:700">' + lista.length + (lista.length === 1 ? ' anotação' : ' anotações') + ' ' + nomePeriodo + ', da mais nova para a mais antiga:</p>';
     h += lista.map(itemHtml).join('');
   }
   h += '<div class="fila-botoes" style="margin-top:24px"><button type="button" class="btn btn-azul" data-acao="fechamento">📤 Mandar o fechamento de ' + MESES[mes - 1] + '</button><button type="button" class="btn btn-claro" data-acao="csv">📄 Baixar planilha (.csv) de ' + ano + '</button></div>';
@@ -1489,10 +1527,11 @@ function renderCaminhao(){
       '<input type="text" id="c-km" inputmode="numeric" placeholder="Ex.: 412.800" value="' + (c.km !== null ? milhar(c.km) : '') + '">' +
       (c.kmData ? '<p class="ajuda">Anotado em ' + fmtData(c.kmData) + '.</p>' : '<p class="ajuda">Atualize de vez em quando para os avisos de manutenção funcionarem.</p>') + '</div>' +
     '<div class="grade-2">' +
-      campoTexto('c-placa', 'Placa', c.placa, 'Ex.: ABC1D23', ' autocapitalize="characters"') +
-      campoTexto('c-rntrc', 'Número do RNTRC', c.rntrc, '', ' inputmode="numeric"') +
+      campoTexto('c-placa', 'Placa', c.placa, 'Ex.: ABC1D23', ' autocapitalize="characters" maxlength="8"') +
+      campoTexto('c-rntrc', 'Número do RNTRC', c.rntrc, 'Ex.: 012345678', ' inputmode="numeric"') +
     '</div>' +
-    campoTexto('c-cnpj', 'CNPJ do MEI', c.cnpj, 'Está no CCMEI', ' inputmode="numeric"') +
+    campoTexto('c-cnpj', 'CNPJ do MEI', c.cnpj, 'Está no CCMEI', ' autocapitalize="characters" maxlength="18"') +
+    '<p class="ajuda"><strong>Placa, RNTRC e CNPJ são opcionais.</strong> Servem só para sair no seu relatório para o contador e no fechamento do mês. O Boleia não consulta nem manda para ninguém.</p><div id="c-erro" class="erro" role="alert"></div>' +
     '<button type="button" class="btn btn-azul btn-largo" data-acao="caminhao-salvar">Salvar meus dados</button>' +
   '</section>';
 
@@ -1549,7 +1588,7 @@ function renderManual(){
     '<div class="bv-item"><span aria-hidden="true">🤔</span><p><strong>Antes de aceitar um frete:</strong> toque em <strong>VALE A PENA ESSE FRETE?</strong> e digite o que ofereceram. Para saber quanto dinheiro levar e onde parar, use <strong>Planejar a viagem</strong>.</p></div>' +
     '<div class="bv-item"><span aria-hidden="true">📒</span><p><strong>Errou algo?</strong> Vá em <strong>Caderno</strong>, ache a anotação e toque em <strong>Corrigir</strong>.</p></div>' +
     (nuvemConfigurada() ? '<div class="bv-item"><span aria-hidden="true">☁️</span><p><strong>Nuvem:</strong> entre com sua conta uma vez. Daí em diante as anotações e fotos sobem sozinhas quando tiver internet.</p></div>' :
-      '<div class="bv-item"><span aria-hidden="true">☁️</span><p><strong>Toda semana:</strong> toque em <strong>GUARDAR CÓPIA NA NUVEM</strong> (no fim desta página e no Início).</p></div>') +
+      '<div class="bv-item"><span aria-hidden="true">☁️</span><p><strong>Toda semana:</strong> toque em <strong>GUARDAR UMA CÓPIA</strong> (no fim desta página e no Início).</p></div>') +
     '<div class="bv-item"><span aria-hidden="true">↩️</span><p>O botão <strong>voltar</strong> do celular fecha a tela aberta. Nada se perde: tudo é guardado na hora em que você toca em Salvar.</p></div>' +
     (podeInstalar() && !noComputador() ? '<button type="button" class="btn btn-azul btn-largo" data-acao="instalar">📲 Pôr o ' + APP_NOME + ' na tela do celular</button>' : '') +
   '</section>';
@@ -1581,14 +1620,14 @@ function renderManual(){
       '<li><span>☁️ Na nuvem</span><strong>' + (logado() ? textoSituacao().txt.replace(/^\S+\s/, '') : 'não') + '</strong></li>' +
     '</ul>' +
     (nuvemConfigurada() ? '<p>Com a conta, a nuvem é automática. A cópia em arquivo é um extra: serve para mandar ao contador ou guardar no Drive.</p>' : '') +
-    '<p>O celular guarda tudo sozinho. Mas se ele <strong>quebrar, for roubado ou trocado</strong>, só a cópia na nuvem salva as anotações. Por isso, <strong>uma vez por semana</strong>:</p>' +
+    '<p>O celular guarda tudo sozinho. Mas se ele <strong>quebrar, for roubado ou trocado</strong>, só a conta ou uma cópia guardada fora dele salva as anotações.' + (nuvemConfigurada() ? '' : ' Por isso, <strong>uma vez por semana</strong>:') + '</p>' +
     '<ol class="lista-simples">' +
-      '<li>Toque em <strong>Guardar cópia na nuvem</strong>.</li>' +
-      '<li>Escolha <strong>Drive</strong> e toque em <strong>Salvar</strong>. Ou escolha <strong>WhatsApp</strong> e mande para você mesmo ou para um familiar.</li>' +
+      '<li>Toque em <strong>' + (nuvemConfigurada() ? 'Baixar ou mandar cópia em arquivo' : 'Guardar uma cópia') + '</strong>.</li>' +
+      '<li>Escolha <strong>Drive</strong> e toque em <strong>Salvar</strong>. O arquivo tem todos os seus dados: guarde num lugar só seu.</li>' +
     '</ol>' +
     '<p>Cada cópia leva todas as anotações e as fotos novas. Pode mandar mesmo sem sinal: o Drive e o WhatsApp enviam quando a internet voltar.</p>' +
     '<div class="fila-botoes coluna">' +
-      '<button type="button" class="btn ' + (nuvemConfigurada() ? 'btn-claro' : 'btn-azul') + ' btn-largo" data-acao="copia-nuvem">💾 ' + (nuvemConfigurada() ? 'Baixar ou mandar cópia em arquivo' : 'Guardar cópia na nuvem') + '</button>' +
+      '<button type="button" class="btn ' + (nuvemConfigurada() ? 'btn-claro' : 'btn-azul') + ' btn-largo" data-acao="copia-nuvem">💾 ' + (nuvemConfigurada() ? 'Baixar ou mandar cópia em arquivo' : 'Guardar uma cópia') + '</button>' +
       '<button type="button" class="btn btn-claro btn-largo" data-acao="backup-carregar">⬆️ Recuperar uma cópia</button>' +
       '<button type="button" class="btn btn-claro btn-largo" data-acao="csv">📄 Planilha (.csv) de ' + UI.ano + ' para o contador</button>' +
     '</div>' +
@@ -1596,7 +1635,7 @@ function renderManual(){
     '<details class="config"><summary>Celular novo? Como recuperar tudo</summary><div class="dentro">' +
       (nuvemConfigurada() ? '<p><strong>Com conta:</strong> no celular novo, abra o app e entre com a mesma conta. Tudo volta sozinho.</p><p><strong>Sem conta:</strong></p>' : '') +
       '<ol class="lista-simples"><li>No celular novo, abra o app.</li><li>Baixe do Drive (ou do WhatsApp) os arquivos que começam com <strong>copia-</strong>.</li><li>Aqui, toque em <strong>Recuperar uma cópia</strong> e marque <strong>todos</strong> esses arquivos de uma vez. O app pega as anotações mais novas e junta todas as fotos.</li></ol>' +
-      '<button type="button" class="btn btn-claro btn-largo" data-acao="copia-todas">Mandar todas as fotos de novo para a nuvem</button>' +
+      '<button type="button" class="btn btn-claro btn-largo" data-acao="copia-todas">Fazer a cópia com todas as fotos</button>' +
     '</div></details>' +
   '</section>';
   $('#aba-manual').innerHTML = h;
@@ -1689,7 +1728,9 @@ function abrirFrete(l, pre){
       campoTexto('f-origem', 'Saiu de (origem)', l ? l.origem : (pre.origem || ''), 'Ex.: Ribeirão Preto') +
       campoTexto('f-destino', 'Foi para (destino)', l ? l.destino : (pre.destino || ''), 'Ex.: Santos') +
     '</div>' +
+    campoNumero('f-km', 'Km rodados, contando a volta (opcional)', l ? l.km : (pre.km || ''), 'Ex.: 840', 'Com os km, o Boleia mostra quanto separar para pneu, revisão e DAS.') +
     campoTexto('f-obs', 'Contratante ou observação (opcional)', l ? l.obs : '', 'Ex.: Transportadora Silva, açúcar') +
+    custosDoFreteHtml(pre.custos) +
     '<div id="f-erro" class="erro" role="alert"></div>' +
     '<div class="modal-botoes fixo">' +
       '<button type="button" class="btn btn-verde btn-largo" data-acao="salvar-frete">✓ Salvar frete</button>' +
@@ -1697,14 +1738,33 @@ function abrirFrete(l, pre){
     '</div>'
   );
 }
+/* Veio do "Vale a pena": os custos da conta só viram gasto se ele marcar que já pagou */
+function custosDoFreteHtml(l){
+  if (!l || !l.length) return '';
+  return '<fieldset class="campo" id="f-custos"><legend>O que desta conta você já pagou?</legend>' + l.map(function(c){
+    return '<label class="check-item"><input type="checkbox" class="f-custo" data-cat="' + c.cat + '" data-valor="' + c.valor + '"><span>' + c.nome + ': <strong>' + brl(c.valor) + '</strong></span></label>'; }).join('') +
+    '<p class="ajuda">O que marcar entra como gasto no Caderno, sem nota. <strong>O que não marcar fica de fora</strong>: anote quando pagar, senão o lucro aparece maior que o real.</p></fieldset>';
+}
 function salvarFrete(){
   var data = lerData($('#f-data').value), valor = lerValor($('#f-valor').value), erros = [];
   if (!data) erros.push('Escolha a data do frete.');
   if (!(valor > 0)) erros.push('Digite o valor do frete. Exemplo: 3500 ou 3.500,00');
+  var kmF = lerInteiro($('#f-km').value); if (kmF !== null && !(kmF >= 1 && kmF <= 30000)) erros.push('Confira os km rodados. Exemplo: 840');
   if (erros.length) return mostrarErro('f-erro', erros);
   var reg = { tipo:'frete', data:data, valor:valor, origem:$('#f-origem').value.trim(), destino:$('#f-destino').value.trim(),
               obs:$('#f-obs').value.trim(), categoria:'', nota:false };
-  conferirValorAlto(valor, 50000).then(function(ok){ if (ok) gravarLanc(reg); });
+  if (kmF) reg.km = kmF;
+  var novo = !FORM.id, pagos = $$('.f-custo').filter(function(c){ return c.checked; }).map(function(c){ return { cat:c.getAttribute('data-cat'), valor:+c.getAttribute('data-valor') }; });
+  conferirValorAlto(valor, 50000).then(function(ok){
+    if (!ok) return;
+    gravarLanc(reg);
+    if (pagos.length){
+      var rota = [reg.origem, reg.destino].filter(Boolean).join(' → ');
+      pagos.forEach(function(c){ S.lanc.push({ id:uid(), tipo:'gasto', data:data, valor:c.valor, origem:'', destino:'', obs:'Do frete' + (rota ? ' ' + rota : ''), categoria:c.cat, nota:false, criado:Date.now() }); });
+      salvar(); render(); toast('Frete e ' + (pagos.length === 1 ? '1 gasto anotados' : pagos.length + ' gastos anotados'));
+    }
+    if (novo && reg.km) abrirReserva(reg.id);
+  });
 }
 
 /* ---------- Formulário de gasto ---------- */
@@ -1800,8 +1860,12 @@ function salvarGasto(){
   var reg = { tipo:'gasto', data:data, valor:valor, origem:'', destino:'', obs:$('#g-obs').value.trim(), categoria:FORM.categoria, nota:FORM.nota };
   if (litros) reg.litros = litros;
   if (kmPainel) reg.kmPainel = kmPainel;
-  var daFoto = FORM.daFoto && !FORM.id, idAtual = FORM.id;
-  conferirValorAlto(valor, 30000).then(function(ok){
+  var daFoto = FORM.daFoto && !FORM.id, idAtual = FORM.id, torto = kmPainel ? kmQueNaoCombina(kmPainel, data, idAtual) : null;
+  (torto ? perguntarKmErrado(kmPainel, torto) : Promise.resolve(false)).then(function(corrigir){
+    if (corrigir){ var ck = $('#g-km'); if (ck) try { ck.focus(); ck.select(); } catch (e) {} return false; }
+    if (torto) delete reg.kmPainel;
+    return conferirValorAlto(valor, 30000);
+  }).then(function(ok){
     if (!ok) return false;
     var igual = S.lanc.filter(function(x){ return x.tipo === 'gasto' && x.id !== idAtual && x.data === data && Math.abs(x.valor - valor) < 0.005; })[0];
     if (!igual) return true;
@@ -1841,7 +1905,7 @@ function gravarLanc(reg){
   if (FORM.id){
     var i = S.lanc.findIndex(function(x){ return x.id === FORM.id; });
     if (i >= 0){
-      var antigo = Object.assign({}, S.lanc[i]); delete antigo.litros; delete antigo.kmPainel;
+      var antigo = Object.assign({}, S.lanc[i]); delete antigo.litros; delete antigo.kmPainel; delete antigo.km;
       S.lanc[i] = Object.assign(antigo, reg);
     }
   } else {
@@ -1876,7 +1940,8 @@ function apagarLanc(id){
 }
 function marcarNota(id){
   var l = S.lanc.filter(function(x){ return x.id === id; })[0]; if (!l) return;
-  l.nota = true; salvar(); render(); toast('Nota marcada como guardada');
+  confirmar({ titulo:'Você tem a nota deste gasto?', texto:'<strong>' + brl(l.valor) + '</strong> (' + esc(nomeCat(l.categoria)) + '), de ' + fmtData(l.data) + '.<br><br>Marque só se o papel ou o arquivo da nota está guardado, <strong>com o seu CPF ou CNPJ</strong>. Ao marcar, este valor passa a abater na conta do Imposto de Renda. Sem a nota, a Receita pode recusar.',
+              sim:'Sim, a nota está guardada', nao:'Não tenho a nota' }).then(function(ok){ if (!ok) return; l.nota = true; salvar(); render(); toast('Nota marcada como guardada'); });
 }
 function mudarMes(d){
   UI.mes += d;
@@ -1890,18 +1955,30 @@ function alternarDas(ano, mes){
     confirmar({ titulo:'Desmarcar o pagamento?', texto:'O boleto de <strong>' + MESES[mes - 1] + ' de ' + ano + '</strong> vai voltar a aparecer como não pago.',
                 sim:'Sim, desmarcar', nao:'Não, deixar como pago' }).then(function(ok){
       if (!ok) return;
-      delete S.das[ano][mes]; salvar(); render(); toast('Boleto de ' + MESES[mes - 1] + ' desmarcado');
+      delete S.das[ano][mes]; if (S.dasPagos[ano]) delete S.dasPagos[ano][mes]; salvar(); render(); toast('Boleto de ' + MESES[mes - 1] + ' desmarcado');
     });
   } else {
-    if (!S.das[ano]) S.das[ano] = {};
-    S.das[ano][mes] = true; salvar(); render(); vibrar(); toast('Boleto de ' + MESES[mes - 1] + ' marcado como PAGO ✓');
+    FORM = { tipo:'das', ano:ano, mes:mes };
+    abrirModal('<div class="modal-topo"><h2 id="m-tit" tabindex="-1">🧾 Pagou o boleto de ' + MESES[mes - 1] + ' de ' + ano + '?</h2><button type="button" class="btn btn-claro fechar" data-acao="fechar-modal" aria-label="Fechar">✕</button></div>' +
+      campoDinheiro('dp-valor', 'Quanto você pagou', S.dasTipo ? S.dasValor : '', 'Confira no boleto. Se pagou com atraso, ponha o valor com os juros.', 'Ex.: 195,52') +
+      '<label class="check-item"><input type="checkbox" id="dp-gasto"><span>Anotar também como gasto no Caderno</span></label>' +
+      '<div id="dp-erro" class="erro" role="alert"></div><div class="modal-botoes"><button type="button" class="btn btn-verde btn-largo" data-acao="das-pago-ok">✓ Sim, já paguei</button><button type="button" class="btn btn-claro btn-largo" data-acao="fechar-modal">Ainda não paguei</button></div>');
   }
+}
+function confirmarDasPago(){
+  var ano = FORM.ano, mes = FORM.mes, v = lerValor($('#dp-valor').value), gasto = $('#dp-gasto').checked;
+  if (!(v > 0 && v < 1e5)) return mostrarErro('dp-erro', ['Digite quanto pagou. Está no boleto. Exemplo: 195,52']);
+  if (!S.das[ano]) S.das[ano] = {}; if (!S.dasPagos[ano]) S.dasPagos[ano] = {};
+  S.das[ano][mes] = true; S.dasPagos[ano][mes] = v;
+  if (gasto) S.lanc.push({ id:uid(), tipo:'gasto', data:hojeISO(), valor:v, origem:'', destino:'', obs:'DAS de ' + MESES[mes - 1] + ' de ' + ano, categoria:'das', nota:false, criado:Date.now() });
+  salvar(); fecharModal(true); render(); vibrar(); toast('Boleto de ' + MESES[mes - 1] + ' marcado como PAGO ✓');
 }
 function salvarConfigDas(){
   var v = lerValor($('#cfg-das-valor').value);
   if (!(v > 0)){ aviso('Valor do boleto', 'Digite o valor do boleto DAS. Exemplo: 200,52'); return; }
   var m = +$('#cfg-ini-mes').value, a = +$('#cfg-ini-ano').value;
   if ((m && !a) || (!m && a)){ aviso('Mês de abertura', 'Escolha o mês <strong>e</strong> o ano em que abriu o MEI, ou deixe os dois em branco.'); return; }
+  if (v !== S.dasValor || !S.dasTipo){ congelarDasPagos(); S.dasTipo = Object.keys(DAS_TIPOS).filter(function(k){ return DAS_TIPOS[k] === v; })[0] || 'outro'; }
   S.dasValor = v; S.inicioMei = (m && a) ? { mes:m, ano:a } : null;
   salvar(); render(); toast('Configuração do boleto salva');
 }
@@ -1909,12 +1986,13 @@ function addPessoal(){
   var data = lerData($('#p-data').value), valor = lerValor($('#p-valor').value), erros = [];
   if (!data) erros.push('Escolha a data.');
   if (!(valor > 0)) erros.push('Digite o valor pago.');
+  var doc = $('#p-doc').value.trim(); if (doc && !cpfOk(doc) && !cnpjOk(doc)) erros.push('Confira o CPF ou CNPJ de quem recebeu: algum número não bate. Se não souber, deixe em branco.');
   if (erros.length) return mostrarErro('p-erro', erros);
   if (!S.perfil.saudeEm){   /* dado de saúde pede um "sim" separado (LGPD, art. 11) */
     return confirmar({ titulo:'Guardar gastos com saúde?', texto:'A lei trata informação de saúde com cuidado especial. O Boleia guarda a data, o valor e quem recebeu, <strong>só para o seu Imposto de Renda</strong>' + (nuvemConfigurada() ? ', neste aparelho e na sua conta, se você tiver uma' : '') + '. Não escreva doença nem tratamento.<br><br>Você pode apagar quando quiser.', sim:'Sim, pode guardar', nao:'Não' })
       .then(function(ok){ if (!ok) return; S.perfil.saudeEm = Date.now(); addPessoal(); });
   }
-  S.pessoais.push({ id:uid(), data:data, tipo:$('#p-tipo').value, nome:$('#p-nome').value.trim(), doc:$('#p-doc').value.trim(), valor:valor });
+  S.pessoais.push({ id:uid(), data:data, tipo:$('#p-tipo').value, nome:$('#p-nome').value.trim(), doc:doc, valor:valor });
   salvar();
   if (anoDe(data) !== UI.ano){ UI.ano = anoDe(data); }
   render(); toast('Gasto com saúde de ' + brl(valor) + ' anotado');
@@ -1928,12 +2006,15 @@ function apagarPessoal(id){
   });
 }
 function salvarCaminhao(){
-  var c = S.caminhao, km = lerInteiro($('#c-km').value);
+  var c = S.caminhao, km = lerInteiro($('#c-km').value), e = [];
+  var placa = $('#c-placa').value.trim().toUpperCase(), rn = $('#c-rntrc').value.trim(), cj = $('#c-cnpj').value.trim().toUpperCase();
+  if (placa && !placaOk(placa)) e.push('Confira a placa. Exemplo: ABC1D23 ou ABC-1234. Ou deixe em branco.');
+  if (rn && !rntrcOk(rn)) e.push('Confira o RNTRC: são 8 ou 9 números. Ou deixe em branco.');
+  if (cj && !cnpjOk(cj)) e.push('Confira o CNPJ: algum número não bate. Está no CCMEI. Ou deixe em branco.');
+  if (e.length) return mostrarErro('c-erro', e);
   function gravar(){
     if (km !== null && km !== c.km){ c.km = km; c.kmData = hojeISO(); }
-    c.placa = $('#c-placa').value.trim().toUpperCase();
-    c.rntrc = $('#c-rntrc').value.trim();
-    c.cnpj = $('#c-cnpj').value.trim();
+    c.placa = placa; c.rntrc = rn; c.cnpj = cj;
     var nm = ($('#c-nome') ? $('#c-nome').value.trim() : ''); if (nm) S.nome = nm.slice(0, 40);
     var pf = S.perfil;
     pf.modelo = ($('#c-modelo').value || '').trim().slice(0, 60);
@@ -2019,7 +2100,9 @@ function exportarCSV(){
   linhas.push(['', 'Gastos com nota', '', numBR(c.gNota)]);
   linhas.push(['', 'Gastos sem nota', '', numBR(c.gSem)]);
   var csv = '\ufeff' + linhas.map(function(r){ return r.map(celCsv).join(';'); }).join('\r\n');
-  if (baixar('boleia-' + ano + '.csv', csv, 'text/csv;charset=utf-8')) toast('Planilha de ' + ano + ' salva na pasta Downloads');
+  confirmar({ titulo:'Baixar a planilha de ' + ano + '?', texto:'O arquivo leva <strong>' + lista.length + (lista.length === 1 ? ' anotação' : ' anotações') + '</strong>: valores, cidades, contratantes e observações. Vai para a pasta Downloads deste aparelho.<br><br>Mande só para quem você confia.', sim:'Sim, baixar', nao:'Não' }).then(function(ok){
+  if (ok && baixar('boleia-' + ano + '.csv', csv, 'text/csv;charset=utf-8')) toast('Planilha de ' + ano + ' salva na pasta Downloads');
+  });
 }
 
 function montarRelatorio(){
@@ -2406,7 +2489,7 @@ function blobParaBase64(b){
   });
 }
 function prepararCopia(todasFotos){
-  abrirModal('<div class="modal-topo"><h2 id="m-tit" tabindex="-1">☁️ Preparando a cópia…</h2></div><p class="status-leitura">Juntando as anotações e as fotos…</p>');
+  abrirModal('<div class="modal-topo"><h2 id="m-tit" tabindex="-1">💾 Preparando a cópia…</h2></div><p class="status-leitura">Juntando as anotações e as fotos…</p>');
   fotosTodas().catch(function(){ return []; }).then(function(fs){
     var vivas = fs.filter(function(f){ return S.lanc.some(function(l){ return l.id === f.id; }); });
     var pendentes = vivas.filter(function(f){ return todasFotos || !f.naNuvem; }).sort(function(a, b){ return a.criado - b.criado; });
@@ -2424,14 +2507,15 @@ function prepararCopia(todasFotos){
       COPIA = { arquivo:arq, ids:lote.map(function(f){ return f.id; }), faltam:pendentes.length - lote.length, todas:!!todasFotos };
       var mb = (arq.size / 1048576).toFixed(1).replace('.', ',');
       abrirModal(
-        '<div class="modal-topo"><h2 id="m-tit" tabindex="-1">☁️ Cópia pronta</h2>' +
+        '<div class="modal-topo"><h2 id="m-tit" tabindex="-1">💾 Cópia pronta</h2>' +
           '<button type="button" class="btn btn-claro fechar" data-acao="fechar-modal" aria-label="Fechar">✕</button></div>' +
         '<p style="font-size:21px">Tem <strong>' + S.lanc.length + ' anotações</strong> e <strong>' + lote.length + (lote.length === 1 ? ' foto nova' : ' fotos novas') + '</strong> (' + mb + ' MB).</p>' +
         '<div class="alerta alerta-azul"><p>Toque no botão azul. Vai abrir a lista de aplicativos. Escolha:</p>' +
-          '<ul class="lista-simples" style="margin:0"><li><strong>Drive</strong> e depois <strong>Salvar</strong>, ou</li><li><strong>WhatsApp</strong> e mande para você mesmo ou para um familiar.</li></ul>' +
+          '<ul class="lista-simples" style="margin:0"><li><strong>Drive</strong> e depois <strong>Salvar</strong>, ou</li><li><strong>WhatsApp</strong> e mande <strong>só para você mesmo</strong>.</li></ul>' +
+          '<p>⚠️ O arquivo tem tudo: renda, gastos, saúde e dados do caminhão. Ele não tem senha, e depois de enviado sai do controle do Boleia.</p>' +
           '<p>Sem internet agora? Pode enviar assim mesmo: o Drive e o WhatsApp mandam sozinhos quando o sinal voltar.</p></div>' +
         '<div class="modal-botoes">' +
-          '<button type="button" class="btn btn-azul btn-largo" data-acao="copia-enviar">☁️ Enviar cópia agora</button>' +
+          '<button type="button" class="btn btn-azul btn-largo" data-acao="copia-enviar">📤 Mandar o arquivo</button>' +
           '<button type="button" class="btn btn-claro btn-largo" data-acao="copia-baixar">Só guardar o arquivo no celular</button>' +
         '</div>');
     });
@@ -2462,7 +2546,7 @@ function concluirCopia(naNuvem){
     return contarFotos();
   }).then(function(){
     render(); vibrar();
-    if (c.faltam > 0) aviso('Falta uma parte', 'Ainda faltam <strong>' + c.faltam + ' fotos</strong>. Toque de novo em "Guardar cópia na nuvem" para mandar o resto.');
+    if (c.faltam > 0) aviso('Falta uma parte', 'Ainda faltam <strong>' + c.faltam + ' fotos</strong>. Toque de novo no botão da cópia para mandar o resto.');
     else toast(naNuvem ? 'Pronto' + (S.nome ? ', ' + S.nome : '') + '! Cópia enviada.' : 'Cópia guardada na pasta Download do celular.');
   });
 }
@@ -2538,6 +2622,8 @@ function atualizarGuarda(){
     }
   } catch (e) {}
 }
+/* Fechar uma janela volta uma página no histórico: sem isto, o navegador rola a tela sozinho logo depois e o toque seguinte se perde */
+try { history.scrollRestoration = 'manual'; } catch (e) {}
 window.addEventListener('popstate', function(){
   if (GUARDA.voltando){ GUARDA.voltando = false; clearTimeout(GUARDA.relogio); atualizarGuarda(); return; }
   if (!$('#confirma').hidden){
@@ -2641,7 +2727,7 @@ function logado(){ return !!NUVEM.user; }
 function online(){ return navigator.onLine !== false; }
 
 /* ---------- Registro de mudanças (para juntar dois celulares) ---------- */
-var SECOES = ['das','dasValor','inicioMei','caminhao','manut','check','soComNota','nome','perfil','fotoNaGaleria','custos','outraRenda'];
+var SECOES = ['das','dasValor','dasTipo','dasPagos','reserva','inicioMei','caminhao','manut','check','soComNota','nome','perfil','fotoNaGaleria','custos','outraRenda'];
 var SNAP = null;
 function semUpd(o){ return JSON.stringify(o, function(k, v){ return k === 'upd' ? undefined : v; }); }
 function fotografar(s){
@@ -2845,6 +2931,7 @@ function telaLogin(){
     (online() ? '' : '<div class="alerta alerta-ambar"><p>Agora está sem internet. Para entrar, precisa de sinal. Pode continuar anotando: tudo fica no celular.</p></div>') +
     '<button type="button" class="btn btn-google btn-largo" data-acao="login-google">' + iconeGoogle() + '<span>Continuar com Google</span></button>' +
     '<p class="ajuda" style="text-align:center;margin:10px 0 18px"><strong>Primeira vez?</strong> A conta é criada na hora, sem senha nova. É a mesma conta do Gmail do seu celular.</p>' +
+    '<p class="ajuda">🔒 A senha você digita na página do Google. O Boleia <strong>não vê a sua senha</strong>, nem o Gmail, os contatos ou as fotos. Recebe só o seu e-mail.</p>' +
     '<details class="config"' + (NUVEM.emailEnviado ? ' open' : '') + '><summary>Não uso Google: usar e-mail e senha</summary><div class="dentro">' +
       '<div class="campo"><label for="l-email">Seu e-mail</label><input type="email" id="l-email" autocomplete="username" inputmode="email" placeholder="seunome@email.com" value="' + esc(NUVEM.emailEnviado) + '"></div>' +
       '<div class="campo"><label for="l-senha">Senha do Boleia</label><input type="password" id="l-senha" autocomplete="current-password" maxlength="100"></div>' +
@@ -3175,6 +3262,16 @@ document.addEventListener('click', function(e){
       break;
     case 'apagar': apagarLanc(id); break;
     case 'nota-guardada': marcarNota(id); break;
+    case 'das-tipo': escolherDasTipo(v); break;
+    case 'das-pago-ok': confirmarDasPago(); break;
+    case 'reserva': abrirReserva(id); break;
+    case 'reserva-ok': guardarReserva(id); break;
+    case 'reserva-usar': abrirUsoReserva(); break;
+    case 'reserva-usar-ok': salvarUsoReserva(); break;
+    case 'reserva-metas': abrirMetas(); break;
+    case 'reserva-metas-ok': salvarMetas(); break;
+    case 'viagem-custos-hoje': atualizarBase(id); break;
+    case 'fechamento-ok': enviarFechamento(); break;
     case 'mes-anterior': mudarMes(-1); break;
     case 'mes-seguinte': mudarMes(1); break;
     case 'ver-caderno-mes': UI.periodo = 'mes'; UI.filtro = 'todos'; renderCaderno(); mostrarAba('caderno', true); break;
@@ -3207,14 +3304,15 @@ document.addEventListener('click', function(e){
     case 'estadia-calcular': calcularEstadia(); break;
     case 'estadia-mandar': mandarWhats(textoEstadia()); break;
     case 'fechar-modal': fecharModal(); break;
-    case 'escolher-cat': FORM.categoria = v; atualizarEscolhas(); break;
-    case 'escolher-nota': FORM.nota = v === 'sim'; atualizarEscolhas(); break;
+    case 'escolher-cat': FORM.categoria = v; atualizarEscolhas(); limparErros(alvo); break;
+    case 'escolher-nota': FORM.nota = v === 'sim'; atualizarEscolhas(); limparErros(alvo); break;
     case 'salvar-frete': salvarFrete(); break;
     case 'salvar-gasto': salvarGasto(); break;
   }
 });
 document.addEventListener('input', function(e){
   if (e.target.matches && e.target.matches('[data-dinheiro]')) atualizarPrevia(e.target);
+  limparErros(e.target);
   if (e.target.id === 'v-origem' || e.target.id === 'v-destino') sugerirCidades(e.target);
 });
 document.addEventListener('change', function(e){
@@ -3989,11 +4087,14 @@ function brlKm(v){ return 'R$ ' + fmtNum(v, 2) + ' por km'; }
 /* ---------- O que o caderno já sabe ---------- */
 function abastecimentos(){
   return S.lanc.filter(function(l){ return l.tipo === 'gasto' && l.categoria === 'diesel' && l.litros > 0 && l.kmPainel > 0; })
-    .sort(function(a, b){ return a.kmPainel - b.kmPainel || (a.data < b.data ? -1 : 1); });
+    .sort(function(a, b){ return a.data < b.data ? -1 : a.data > b.data ? 1 : (a.criado || 0) - (b.criado || 0) || a.kmPainel - b.kmPainel; });
 }
 /* Média km/l: do primeiro ao último abastecimento (tanque cheio), os litros do primeiro não entram. */
 function consumoDoCaderno(){
-  var ab = abastecimentos().slice(-11);
+  var ab = abastecimentos(), i;
+  /* painel que andou para trás (erro de digitação ou painel trocado): só vale do último recuo em diante */
+  for (i = ab.length - 1; i > 0; i--) if (ab[i].kmPainel <= ab[i - 1].kmPainel){ if (i === ab.length - 1) return { ok:false, n:ab.length, erro:true }; ab = ab.slice(i); break; }
+  ab = ab.slice(-11);
   if (ab.length < 2) return { ok:false, n:ab.length };
   var km = ab[ab.length - 1].kmPainel - ab[0].kmPainel;
   var litros = ab.slice(1).reduce(function(t, l){ return t + l.litros; }, 0);
@@ -4086,12 +4187,13 @@ function custoKmHtml(){
     '<p>É quanto o caminhão gasta por quilômetro, sem contar pedágio, comida e o seu salário.</p>' +
     '<ul class="lista-custos">' + linhas + '</ul>' +
     '<div class="caixa-lucro"><span class="rotulo">Custo por km</span><span class="valor-gigante">R$ ' + fmtNum(ck.total, 2) + '</span>' +
-      (ck.faltam.length ? '<p class="ajuda" style="margin:4px 0 0">⚠️ Ainda falta: ' + ck.faltam.map(function(i){ return i.nome.toLowerCase(); }).join(', ') + '. Enquanto faltar, o custo real é maior que este.</p>' : '<p class="ajuda" style="margin:4px 0 0">Num frete de 500 km, isso dá ' + brl(ck.total * 500) + ' de custo.</p>') +
+      (ck.faltam.length ? '<p class="ajuda" style="margin:4px 0 0">⚠️ Ainda falta: ' + ck.faltam.map(function(i){ return minusculo(i.nome); }).join(', ') + '. Enquanto faltar, o custo real é maior que este.</p>' : '<p class="ajuda" style="margin:4px 0 0">Num frete de 500 km, isso dá ' + brl(ck.total * 500) + ' de custo.</p>') +
     '</div>' +
     '<div class="fila-botoes coluna">' +
       '<button type="button" class="btn btn-azul btn-largo" data-acao="custos-editar">✏️ Ajustar os custos</button>' +
       '<button type="button" class="btn btn-claro btn-largo" data-acao="simular">🤔 Vale a pena esse frete?</button>' +
       '<button type="button" class="btn btn-claro btn-largo" data-acao="viagem">🗺️ Planejar a viagem</button>' +
+      '<button type="button" class="btn btn-claro btn-largo" data-acao="reserva-metas">🎯 Metas: pneu, revisão, DAS e férias</button>' +
     '</div></section>';
 }
 function consumoHtml(){
@@ -4184,14 +4286,14 @@ function salvarCustos(){
 
 /* ---------- Calculadora "Vale a pena esse frete?" ---------- */
 function abrirSimulador(){
-  var s = SIM || { modo:'total', volta:true, vale:'sim' };
+  var s = SIM || { modo:'total', volta:true, vale:'' };
   FORM = { tipo:'sim', modo:s.modo, volta:s.volta, vale:s.vale };
   var ck = custoPorKm();
   abrirModal(
     '<div class="modal-topo"><h2 id="m-tit" tabindex="-1">🤔 Vale a pena esse frete?</h2>' +
       '<button type="button" class="btn btn-claro fechar" data-acao="fechar-modal" aria-label="Fechar">✕</button></div>' +
     '<p style="font-size:20px">Preencha o que a transportadora ofereceu. O app faz a conta com o custo do <strong>seu</strong> caminhão: <strong>R$ ' + fmtNum(ck.total, 2) + ' por km</strong>.</p>' +
-    (ck.faltam.length ? '<div class="alerta alerta-ambar"><p>Ainda falta no custo: ' + ck.faltam.map(function(i){ return i.nome.toLowerCase(); }).join(', ') + '. A conta vai sair <strong>otimista</strong>. <button type="button" class="btn-link" data-acao="custos-editar">Completar agora</button></p></div>' : '') +
+    (ck.faltam.length ? '<div class="alerta alerta-ambar"><p>Ainda falta no custo: ' + ck.faltam.map(function(i){ return minusculo(i.nome); }).join(', ') + '. A conta vai sair <strong>otimista</strong>. <button type="button" class="btn-link" data-acao="custos-editar">Completar agora</button></p></div>' : '') +
     '<fieldset class="campo"><legend>Como o frete é pago?</legend><div class="escolhas">' +
       '<button type="button" class="escolha escolha-azul" data-acao="sim-modo" data-valor="total" aria-pressed="' + (FORM.modo === 'total') + '"><span class="ico" aria-hidden="true">💵</span><span>Valor fechado</span></button>' +
       '<button type="button" class="escolha escolha-azul" data-acao="sim-modo" data-valor="ton" aria-pressed="' + (FORM.modo === 'ton') + '"><span class="ico" aria-hidden="true">⚖️</span><span>Por tonelada</span></button>' +
@@ -4206,6 +4308,8 @@ function abrirSimulador(){
       campoTexto('s-destino', 'Indo para', s.destino || '', 'Ex.: Santos') +
     '</div>' +
     campoNumero('s-km', 'Km da viagem carregado', s.km || '', 'Ex.: 420', 'Veja no Google Maps ou pergunte ao contratante.') +
+    '<div class="grade-2">' + campoNumero('s-eixos', 'Eixos no total', S.perfil.pisoEixos || '', 'Ex.: 6', 'Conte também o erguido e os da carreta.') +
+      '<div class="campo"><label for="s-carga">O que vai carregar</label><select class="largo" id="s-carga"><option value="">Escolha</option>' + PISO_CARGAS.map(function(c){ return '<option value="' + c[0] + '"' + (c[0] === S.perfil.pisoCarga ? ' selected' : '') + '>' + c[1] + '</option>'; }).join('') + '</select><p class="ajuda">Para conferir o piso da ANTT.</p></div></div>' +
     '<fieldset class="campo"><legend>Vai voltar vazio?</legend><div class="escolhas">' +
       '<button type="button" class="escolha escolha-nao" data-acao="sim-volta" data-valor="sim" aria-pressed="' + (FORM.volta === true) + '"><span class="ico" aria-hidden="true">↩️</span><span>Sim, volto vazio</span></button>' +
       '<button type="button" class="escolha escolha-sim" data-acao="sim-volta" data-valor="nao" aria-pressed="' + (FORM.volta === false) + '"><span class="ico" aria-hidden="true">📦</span><span>Não, tenho carga</span></button>' +
@@ -4214,9 +4318,9 @@ function abrirSimulador(){
     '<details class="mais"' + ((s.ped || s.pedVolta || s.outros || s.com || s.vale === 'nao') ? ' open' : '') + '><summary>➕ Pedágio, comissão e outros gastos <small>(se tiver)</small></summary>' +
     '<h3>🛣️ Pedágio</h3>' +
     campoDinheiro('s-ped', 'Pedágio da ida carregado (na categoria do seu caminhão)', s.ped || '', '', 'Ex.: 250,00') +
-    '<fieldset class="campo"><legend>O contratante vai pagar o vale-pedágio?</legend><div class="escolhas">' +
-      '<button type="button" class="escolha escolha-sim" data-acao="sim-vale" data-valor="sim" aria-pressed="' + (FORM.vale === 'sim') + '"><span class="ico" aria-hidden="true">✅</span><span>Sim, ele paga</span></button>' +
-      '<button type="button" class="escolha escolha-nao" data-acao="sim-vale" data-valor="nao" aria-pressed="' + (FORM.vale === 'nao') + '"><span class="ico" aria-hidden="true">✋</span><span>Não, sai do meu bolso</span></button>' +
+    '<fieldset class="campo"><legend>Quem paga o pedágio da ida?</legend><div class="escolhas">' +
+      '<button type="button" class="escolha escolha-sim" data-acao="sim-vale" data-valor="sim" aria-pressed="' + (FORM.vale === 'sim') + '"><span class="ico" aria-hidden="true">✅</span><span>Quem contratou</span></button>' +
+      '<button type="button" class="escolha escolha-nao" data-acao="sim-vale" data-valor="nao" aria-pressed="' + (FORM.vale === 'nao') + '"><span class="ico" aria-hidden="true">✋</span><span>Eu, do meu bolso</span></button>' +
     '</div><p class="ajuda">Por lei, quem contrata tem que pagar o pedágio da viagem carregada (vale-pedágio), <strong>separado do frete</strong>.</p></fieldset>' +
     '<div id="s-pedvolta"' + (FORM.volta ? '' : ' hidden') + '>' + campoDinheiro('s-pedv', 'Pedágio da volta vazio', s.pedVolta || '', '', 'Ex.: 120,00') +
       '<p class="ajuda" style="margin-top:-10px">Voltando vazio e com o MDF-e encerrado, o <strong>eixo suspenso não paga</strong> pedágio.</p></div>' +
@@ -4267,21 +4371,32 @@ function calcularSimulacao(){
   e.kmVolta = FORM.volta ? lerInteiro($('#s-kmvolta').value) : null;
   e.ped = lerValor($('#s-ped').value); if (isNaN(e.ped)) e.ped = 0;
   e.pedVolta = FORM.volta ? lerValor($('#s-pedv').value) : 0; if (isNaN(e.pedVolta)) e.pedVolta = 0;
+  if (e.ped > 0 && e.vale !== 'sim' && e.vale !== 'nao') err.push('Responda quem paga o pedágio da ida.');
+  var ex = lerInteiro($('#s-eixos').value), cg = cargaPiso($('#s-carga').value);
+  if (ex !== null && !(ex >= 2 && ex <= 12)) err.push('Confira os eixos: de 2 a 12.');
   e.outros = lerValor($('#s-outros').value); if (isNaN(e.outros)) e.outros = 0;
   e.com = lerValor($('#s-com').value); if (isNaN(e.com)) e.com = 0;
   if (e.com >= 80) err.push('Confira a comissão: digite só o número da porcentagem, ex.: 10.');
   e.origem = $('#s-origem').value.trim(); e.destino = $('#s-destino').value.trim();
-  if (err.length) return mostrarErro('s-erro', err);
+  if (err.length){ if (e.ped > 0) $('#modal details.mais').open = true; return mostrarErro('s-erro', err); }
+  if (S.perfil.pisoEixos !== ex || S.perfil.pisoCarga !== cg){ S.perfil.pisoEixos = ex; S.perfil.pisoCarga = cg; salvar(); }
   SIM = e;
   var r = contaFrete(e, custoPorKm());
-  SIM._r = { lucro:r.lucro, margem:r.margem, porKm:r.porKm, kmTotal:r.kmTotal, empate:r.empate };
+  SIM._r = { lucro:r.lucro, margem:r.margem, porKm:r.porKm, kmTotal:r.kmTotal, empate:r.empate, pedMeu:r2(r.pedIda + r.pedVolta), comissao:r.comissao, titulo:veredito(e, r).titulo };
   mostrarResultado(e, r);
 }
+/* Verde só quando o custo do caminhão está completo E o frete respeita o piso */
+function veredito(e, r){
+  var faltam = r.linhas.filter(function(l){ return l.falta; }).map(function(l){ return minusculo(l.nome); }), p = pisoDoFrete(e), pct = Math.round(r.margem * 100);
+  if (r.lucro < 0) return { cls:'negativo', titulo:'🔴 Dá prejuízo', frase:'Você pagaria <strong>' + brl(-r.lucro) + '</strong> para fazer esta viagem.' };
+  if (p && p.falta) return { cls:'negativo', titulo:'🔴 Abaixo do piso da ANTT', frase:'Faltam <strong>' + brl(p.falta) + '</strong> para o piso. Pela conta, sobraria ' + (faltam.length ? 'no máximo ' : '') + 'o valor acima.' };
+  if (faltam.length) return { cls:'atencao', titulo:'🟡 Falta o custo do caminhão', frase:'Ainda não dá para dizer se vale. Falta: <strong>' + faltam.join(', ') + '</strong>. O valor acima é maior que o real.' };
+  if (r.margem < 0.15) return { cls:'atencao', titulo:'🟡 Paga pouco', frase:'Sobra só <strong>' + pct + '%</strong> do frete para você.' };
+  if (!p) return { cls:'atencao', titulo:'🟡 Sobra, mas falta conferir o piso', frase:'Sobra <strong>' + pct + '%</strong> do frete. Diga os eixos e a carga para conferir o piso da ANTT.' };
+  return { cls:'', titulo:'🟢 Vale a pena', frase:'Sobra <strong>' + pct + '%</strong> do frete para você.' };
+}
 function mostrarResultado(e, r){
-  var cls, titulo, frase;
-  if (r.lucro < 0){ cls = 'negativo'; titulo = '🔴 Dá prejuízo'; frase = 'Você pagaria <strong>' + brl(-r.lucro) + '</strong> para fazer esta viagem.'; }
-  else if (r.margem < 0.15){ cls = 'atencao'; titulo = '🟡 Paga pouco'; frase = 'Sobra só <strong>' + Math.round(r.margem * 100) + '%</strong> do frete para você.'; }
-  else { cls = ''; titulo = '🟢 Vale a pena'; frase = 'Sobra <strong>' + Math.round(r.margem * 100) + '%</strong> do frete para você.'; }
+  var ver = veredito(e, r), cls = ver.cls, titulo = ver.titulo, frase = ver.frase;
   var rota = [e.origem, e.destino].filter(Boolean).join(' → ');
   var faltam = r.linhas.filter(function(l){ return l.falta; });
   var tab = r.linhas.map(function(l){
@@ -4295,7 +4410,7 @@ function mostrarResultado(e, r){
       '<span class="valor-gigante">' + (r.lucro < 0 ? '− ' : '') + brl(Math.abs(r.lucro)).replace('- ', '') + '</span>' +
       '<p style="margin:6px 0 0;font-size:20px">' + frase + ' Dá ' + brl(r.porKm) + ' por km rodado (' + fmtNum(r.kmTotal, 0) + ' km' + (r.kmVolta ? ', ida e volta' : '') + ').</p></div>' +
     pisoNoResultadoHtml(e) +
-    (faltam.length ? '<div class="alerta alerta-ambar"><p>⚠️ Faltou ' + faltam.map(function(l){ return l.nome.toLowerCase(); }).join(', ') + ' no custo do caminhão. O resultado de verdade é <strong>pior</strong> que este.</p></div>' : '') +
+    (faltam.length ? '<div class="alerta alerta-ambar"><p>⚠️ Faltou ' + faltam.map(function(l){ return minusculo(l.nome); }).join(', ') + ' no custo do caminhão. O resultado de verdade é <strong>pior</strong> que este.</p><button type="button" class="btn btn-azul btn-largo" data-acao="custos-editar">Completar os custos</button></div>' : '') +
     '<div class="conta">' +
       '<div class="conta-linha"><span class="op" aria-hidden="true"> </span><span class="txt">Frete' + (e.modo === 'ton' ? '<small>' + fmtNum(e.tons, 1) + ' t × ' + brl(e.rston) + '</small>' : '') + '</span><span class="valor verde">' + brl(e.frete) + '</span></div>' +
       (r.comissao ? '<div class="conta-linha"><span class="op vermelho" aria-hidden="true">−</span><span class="txt">Comissão do agenciador<small>' + fmtNum(e.com, 1) + '%</small></span><span class="valor vermelho">' + brl(r.comissao) + '</span></div>' : '') +
@@ -4317,7 +4432,11 @@ function mostrarResultado(e, r){
 function aceitarSimulacao(){
   if (!SIM) return;
   fecharModal(true);
-  abrirFrete(null, { valor:SIM.frete, origem:SIM.origem, destino:SIM.destino });
+  var r = SIM._r, c = [];
+  if (r.comissao > 0) c.push({ cat:'comissao', nome:'Comissão do agenciador', valor:r.comissao });
+  if (r.pedMeu > 0) c.push({ cat:'pedagio', nome:'Pedágio', valor:r.pedMeu });
+  if (SIM.outros > 0) c.push({ cat:'outros', nome:'Comida, pernoite e outros', valor:SIM.outros });
+  abrirFrete(null, { valor:SIM.frete, origem:SIM.origem, destino:SIM.destino, km:r.kmTotal, custos:c });
 }
 
 
@@ -4403,9 +4522,30 @@ function normalizarViagem(v){
   return { id:idLimpo(v.id), origem:str(v.origem), destino:str(v.destino), km:Math.round(km), saida:String(v.saida).slice(0, 16),
            vel:numV(v.vel, 20, 90), kml:numV(v.kml, 0.8, 15), preco:numV(v.preco, 0.5, 30), ped:numV(v.ped, 0, 100000), porDia:numV(v.porDia, 0, 10000),
            eixos:numV(v.eixos, 2, 12), altura:numV(v.altura, 1.5, 7), largura:numV(v.largura, 1.5, 7), extra:numV(v.extra, 0, 100000), frete:numV(v.frete, 0, 10000000), vale:v.vale === true,
-           rota:normalizarRota(v.rota), ini:normalizarPonto(v.ini), fim:normalizarPonto(v.ini) ? normalizarPonto(v.fim) : null, prev:normalizarPrevisto(v.prev),
+           rota:normalizarRota(v.rota), ini:normalizarPonto(v.ini), fim:normalizarPonto(v.ini) ? normalizarPonto(v.fim) : null, prev:normalizarPrevisto(v.prev), base:normalizarBase(v.base),
            fora:Array.isArray(v.fora) ? v.fora.map(idLimpo).filter(Boolean).slice(0, 200) : [],
            criado:+v.criado || 0, upd:quandoUpd(v.upd) || quandoUpd(v.criado) || 1 };
+}
+
+/* As contas do dia em que o plano foi guardado: reabrir não muda o plano em silêncio */
+function normalizarBase(b){
+  if (!b || typeof b !== 'object') return null;
+  var i = {}; ['pneus','oficina','fixos','perda'].forEach(function(k){ i[k] = numV(b.itens && b.itens[k], 0, 1000); });
+  return { em:ehISO(b.em) ? b.em : hojeISO(), kml:numV(b.kml, 0.8, 15), preco:numV(b.preco, 0.5, 30), itens:i };
+}
+function baseDeHoje(){ var ck = custoPorKm(), i = {}; ck.itens.forEach(function(x){ i[x.id] = x.v; }); return normalizarBase({ em:hojeISO(), kml:ck.kml.v, preco:ck.preco.v, itens:i }); }
+/* O custo do caminhão com os números do dia do plano. O que faltava naquele dia usa o de hoje. */
+function ckDaViagem(v){
+  var ck = custoPorKm(), b = v.base; if (!b) return ck;
+  ck.mudou = false;
+  function fica(hoje, antes, olha){ if (antes === null || antes === undefined) return hoje; if (olha && (hoje === null || Math.abs(hoje - antes) > 0.005)) ck.mudou = true; return antes; }
+  ck.kml = { v:fica(ck.kml.v, b.kml, !v.kml) }; ck.preco = { v:fica(ck.preco.v, b.preco, !v.preco) };
+  ck.itens.forEach(function(i){ if (i.id !== 'diesel') i.v = fica(i.v, b.itens[i.id], true); });
+  return ck;
+}
+function atualizarBase(id){
+  var v = viagemPorId(id); if (!v) return;
+  v.base = baseDeHoje(); salvar(); abrirViagemGuardada(id); toast('Plano refeito com os custos de hoje');
 }
 
 /* ---------- Mapas: abrem o Google Maps ou o Waze já com o destino (link comum, sem custo) ---------- */
@@ -4420,7 +4560,7 @@ function linkWazeIr(destino){ return 'https://waze.com/ul?q=' + encodeURICompone
 function abrirViagem(base){
   var ck = custoPorKm(), v = base || VIAGEM || {};
   var saida = dataDeLocal(v.saida) || null;
-  FORM = { tipo:'viagem', passo:1, id: v.id || null, quando: saida ? 'outro' : 'agora', vale: v.vale ? 'sim' : 'nao', rota: v.rota || null };
+  FORM = { tipo:'viagem', passo:1, id: v.id || null, quando: saida ? 'outro' : 'agora', vale: v.vale === true ? 'sim' : v.vale === false ? 'nao' : '', rota: v.rota || null };
   var amanha = new Date(); amanha.setDate(amanha.getDate() + 1); amanha.setHours(5, 0, 0, 0);
   var kmlCad = ck.kml.v, precoCad = ck.preco.v;
   function txt(x){ return (x === null || x === undefined) ? '' : x; }
@@ -4460,9 +4600,9 @@ function abrirViagem(base){
       '<h3 class="pergunta">Gastos da viagem <small>(se não souber, deixe em branco)</small></h3>' +
       '<div id="v-ped-info"></div>' +
       campoDinheiro('v-ped', 'Pedágio da viagem (na categoria do seu caminhão)', txt(v.ped), '', 'Ex.: 480,00') +
-      '<fieldset class="campo"><legend>Quem contratou já pagou o vale-pedágio?</legend><div class="escolhas">' +
-        '<button type="button" class="escolha escolha-sim" data-acao="viagem-vale" data-valor="sim" aria-pressed="' + (v.vale === true) + '"><span class="ico" aria-hidden="true">✅</span><span>Sim</span></button>' +
-        '<button type="button" class="escolha escolha-nao" data-acao="viagem-vale" data-valor="nao" aria-pressed="' + (v.vale !== true) + '"><span class="ico" aria-hidden="true">✋</span><span>Não, eu pago</span></button></div></fieldset>' +
+      '<fieldset class="campo"><legend>Quem paga o pedágio?</legend><div class="escolhas">' +
+        '<button type="button" class="escolha escolha-sim" data-acao="viagem-vale" data-valor="sim" aria-pressed="' + (v.vale === true) + '"><span class="ico" aria-hidden="true">✅</span><span>Quem contratou</span></button>' +
+        '<button type="button" class="escolha escolha-nao" data-acao="viagem-vale" data-valor="nao" aria-pressed="' + (v.vale === false) + '"><span class="ico" aria-hidden="true">✋</span><span>Eu pago</span></button></div><p class="ajuda">Por lei, quem contrata paga o pedágio da viagem carregada, separado do frete (vale-pedágio).</p></fieldset>' +
       campoDinheiro('v-dia', 'Comida e banho por dia', txt(v.porDia), 'O que você costuma gastar num dia de estrada.', 'Ex.: 100,00') +
       campoDinheiro('v-extra', 'Arla, chapa, balsa, estacionamento e outros', txt(v.extra), '', 'Ex.: 150,00') +
       campoDinheiro('v-frete', 'Quanto vai receber de frete', txt(v.frete), 'Para mostrar quanto sobra.', 'Ex.: 6.500,00') +
@@ -4491,7 +4631,7 @@ function saidaDoForm(){
 function pedInfo(){
   if (FORM.eixosPed && rotaLigada() && lerMedidas().eixos !== FORM.eixosPed){ $('#v-ped').value = ''; FORM.eixosPed = null; }   /* pedágio da última vez era com outros eixos */
   var m = rotaLigada() ? lerMedidas() : {}, o = $('#v-origem').value.trim(), d = $('#v-destino').value.trim(), r = rotaValida(FORM.rota, o, d, m), ex = m.eixos || S.perfil.eixos || 2, p = pedagioDaRota(r, ex, saidaDoForm()), u = ultimoPedagio(o, d), h = '';
-  if (p && p.pracas) h += '<div class="alerta alerta-azul"><p>🛣️ Pedágio estimado: <strong>' + brl(p.valor) + '</strong> (' + p.pracas + (p.pracas > 1 ? ' praças' : ' praça') + ' × ' + ex + ' eixos)' + (p.semTarifa ? ', mais ' + p.semTarifa + ' sem valor no mapa' : '') + '. Se deixar em branco, uso este valor.</p></div>';
+  if (p && p.pracas) h += '<div class="alerta alerta-azul"><p>🛣️ Pedágio estimado: <strong>' + brl(p.valor) + '</strong> (' + p.pracas + (p.pracas > 1 ? ' praças' : ' praça') + ', com ' + ex + ' eixos no chão)' + (p.semTarifa ? ', mais ' + p.semTarifa + ' sem valor no mapa' : '') + '. Se deixar em branco, uso este valor.</p></div>';
   if (u) h += '<p class="ajuda">Na última vez nesta rota, você anotou <strong>' + brl(u.valor) + '</strong> de pedágio (' + fmtData(u.data) + ').</p>';
   $('#v-ped-info').innerHTML = h;
 }
@@ -4501,11 +4641,15 @@ function atualizarQuando(){
 }
 function validarPasso(n){
   var err = [];
+  if (n === 1 && !$('#v-origem').value.trim()) err.push('Escreva de onde você sai. Sem isso não dá para achar o caminho. Exemplo: Ribeirão Preto, SP');
   if (n === 1 && !$('#v-destino').value.trim()) err.push('Escreva para onde você vai. Exemplo: Porto Alegre, RS');
   if (n === 2){ var km = lerInteiro($('#v-km').value); if (!(km > 0 && km <= 10000)) err.push('Digite os km da viagem (entre 1 e 10.000). Se não souber, toque em "Ver os km no Google Maps".'); if (rotaLigada()){ var md = lerMedidas(); if (($('#v-eixos').value || '').trim() && !md.eixos) err.push('Confira os eixos: de 2 a 12.'); if (($('#v-altura').value || '').trim() && !md.altura) err.push('Confira a altura, em metros. Exemplo: 4,20'); } }
   if (n === 3 && FORM.quando === 'outro' && !dataDeLocal($('#v-saida').value)) err.push('Escolha o dia e a hora da saída.');
+  if (n === 3 && FORM.quando === 'outro' && $('#v-saida').value.slice(0, 10) < hojeISO() && dataDeLocal($('#v-saida').value) && !(FORM.id && (viagemPorId(FORM.id) || {}).ini)) err.push('Esse dia já passou (' + fmtData($('#v-saida').value.slice(0, 10)) + '). Escolha hoje ou um dia mais para a frente.');
   if (n === 4){
     var vel = lerValor($('#v-vel').value), kml = lerValor($('#v-kml').value), pr = lerValor($('#v-preco').value);
+    var pedT = lerValor($('#v-ped').value), md4 = rotaLigada() ? lerMedidas() : {}, rt = rotaValida(FORM.rota, $('#v-origem').value.trim(), $('#v-destino').value.trim(), md4), est = rt ? pedagioDaRota(rt, md4.eixos || S.perfil.eixos || 2, saidaDoForm()) : null;
+    if (FORM.vale !== 'sim' && FORM.vale !== 'nao' && (pedT > 0 || (isNaN(pedT) && est && est.valor > 0))) err.push('Responda quem paga o pedágio.');
     if (!isNaN(vel) && !(vel >= 20 && vel <= 90)) err.push('Confira a velocidade média: entre 20 e 90 km por hora.');
     if (!isNaN(kml) && !(kml >= 0.8 && kml <= 15)) err.push('Confira os km por litro.');
     if (!isNaN(pr) && !(pr >= 0.5 && pr <= 30)) err.push('Confira o preço do diesel.');
@@ -4555,7 +4699,7 @@ function calcularViagem(){
   VIAGEM = v;
   /* mudou uma viagem que já estava guardada: guarda a mudança também */
   var i = v.id ? S.viagens.findIndex(function(x){ return x.id === v.id; }) : -1;
-  if (i >= 0){ v.criado = S.viagens[i].criado; S.viagens[i] = normalizarViagem(v); salvar(); render(); toast('Viagem atualizada'); }
+  if (i >= 0){ v.base = baseDeHoje(); v.criado = S.viagens[i].criado; S.viagens[i] = normalizarViagem(v); salvar(); render(); toast('Viagem atualizada'); }
   mostrarViagem(v);
 }
 /* Junta o que ele digitou com o que o caderno sabe */
@@ -4566,7 +4710,7 @@ function entradaDaViagem(v, ck){
            porDia: v.porDia || 0, extra: v.extra || 0, vale: !!v.vale, est: est, pedDoMapa: !(v.ped !== null && v.ped !== undefined) && !!(est && est.pracas) };
 }
 function mostrarViagem(v){
-  var ck = custoPorKm(), e = entradaDaViagem(v, ck), r = contaViagem(e, ck);
+  var ck = ckDaViagem(v), e = entradaDaViagem(v, ck), r = contaViagem(e, ck);
   var ref = new Date(), rota = [e.origem, e.destino].filter(Boolean).join(' → ');   /* "hoje" e "amanhã" contam a partir de agora */
   var guardada = !!(v.id && S.viagens.some(function(x){ return x.id === v.id; }));
   var passos = r.ag.passos.map(function(p){
@@ -4580,6 +4724,7 @@ function mostrarViagem(v){
       '<button type="button" class="btn btn-claro fechar" data-acao="fechar-modal" aria-label="Fechar">✕</button></div>' +
     (rota ? '<p style="font-size:21px;font-weight:800">' + esc(rota) + ' · ' + fmtNum(e.km, 0) + ' km</p>' : '') +
     (guardada ? '<p class="selo-guardada">💾 Viagem guardada. Ela fica no Início até você apagar.</p>' : '') +
+    (guardada && ck.mudou ? '<div class="alerta alerta-ambar" id="v-mudou"><p>Este plano usa os custos de <strong>' + fmtData(v.base.em) + '</strong>. Os seus custos mudaram depois.</p>' + (v.ini ? '' : '<button type="button" class="btn btn-claro btn-largo" data-acao="viagem-custos-hoje" data-id="' + esc(v.id) + '">Refazer com os custos de hoje</button>') + '</div>' : '') +
     '<div class="caixa-lucro caixa-azul"><span class="rotulo">💵 Leve pelo menos</span><span class="valor-gigante">' + brl(r.dinheiro) + '</span>' +
       '<p style="margin:6px 0 0;font-size:19px">' + [semDiesel ? '' : 'diesel ' + brl(r.diesel), e.ped && !e.vale ? 'pedágio ' + brl(e.ped) + (e.pedDoMapa ? ' (estimado)' : '') : '', r.comida ? 'comida e banho ' + brl(r.comida) + ' (' + r.dias + (r.dias > 1 ? ' dias' : ' dia') + ')' : '', e.extra ? 'outros ' + brl(e.extra) : ''].filter(Boolean).join(' + ') + '</p>' +
       '<p style="margin:6px 0 0;font-size:18px">Com 10% de reserva para imprevisto: <strong>' + brl(r.dinheiro * 1.1) + '</strong></p></div>' +
@@ -4591,7 +4736,7 @@ function mostrarViagem(v){
       '<div class="cartao-mini"><span class="rotulo">🏁 Chegada</span><strong>' + fmtQuando(r.ag.chegada, ref) + '</strong><small>' + fmtHoras(r.horas) + ' dirigindo' + (r.ag.noites ? ', ' + r.ag.noites + (r.ag.noites > 1 ? ' noites' : ' noite') + ' de descanso' : '') + '</small></div>' +
     '</div>' +
     historicoHtml(v) + custoViagemHtml(v, e, r) +
-    (v.rota ? '<details class="mais"' + (baixos(v.rota.lim, v.rota, 0).length ? ' open' : '') + '><summary>🛣️ Pedágio, altura e largura no caminho</summary>' + pedagioHtml(v.rota, v.eixos || S.perfil.eixos || 2, e.saida) + alturaHtml(v.rota) + '</details><p class="ajuda"><strong>Pedágio, altura e largura são só uma recomendação.</strong> Meça a carga e siga as placas da estrada.</p>' : '') +
+    (v.rota ? '<details class="mais"' + (baixos(v.rota.lim, v.rota, 0).length ? ' open' : '') + '><summary>🛣️ Pedágio, altura e largura: ' + (baixos(v.rota.lim, v.rota, 0).length ? '🔴 há placa menor que o caminhão' : v.rota.lim.length ? '🟡 passa apertado' : 'nenhuma placa menor no mapa') + '</summary>' + pedagioHtml(v.rota, v.eixos || S.perfil.eixos || 2, e.saida) + alturaHtml(v.rota) + '</details><p class="ajuda"><strong>Pedágio, altura e largura são só uma recomendação.</strong> Meça a carga e siga as placas da estrada.</p>' : '') +
     (guardada && !v.ini ? '<button type="button" class="btn btn-verde btn-largo" data-acao="viagem-comecar" data-id="' + esc(v.id) + '">🚚 Comecei a viagem</button>' : '') +
     (v.ini ? '<button type="button" class="btn btn-verde btn-largo" data-acao="viagem-resultado" data-id="' + esc(v.id) + '">📊 Previsto e real</button>' : '') +
     '<h3>▶ Seguir viagem</h3>' +
@@ -4623,12 +4768,12 @@ function custoViagemHtml(v, e, r){
     r.desgaste.map(function(i){ return '<li><span>' + i.icone + ' ' + esc(i.nome) + ' <small>(para guardar)</small></span><strong>' + brl(i.valor) + '</strong></li>'; }).join('') +
     '<li class="total"><span>Custo da viagem</span><strong>' + brl(r.custo) + '</strong></li>' +
     (v.frete ? '<li><span>🚚 Frete</span><strong>' + brl(v.frete) + '</strong></li><li class="total ' + (sobra < 0 ? 'ruim' : 'bom') + '"><span>' + (sobra < 0 ? 'Falta' : 'Sobra de verdade') + '</span><strong>' + brl(Math.abs(sobra)) + '</strong></li>' : '') + '</ul>' +
-    (r.faltam.length ? '<p class="ajuda">⚠️ Ainda falta: ' + r.faltam.map(function(i){ return i.nome.toLowerCase(); }).join(', ') + '. O custo real é maior. Preencha na aba Caminhão, em <strong>Ajustar os custos</strong>.</p>' : '') +
+    (r.faltam.length ? '<p class="ajuda">⚠️ Ainda falta: ' + r.faltam.map(function(i){ return minusculo(i.nome); }).join(', ') + '. O custo real é maior. Preencha na aba Caminhão, em <strong>Ajustar os custos</strong>.</p>' : '') +
     '<p class="ajuda">O que está como <strong>para guardar</strong> não sai do bolso agora. Separe esse dinheiro para o pneu, a oficina e o seguro.' + (v.vale && e.ped ? ' O pedágio de ' + brl(e.ped) + ' ficou fora, porque quem contratou pagou.' : '') + '</p></section>';
 }
 function guardarViagem(){
   if (!VIAGEM) return;
-  var v = normalizarViagem(Object.assign({}, VIAGEM, { id: VIAGEM.id || uid() }));
+  var v = normalizarViagem(Object.assign({}, VIAGEM, { id: VIAGEM.id || uid(), base: baseDeHoje() }));
   if (!v.criado) v.criado = Date.now();
   var i = S.viagens.findIndex(function(x){ return x.id === v.id; });
   if (i >= 0) S.viagens[i] = v; else S.viagens.push(v);
@@ -4674,10 +4819,10 @@ function viagensHtml(){
 /* Da viagem para o simulador de frete, com os km, a rota e o pedágio já preenchidos */
 function viagemParaFrete(){
   if (!VIAGEM) return;
-  var s = SIM || { modo:'total', volta:true, vale:'sim' };
+  var s = SIM || { modo:'total', volta:true, vale:'' };
   s.origem = VIAGEM.origem; s.destino = VIAGEM.destino; s.km = VIAGEM.km;
   if (VIAGEM.ped || VIAGEM._r && VIAGEM._r.ped) s.ped = VIAGEM.ped || VIAGEM._r.ped;
-  s.vale = VIAGEM.vale ? 'sim' : s.vale;
+  s.vale = VIAGEM.vale ? 'sim' : 'nao';   /* antes, "eu pago" chegava aqui como pago por quem contratou */
   if (VIAGEM.porDia && VIAGEM._r){
     var dias = Math.max(1, Math.round(VIAGEM._r.noites + 1));
     s.outros = r2(VIAGEM.porDia * dias);
@@ -4702,7 +4847,7 @@ function textoFrete(){
   if (!SIM || !SIM._r) return '';
   var r = SIM._r, rota = [SIM.origem, SIM.destino].filter(Boolean).join(' → ');
   return '🚚 Frete' + (rota ? ' ' + rota : '') + ': ' + brl(SIM.frete) + '\n' +
-    (r.lucro < 0 ? '🔴 Dá prejuízo de ' + brl(-r.lucro) : (r.margem < 0.15 ? '🟡 Paga pouco: sobra ' + brl(r.lucro) : '🟢 Sobra ' + brl(r.lucro))) +
+    r.titulo + (r.lucro < 0 ? ' de ' + brl(-r.lucro) : ': sobra ' + brl(r.lucro)) +
     ' (' + brl(r.porKm) + ' por km, ' + fmtNum(r.kmTotal, 0) + ' km)\n' +
     'Para não ter prejuízo: no mínimo ' + brl(r.empate) + '.\n\n' +
     'Fiz a conta no Boleia, app grátis do caminhoneiro: ' + enderecoSite();
@@ -4885,7 +5030,7 @@ function diasDoMapa(rota){ return rota.mapa ? Math.floor((Date.now() - dataDeISO
 function pedagioHtml(rota, eixos, saida){
   var p = pedagioDaRota(rota, eixos, saida); if (!p) return '';
   var h = '<div class="cartao-mini rota-ped"><span class="rotulo">🛣️ Pedágio estimado</span><strong>' + (p.pracas ? brl(p.valor) : 'nenhum no mapa') + '</strong>' +
-    (p.pracas ? '<small>' + p.pracas + (p.pracas > 1 ? ' praças' : ' praça') + ' × ' + eixos + ' eixos (' + brl(p.porEixo) + ' por eixo)</small>' : '') + '</div>';
+    (p.pracas ? '<small>' + p.pracas + (p.pracas > 1 ? ' praças de pedágio no caminho. Todas juntas cobram ' : ' praça de pedágio no caminho. Ela cobra ') + brl(p.porEixo) + ' por eixo. Com ' + eixos + ' eixos no chão: ' + brl(p.valor) + '.</small>' : '') + '</div>';
   if (p.semTarifa) h += '<div class="alerta alerta-ambar"><p>⚠️ ' + (p.semTarifa > 1 ? p.semTarifa + ' pedágios deste caminho estão' : 'Um pedágio deste caminho está') + ' sem valor no mapa. <strong>O total pode ser maior.</strong></p></div>';
   if (p.pracas) h += '<details class="mais"><summary>Ver as praças</summary><ul class="lista-pracas">' + rota.ped.map(function(x){
       var t = saida && (saida.getDay() === 0 || saida.getDay() === 6) ? x.fds : x.sem;
@@ -4903,7 +5048,7 @@ function alturaHtml(rota){
     '<p>' + (rota.desvio !== null ? 'O mapa mostra um caminho que desvia dessas placas, ' + (rota.desvio < 2 ? 'com quase a mesma distância' : 'com cerca de <strong>' + fmtNum(rota.desvio, 0) + ' km a mais</strong>') + '. ' : '') + 'O Google Maps e o Waze não sabem a sua altura. Combine o caminho com quem conhece a região.</p></div>';
   if (perto.length) h += '<div class="alerta alerta-ambar"><p><strong>🟡 Passa apertado:</strong> a folga é de menos de 20 cm na altura ou 10 cm na largura.</p><ul class="lista-limites">' + perto.map(item).join('') + '</ul></div>';
   if (rota.restrito) h += '<div class="alerta alerta-ambar"><p>⚠️ Há rua com <strong>restrição para caminhão</strong> perto da saída ou da chegada. Pergunte ao cliente por onde o caminhão entra.</p></div>';
-  if (!ruins.length && !perto.length) h += '<div class="alerta alerta-azul"><p><strong>Não achei placa baixa ou estreita marcada no mapa.</strong> Isso <strong>não garante</strong> que o caminhão passa.</p></div>';
+  if (!ruins.length && !perto.length) h += '<div class="alerta alerta-azul"><p><strong>Para ' + fmtMetro(m.altura) + ' de altura e ' + fmtMetro(m.largura) + ' de largura: nenhuma placa menor marcada no mapa.</strong> Isso <strong>não garante</strong> que o caminhão passa.</p></div>';
   return h + recomendacaoHtml();
 }
 function recomendacaoHtml(){
@@ -4995,7 +5140,7 @@ function normalizarPrevisto(p){
   var r = {}; ['km','litros','kml','diesel','ped','comida'].forEach(function(k){ r[k] = numV(p[k], 0, 1000000); }); r.vale = !!p.vale; return r;
 }
 function gastosDaViagem(v, comFora){
-  FORA_DA_VIAGEM = ['seguro', 'documentos', 'das'];
+  FORA_DA_VIAGEM = ['seguro', 'documentos', 'das'];   /* a comissão entra, mas sem previsão: o plano não pergunta por ela */
   if (!v || !v.ini) return [];
   var ate = v.fim ? v.fim.data : hojeISO();
   return S.lanc.filter(function(l){
@@ -5012,11 +5157,11 @@ function compararViagem(v){
   var litros = r2(g.filter(function(l){ return l.categoria === 'diesel'; }).reduce(function(t, l){ return t + (+l.litros || 0); }, 0));
   var semLitros = g.some(function(l){ return l.categoria === 'diesel' && !(l.litros > 0); });
   var linhas = [ { id:'diesel', nome:'Diesel', prev:p.diesel, real:tot(['diesel']) }, { id:'pedagio', nome:'Pedágio', prev:p.vale ? 0 : p.ped, real:tot(['pedagio']) },
-                 { id:'outros', nome:'Comida e outros', prev:p.comida, real:tot(['outros']) }, { id:'conserto', nome:'Pneu e oficina', prev:0, real:tot(['pneus', 'oficina']) } ];
+                 { id:'outros', nome:'Comida e outros', prev:p.comida, real:tot(['comida', 'pernoite', 'estacionamento', 'outros']) }, { id:'comissao', nome:'Comissão', prev:null, real:tot(['comissao']) }, { id:'conserto', nome:'Pneu e oficina', prev:0, real:tot(['pneus', 'oficina']) } ];
   linhas.forEach(function(l){ l.falta = l.prev > 0 && !l.real; l.semPrev = l.prev === null || l.prev === undefined; l.dif = l.falta || l.semPrev ? null : r2(l.real - l.prev); });
   linhas = linhas.filter(function(l){ return l.prev > 0 || l.real > 0; });
   var ok = linhas.filter(function(l){ return l.dif !== null; }), sp = ok.reduce(function(t, l){ return t + l.prev; }, 0), sr = ok.reduce(function(t, l){ return t + l.real; }, 0);
-  var completo = ok.length === linhas.length && linhas.some(function(l){ return l.prev > 0; });
+  var completo = ok.length === linhas.filter(function(l){ return l.id !== 'comissao'; }).length && linhas.some(function(l){ return l.prev > 0; });
   return { linhas:linhas, km:km, kmPrev:p.km, litros:litros, kml:km > 0 && litros > 0 && !semLitros ? km / litros : null, kmlPrev:p.kml, real:soma(g), prevTotal:r2(sp), realTotal:r2(sr), dif:r2(sr - sp),
            erro:completo && sp > 0 ? Math.abs(sr - sp) / sp : null, faltas:linhas.filter(function(l){ return l.falta; }), itens:g };
 }
@@ -5038,7 +5183,7 @@ function anotarKm(km){ if (S.caminhao.km === null || km >= S.caminhao.km){ S.cam
 function confirmarComeco(){
   var v = viagemPorId(FORM.id), km = kmDigitado(); if (!v) return;
   if (!km) return mostrarErro('vc-erro', ['Digite o KM que aparece no painel.']);
-  var ck = custoPorKm(), e = entradaDaViagem(v, ck), r = contaViagem(e, ck);
+  var ck = ckDaViagem(v), e = entradaDaViagem(v, ck), r = contaViagem(e, ck);
   v.prev = { km:v.km, litros:r.litros, kml:e.kml, diesel:r.diesel, ped:e.ped, comida:r2(r.comida + e.extra), vale:e.vale };
   v.ini = { km:km, data:hojeISO(), em:Date.now() }; v.fim = null; v.fora = [];
   anotarKm(km); salvar(); fecharModal(true); render(); toast('Boa viagem! Anote o diesel e o pedágio como sempre.');
@@ -5152,7 +5297,7 @@ function copiaDaViagem(v, volta){
   if (ir) return copiaDaViagem(ir, false);
   var h = historicoDaRota(o, d), pg = volta ? null : ultimoPedagio(o, d);
   return { origem:o, destino:d, km:v.km, eixos:v.eixos, altura:volta ? null : v.altura, largura:volta ? null : v.largura, rota:volta ? null : v.rota, vel:v.vel, porDia:v.porDia, extra:volta ? null : v.extra,
-           kml:h && h.kml ? h.kml : v.kml, preco:null, ped:pg ? pg.valor : (volta || v.rota ? null : v.ped), frete:null, vale:false };
+           kml:h && h.kml ? h.kml : v.kml, preco:null, ped:pg ? pg.valor : (volta || v.rota ? null : v.ped), frete:null, vale: pg && pg.valor > 0 ? false : null /* pedágio anotado no caderno: foi ele quem pagou */ };
 }
 function repetirViagem(id, volta){
   var v = viagemPorId(id); if (!v) return;
@@ -5238,7 +5383,7 @@ function planejarViagem(){
   var r = lerRascunho(); VIAGEM = null; abrirViagem();
   if (!r) return;
   Object.keys(r.campos).forEach(function(id){ var i = /^v-[a-z-]+$/.test(id) && $('#' + id); if (i) i.value = String(r.campos[id]).slice(0, 80); });
-  FORM.quando = ['agora', 'amanha', 'outro'].indexOf(r.quando) >= 0 ? r.quando : 'agora'; FORM.vale = r.vale === 'sim' ? 'sim' : 'nao';
+  FORM.quando = ['agora', 'amanha', 'outro'].indexOf(r.quando) >= 0 ? r.quando : 'agora'; FORM.vale = r.vale === 'sim' || r.vale === 'nao' ? r.vale : '';
   FORM.rota = normalizarRota(r.rota); FORM.repetida = !!r.repetida; FORM.eixosPed = numV(r.eixosPed, 2, 12);
   $$('[data-acao="viagem-vale"]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-valor') === FORM.vale)); });
   atualizarQuando(); irParaPasso(Math.max(1, Math.min(4, +r.passo || 1))); toast('Continuei de onde você parou.');
@@ -5290,7 +5435,7 @@ function numerosEmAlgarismo(t){
   return o.join(' ');
 }
 var FALA_CAT = [['das', /\bdas\b|boleto do mei/], ['pedagio', /pedagio|sem parar|\btag\b/], ['pneus', /pneu|borrach|recap/], ['seguro', /seguro|rastreador/], ['documentos', /licenciamento|ipva|documento/],
-  ['oficina', /oficina|mecanic|\bpecas?\b|troca de oleo|oleo do motor|conserto|freio|embreagem|molas?\b|eletricista/], ['outros', /\barla\b|almoc|jant|comida|lanche|\bcafe|banho|hotel|pernoite|chapa|balsa|estaciona/], ['diesel', /diesel|abastec|combustivel|gasolina|\bposto\b/]];
+  ['oficina', /oficina|mecanic|\bpecas?\b|troca de oleo|oleo do motor|conserto|freio|embreagem|molas?\b|eletricista/], ['estacionamento', /estaciona/], ['pernoite', /hotel|pernoite|pousada|banho/], ['comida', /almoc|jant|comida|lanche|\bcafe|marmita/], ['comissao', /comissao|agenciador/], ['outros', /\barla\b|chapa|balsa/], ['diesel', /diesel|abastec|combustivel|gasolina|\bposto\b/]];
 /* "recebi 3 mil de frete de Rio de Janeiro para São Paulo ontem" -> ['Rio de Janeiro', 'São Paulo'] */
 function cidadesFaladas(bruto){
   var p = bruto.replace(/[!?;]|[.,](?!\d)/g, ' ').replace(/r\$/ig, ' ').trim().split(/\s+/), c = p.map(function(x){ return semAcento(x).toLowerCase(); });
@@ -5922,10 +6067,10 @@ function precisaContador(ano){
   if (c.bruto > lim) return { nivel:'sim', motivo:'Você passou do limite do MEI Caminhoneiro (' + brl(lim) + '). Um contador precisa cuidar da mudança para Microempresa.' };
   if (e ? e.imposto > 0 : c.trib > 33888) return { nivel:'talvez', motivo:'Pela conta simples ' + (e ? 'daria cerca de <strong>' + brl(e.imposto) + '</strong> de imposto' : 'pode haver imposto a pagar') + '. Com a escrituração feita por um contador, o lucro comprovado pode ficar isento. Peça o preço e compare.' };
   if (c.bruto > lim * 0.8) return { nivel:'talvez', motivo:'Você já usou mais de 80% do limite do MEI. Uma conversa agora evita susto no fim do ano.' };
-  return { nivel:'nao', motivo:'Pelo que está anotado, dá para fazer sozinho: pagar o DAS todo mês e entregar as duas declarações do ano, com os números desta tela.' };
+  return { nivel:'nao', motivo:'Pelo que está anotado, parece dar para fazer sozinho: pagar o DAS todo mês e entregar as duas declarações do ano, com os números desta tela. Na dúvida, confirme com um contador ou no Sebrae, que atende de graça.' };
 }
 function contadorHtml(ano){
-  var p = precisaContador(ano), t = { nao:['ok', '🟢 Dá para fazer sozinho'], talvez:['atencao', '🟡 Vale consultar uma vez'], sim:['vencido', '🔴 Procure um contador'] }[p.nivel];
+  var p = precisaContador(ano), t = { nao:['ok', '🟢 Parece dar para fazer sozinho'], talvez:['atencao', '🟡 Vale consultar uma vez'], sim:['vencido', '🔴 Procure um contador'] }[p.nivel];
   return '<section class="cartao" id="precisa-contador" aria-labelledby="t-prec"><h2 id="t-prec">Preciso de contador?</h2>' +
     '<p><span class="status ' + t[0] + '">' + t[1] + '</span></p><p>' + p.motivo + '</p>' +
     '<details class="config"><summary>Quando o contador faz falta</summary><div class="dentro"><ul class="lista-simples">' +
@@ -6030,6 +6175,16 @@ function linhasFechamento(ano, mes){
 function mandarFechamento(){
   var ano = UI.ano, mes = UI.mes;
   if (!lancDoMes(ano, mes).length){ aviso('Nada para mandar', 'Não há anotações em ' + MESES[mes - 1] + ' de ' + ano + '.'); return; }
+  var l = lancDoMes(ano, mes), f = soFretes(l), g = soGastos(l), leva = [S.nome ? 'seu nome' : '', S.caminhao.placa ? 'a placa' : '', S.perfil.modelo ? 'o modelo do caminhão' : ''].filter(Boolean).join(', ');
+  abrirModal('<div class="modal-topo"><h2 id="m-tit" tabindex="-1">📤 Fechamento de ' + MESES[mes - 1] + ' de ' + ano + '</h2><button type="button" class="btn btn-claro fechar" data-acao="fechar-modal" aria-label="Fechar">✕</button></div>' +
+    '<p>Confira o que vai no arquivo:</p><ul class="lista-pracas"><li><span>🚚 ' + f.length + (f.length === 1 ? ' frete' : ' fretes') + '</span><strong>' + brl(soma(f)) + '</strong></li><li><span>🔧 ' + g.length + (g.length === 1 ? ' gasto' : ' gastos') + '</span><strong>' + brl(soma(g)) + '</strong></li><li class="total"><span>Sobrou</span><strong>' + brl(soma(f) - soma(g)) + '</strong></li></ul>' +
+    '<details class="mais"><summary>Ver as anotações (' + l.length + ')</summary><ul class="lista-pracas">' + ordenar(l).map(function(x){ return '<li><span>' + fmtData(x.data).slice(0, 5) + ' · ' + esc(x.tipo === 'frete' ? 'Frete ' + [x.origem, x.destino].filter(Boolean).join(' → ') : nomeCat(x.categoria)) + (x.obs ? ' · ' + esc(x.obs) : '') + '</span><strong>' + brl(x.valor) + '</strong></li>'; }).join('') + '</ul></details>' +
+    '<div class="alerta alerta-ambar"><p>⚠️ O arquivo mostra <strong>quanto você ganha e gasta</strong>' + (leva ? ', e leva também ' + leva : '') + '. Mande só para quem você confia: depois de enviado, sai do controle do Boleia.</p></div>' +
+    '<div class="modal-botoes"><button type="button" class="btn btn-azul btn-largo" data-acao="fechamento-ok">' + (noComputador() ? '⬇️ Baixar o arquivo' : '📤 Mandar o arquivo') + '</button><button type="button" class="btn btn-claro btn-largo" data-acao="fechar-modal">Cancelar</button></div>');
+  FORM = { tipo:'resultado', ano:ano, mes:mes };
+}
+function enviarFechamento(){
+  var ano = FORM.ano, mes = FORM.mes; fecharModal(true);
   var csv = '\ufeff' + linhasFechamento(ano, mes).map(function(r){ return r.map(celCsv).join(';'); }).join('\r\n');
   var quem = semAcento(S.caminhao.placa || S.nome || 'caminhao').replace(/[^A-Za-z0-9]/g, '');
   var nome = 'fechamento-' + quem + '-' + ano + '-' + pad(mes) + '.csv', arq = null;
@@ -6116,7 +6271,7 @@ function resultadoPisoHtml(r){
   else if (r.frete) h += '<button type="button" class="btn btn-claro btn-largo" data-acao="piso-simular">Ver quanto sobra para mim</button>';
   h += '<details class="mais" style="margin-top:14px"><summary>Quando o piso não vale</summary><ul><li>Carga dividida: vários donos de carga no mesmo caminhão.</li><li>Motorista <strong>agregado</strong> por contrato.</li><li>Carga sua, ou viagem para outro país.</li><li>Contrato de <strong>alto desempenho</strong> (frota dedicada, em turnos): tem outro piso, menor.</li></ul></details>' +
     (r.falta ? '<details class="mais"><summary>O que a lei diz</summary><p>Quem paga abaixo do piso pode ser multado e ter que indenizar o transportador em <strong>até 2 vezes o valor do piso</strong>. O valor certo, só a Justiça ou um acordo define. Antes de brigar, procure o sindicato ou um advogado. Reclamação na ANTT: telefone 166.</p><p class="ajuda">Lei 13.703/2018, art. 5º, § 4º, com a redação da Lei 15.485/2026.</p></details>' : '') +
-    notaTabelaPiso() + '<p class="ajuda"><strong>É uma recomendação do Boleia.</strong> Confira na <a href="https://calculadorafrete.antt.gov.br/" target="_blank" rel="noopener noreferrer">calculadora oficial da ANTT</a>.</p>';
+    notaTabelaPiso() + '<p class="ajuda"><strong>O piso é lei. Esta conta é só uma recomendação</strong> para você conferir na <a href="https://calculadorafrete.antt.gov.br/" target="_blank" rel="noopener noreferrer">calculadora oficial da ANTT</a>, que é a que vale.</p>';
   return h;
 }
 /* Piso e espera juntos, quando os dois foram calculados agora */
@@ -6142,12 +6297,152 @@ function textoTudo(){
 }
 /* Dentro de "Vale a pena esse frete?". Pedágio que sai do bolso do motorista não conta como frete. */
 function freteSemPedagio(e){ return Math.max(0, r2(e.frete - (e.vale === 'nao' ? (e.ped || 0) : 0))); }
+function pisoDoFrete(e){
+  var p = S.perfil; if (!p.pisoEixos || !cargaPiso(p.pisoCarga)) return null;
+  return compararPiso({ km:e.km, eixos:p.pisoEixos, carga:cargaPiso(p.pisoCarga), cavalo:!!p.pisoCavalo, frete:Math.max(0.01, freteSemPedagio(e)) });
+}
 function pisoNoResultadoHtml(e){
   var p = S.perfil, botao = '<button type="button" class="btn btn-claro btn-largo" data-acao="piso-do-frete">';
   if (!p.pisoEixos || !cargaPiso(p.pisoCarga)) return '<div class="alerta alerta-azul"><p>⚖️ <strong>O frete respeita o piso mínimo da ANTT?</strong></p>' + botao + 'Conferir o piso</button></div>';
   var f = freteSemPedagio(e), r = compararPiso({ km:e.km, eixos:p.pisoEixos, carga:cargaPiso(p.pisoCarga), cavalo:!!p.pisoCavalo, frete:f });
   var baixo = r.piso > f, oque = p.pisoEixos + ' eixos, ' + nomeCarga(r.carga).toLowerCase();
   return '<div class="alerta ' + (baixo ? 'alerta-vermelho' : 'alerta-verde') + '"><p>' + (baixo ? '⚖️ <strong>Abaixo do piso da ANTT</strong> em ' + brl(r2(r.piso - f)) + '. O piso é ' : '⚖️ <strong>Respeita o piso da ANTT</strong>, que é ') + '<strong>' + brl(r.piso) + '</strong> (' + oque + ').' + (f !== e.frete ? ' Tirei do frete o pedágio que sai do seu bolso.' : '') + '</p>' + botao + (baixo ? 'Ver e pedir a correção' : 'Mudar os eixos ou a carga') + '</button></div>';
+}
+
+
+/* =========================================================
+   CONFERIR O QUE FOI DIGITADO: placa, RNTRC, CPF, CNPJ e KM do painel
+   ========================================================= */
+function placaOk(t){ return /^[A-Z]{3}-?\d[A-Z0-9]\d{2}$/.test(t); }
+/* O RNTRC impresso tem 8 ou 9 números; os antigos podem vir sem o zero da frente */
+function rntrcOk(t){ var n = t.replace(/\D/g, ''); return /^[\d.\-\/ ]+$/.test(t) && n.length >= 7 && n.length <= 9 && !/^0+$/.test(n); }
+function digitoDoc(t, pesos){ var s = 0, i; for (i = 0; i < pesos.length; i++) s += (t.charCodeAt(i) - 48) * pesos[i]; s = s % 11; return s < 2 ? 0 : 11 - s; }
+function cpfOk(t){
+  t = t.replace(/[.\-\/ ]/g, ''); if (!/^\d{11}$/.test(t) || /^(\d)\1+$/.test(t)) return false;
+  return digitoDoc(t, [10,9,8,7,6,5,4,3,2]) === +t[9] && digitoDoc(t, [11,10,9,8,7,6,5,4,3,2]) === +t[10];
+}
+/* Desde julho de 2026 o CNPJ novo pode ter letras: a conta é a mesma, com o código da letra menos 48 */
+function cnpjOk(t){
+  t = t.toUpperCase().replace(/[.\-\/ ]/g, ''); if (!/^[0-9A-Z]{12}\d{2}$/.test(t) || /^(.)\1+$/.test(t)) return false;
+  return digitoDoc(t, [5,4,3,2,9,8,7,6,5,4,3,2]) === +t[12] && digitoDoc(t, [6,5,4,3,2,9,8,7,6,5,4,3,2]) === +t[13];
+}
+/* O painel só anda para a frente. Devolve o que não combina com o KM digitado, ou null */
+function kmQueNaoCombina(km, data, id){
+  var l = S.lanc.filter(function(x){ return x.kmPainel > 0 && x.id !== id; }), pior = null;
+  l.forEach(function(x){
+    if (x.data <= data && x.kmPainel > km && (!pior || x.kmPainel > pior.km)) pior = { km:x.kmPainel, data:x.data, menor:true };
+  });
+  if (!pior) l.forEach(function(x){ if (x.data > data && x.kmPainel < km && (!pior || x.kmPainel < pior.km)) pior = { km:x.kmPainel, data:x.data, menor:false }; });
+  return pior;
+}
+function perguntarKmErrado(km, p){
+  return confirmar({ titulo:'Confira o KM do painel',
+    texto:'Em ' + fmtData(p.data) + ' estava anotado <strong>' + fmtKm(p.km) + '</strong>. Agora você digitou <strong>' + fmtKm(km) + '</strong>, que é ' + (p.menor ? 'menor' : 'maior, com data de antes') +
+      '.<br><br>O painel só anda para a frente. Com esse número, a conta de km por litro sairia errada.', sim:'Vou corrigir o KM', nao:'Salvar sem o KM' });
+}
+/* "Seguro, documentos e DAS" no meio da frase: só a sigla fica grande */
+function minusculo(t){ return t.toLowerCase().replace(/\bdas$/, 'DAS'); }
+/* Corrigiu o campo: o aviso vermelho daquela tela some */
+function limparErros(alvo){
+  var c = alvo.closest && alvo.closest('#modal, section.cartao'); if (!c) return;
+  Array.prototype.forEach.call(c.querySelectorAll('.erro[role="alert"]'), function(e){ e.innerHTML = ''; });
+}
+
+
+/* =========================================================
+   RESERVA DO FRETE: quanto separar de cada frete para o que chega depois
+   É só uma anotação de dinheiro separado. NUNCA vira gasto nem entra no Imposto de Renda.
+   O que foi separado mora no próprio frete (l.sep): apagou o frete, a reserva dele some junto.
+   S.reserva guarda as metas, o que já foi usado e a porcentagem das férias.
+   ========================================================= */
+function tiposReserva(){   /* função: normalizar() roda antes deste trecho */
+  return [{ id:'pneus', nome:'Pneus', icone:'⭕' }, { id:'oficina', nome:'Revisão e oficina', icone:'🔧' }, { id:'fixos', nome:'Seguro, documentos e DAS', icone:'🛡️' },
+          { id:'ir', nome:'Imposto de Renda', icone:'📊' }, { id:'ferias', nome:'Férias', icone:'🏖️' }];
+}
+function normalizarSep(o){
+  var r = {}, tem = false; if (!o || typeof o !== 'object') return null;
+  tiposReserva().forEach(function(t){ var v = +o[t.id]; if (v > 0 && v < 1e7){ r[t.id] = r2(v); tem = true; } });
+  return tem ? r : null;
+}
+function normalizarReserva(o){
+  o = o && typeof o === 'object' ? o : {}; var f = +o.ferias;
+  return { metas:normalizarSep(o.metas) || {}, usado:normalizarSep(o.usado) || {}, ferias: f > 0 && f <= 50 ? r2(f) : null };
+}
+/* Quanto separar deste frete: desgaste por km rodado, imposto estimado do ano e a parte das férias */
+function reservaDoFrete(l){
+  var ck = custoPorKm(), r = [], nomes = tiposReserva();
+  function por(id, v, det){ v = r2(v); if (v > 0){ var t = nomes.filter(function(x){ return x.id === id; })[0]; r.push({ id:id, nome:t.nome, icone:t.icone, valor:v, det:det }); } }
+  if (l.km > 0) ck.itens.forEach(function(i){ if (i.v > 0 && (i.id === 'pneus' || i.id === 'oficina' || i.id === 'fixos')) por(i.id, i.v * l.km, 'R$ ' + fmtNum(i.v, 2) + ' por km × ' + fmtNum(l.km, 0) + ' km'); });
+  var ano = anoDe(l.data), c = calcularIR(ano), e = estimarImposto(ano, c.trib);
+  if (e && e.imposto > 0 && c.bruto > 0) por('ir', l.valor * e.imposto / c.bruto, 'pela estimativa de ' + ano);
+  if (S.reserva.ferias) por('ferias', l.valor * S.reserva.ferias / 100, fmtNum(S.reserva.ferias, S.reserva.ferias % 1 ? 1 : 0) + '% do frete');
+  return r;
+}
+function totalReserva(l){ return r2(l.reduce(function(t, i){ return t + i.valor; }, 0)); }
+function abrirReserva(id){
+  var l = S.lanc.filter(function(x){ return x.id === id && x.tipo === 'frete'; })[0]; if (!l) return;
+  var itens = reservaDoFrete(l); if (!itens.length) return;
+  abrirModal('<div class="modal-topo"><h2 id="m-tit" tabindex="-1">💰 Separe deste frete</h2><button type="button" class="btn btn-claro fechar" data-acao="fechar-modal" aria-label="Fechar">✕</button></div>' +
+    '<p>Do frete de <strong>' + brl(l.valor) + '</strong>, guarde este dinheiro para o que chega depois.</p>' +
+    '<ul class="lista-pracas">' + itens.map(function(i){ return '<li><span>' + i.icone + ' ' + i.nome + '<br><small>' + i.det + '</small></span><strong>' + brl(i.valor) + '</strong></li>'; }).join('') +
+      '<li class="total"><span>Total para separar</span><strong>' + brl(totalReserva(itens)) + '</strong></li></ul>' +
+    '<p class="ajuda">É só uma anotação: o dinheiro continua com você. O melhor é deixar numa conta separada. Não entra como gasto nem no Imposto de Renda. O diesel não aparece aqui porque você paga na viagem.</p>' +
+    '<div class="modal-botoes"><button type="button" class="btn btn-verde btn-largo" data-acao="reserva-ok" data-id="' + esc(id) + '">✓ Separei ' + brl(totalReserva(itens)) + '</button>' +
+      '<button type="button" class="btn btn-claro btn-largo" data-acao="fechar-modal">Agora não</button></div>');
+  FORM = { tipo:'resultado' };
+}
+function guardarReserva(id){
+  var l = S.lanc.filter(function(x){ return x.id === id; })[0]; if (!l) return;
+  var s = {}; reservaDoFrete(l).forEach(function(i){ s[i.id] = i.valor; });
+  l.sep = normalizarSep(s); if (!l.sep) delete l.sep;
+  salvar(); fecharModal(true); render(); vibrar(); toast('Reserva anotada. Ela aparece no Início.');
+}
+/* Quanto há em cada reserva: o que foi separado menos o que já usou */
+function saldoReserva(){
+  var r = {}; tiposReserva().forEach(function(t){
+    r[t.id] = Math.max(0, r2(S.lanc.reduce(function(s, l){ return s + (l.sep && l.sep[t.id] || 0); }, 0) - (S.reserva.usado[t.id] || 0)));
+  });
+  return r;
+}
+function reservaHtml(){
+  var s = saldoReserva(), m = S.reserva.metas, l = tiposReserva().filter(function(t){ return s[t.id] > 0 || m[t.id] > 0; });
+  if (!l.length) return '';
+  return '<section class="cartao" id="reservas" aria-labelledby="t-res"><h2 id="t-res">💰 Minhas reservas</h2><p>Dinheiro separado: <strong>' + brl(l.reduce(function(t, x){ return t + s[x.id]; }, 0)) + '</strong></p><ul class="lista-reservas">' +
+    l.map(function(t){
+      var pc = m[t.id] ? Math.min(100, Math.round(s[t.id] / m[t.id] * 100)) : null;
+      return '<li><span>' + t.icone + ' ' + t.nome + '</span><strong>' + brl(s[t.id]) + '</strong>' +
+        (pc === null ? '' : '<div class="progresso" aria-hidden="true"><div style="width:' + pc + '%"></div></div><small>' + (pc >= 100 ? '✅ Meta de ' + brl(m[t.id]) + ' alcançada' : pc + '% da meta de ' + brl(m[t.id])) + '</small>') + '</li>';
+    }).join('') + '</ul><div class="fila-botoes coluna"><button type="button" class="btn btn-claro btn-largo" data-acao="reserva-usar">Usei uma parte</button><button type="button" class="btn btn-claro btn-largo" data-acao="reserva-metas">🎯 Mudar as metas</button></div></section>';
+}
+function abrirMetas(){
+  FORM = { tipo:'metas' };
+  abrirModal('<div class="modal-topo"><h2 id="m-tit" tabindex="-1">🎯 Metas das reservas</h2><button type="button" class="btn btn-claro fechar" data-acao="fechar-modal" aria-label="Fechar">✕</button></div>' +
+    '<p>Quanto você quer juntar para cada coisa? Deixe em branco o que não quiser.</p>' +
+    tiposReserva().map(function(t){ return campoDinheiro('r-' + t.id, t.icone + ' ' + t.nome, S.reserva.metas[t.id] || '', '', 'Ex.: 4.000,00'); }).join('') +
+    campoNumero('r-pct', 'Para as férias, guardar quantos % de cada frete?', S.reserva.ferias, 'Ex.: 3', 'As outras reservas o Boleia calcula pelo custo do seu caminhão.') +
+    '<div id="r-erro" class="erro" role="alert"></div><div class="modal-botoes fixo"><button type="button" class="btn btn-azul btn-largo" data-acao="reserva-metas-ok">✓ Salvar metas</button><button type="button" class="btn btn-claro btn-largo" data-acao="fechar-modal">Cancelar</button></div>');
+}
+function salvarMetas(){
+  var e = [], m = {};
+  tiposReserva().forEach(function(t){ var v = lerCampoNum('r-' + t.id, 0, 9999999, t.nome, e); if (v > 0) m[t.id] = v; });
+  var p = lerCampoNum('r-pct', 0, 50, 'Porcentagem das férias', e);
+  if (e.length) return mostrarErro('r-erro', e);
+  S.reserva = normalizarReserva({ metas:m, usado:S.reserva.usado, ferias:p }); salvar(); fecharModal(true); render(); toast('Metas salvas');
+}
+function abrirUsoReserva(){
+  var s = saldoReserva(), l = tiposReserva().filter(function(t){ return s[t.id] > 0; });
+  if (!l.length){ aviso('Nada separado ainda', 'Quando anotar um frete com os km, o Boleia mostra quanto separar.'); return; }
+  FORM = { tipo:'uso-reserva' };
+  abrirModal('<div class="modal-topo"><h2 id="m-tit" tabindex="-1">Usei uma parte da reserva</h2><button type="button" class="btn btn-claro fechar" data-acao="fechar-modal" aria-label="Fechar">✕</button></div>' +
+    '<div class="campo"><label for="u-tipo">De qual reserva?</label><select class="largo" id="u-tipo">' + l.map(function(t){ return '<option value="' + t.id + '">' + t.nome + ' (' + brl(s[t.id]) + ')</option>'; }).join('') + '</select></div>' +
+    campoDinheiro('u-valor', 'Quanto usou', '', '', 'Ex.: 1.200,00') + '<p class="ajuda">Isto só diminui a reserva. O gasto você anota em <strong>Anotar gasto</strong>.</p>' +
+    '<div id="u-erro" class="erro" role="alert"></div><div class="modal-botoes"><button type="button" class="btn btn-azul btn-largo" data-acao="reserva-usar-ok">✓ Tirar da reserva</button><button type="button" class="btn btn-claro btn-largo" data-acao="fechar-modal">Cancelar</button></div>');
+}
+function salvarUsoReserva(){
+  var id = $('#u-tipo').value, v = lerValor($('#u-valor').value), s = saldoReserva()[id];
+  if (!(v > 0)) return mostrarErro('u-erro', ['Digite quanto usou.']);
+  if (v > s + 0.005) return mostrarErro('u-erro', ['Nesta reserva há ' + brl(s) + '. Digite até esse valor.']);
+  S.reserva.usado[id] = r2((S.reserva.usado[id] || 0) + v); salvar(); fecharModal(true); render(); toast('Reserva atualizada');
 }
 
 })();
