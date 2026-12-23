@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boleia: o app grátis do caminhoneiro MEI (frete, gastos, recibo e IR)</title>
+<meta name="description" content="Saiba quanto sobra de cada frete. Anote fretes e gastos, fotografe o recibo, calcule se o frete vale a pena, planeje a viagem e deixe o MEI e o Imposto de Renda em dia. Grátis e funciona sem internet.">
+<link rel="canonical" href="https://boleiaapp.com.br/">
+<meta property="og:title" content="Boleia: o app grátis do caminhoneiro MEI">
+<meta property="og:description" content="Saiba quanto sobra de cada frete. Foto do recibo, custo por km, MEI e Imposto de Renda. Funciona sem internet.">
+<meta property="og:image" content="img/compartilhar.png">
+<meta name="theme-color" content="#1D4ED8">
+<link rel="icon" href="app/icone-192.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="topo"><div class="envolve"><a class="marca" href="./"><img src="app/icone-192.png" alt="" width="44" height="44">Boleia</a><nav aria-label="Calculadoras"><a href="calculadora-de-frete/">Frete</a><a href="custo-por-km-caminhao/">Custo por km</a><a href="planejar-viagem-caminhao/">Viagem</a></nav></div></header>
+<main>
+<section class="heroi">
+  <div class="envolve">
+    <div>
+      <span class="selo">Grátis · funciona sem internet</span>
+      <h1>Saiba quanto sobra de cada frete.</h1>
+      <p class="sub">O Boleia é o caderno do caminhoneiro MEI no celular: anota frete e gasto, lê o recibo pela foto, faz a conta se o frete vale a pena e deixa o Imposto de Renda em dia.</p>
+      <div class="botoes">
+        <a class="btn btn-azul" href="app/">Abrir o Boleia</a>
+      </div>
+      <p class="nota">Letra grande e botões grandes, feito junto com um caminhoneiro de 65 anos.</p>
+    </div>
+    <div class="destaque atalho-site" id="atalho">
+      <h2>📲 Ponha na tela do seu celular</h2>
+      <p>O Boleia vira um ícone e abre com <strong>um toque</strong>. Primeiro toque em <strong>Abrir o Boleia</strong>. Depois:</p>
+      <div class="atalho-abas" hidden>
+        <button type="button" data-ver="android" aria-pressed="true">Android</button>
+        <button type="button" data-ver="iphone" aria-pressed="false">iPhone</button>
+      </div>
+      <div id="ver-android"><h3>No Android (Chrome)</h3><ol class="atalho-passos"><li><p>No alto da tela, à direita, toque nos <strong>três pontinhos ⋮</strong></p><svg class="atalho-desenho" viewBox="0 0 240 130" role="img" aria-label="Tela do Chrome com os três pontinhos marcados no alto, à direita" font-family="system-ui,-apple-system,Roboto,Arial,sans-serif"><rect x="3" y="3" width="234" height="124" rx="14" fill="#fff" stroke="#0F172A" stroke-width="3"/><rect x="16" y="22" width="162" height="28" rx="14" fill="#E2E8F0"/><text x="30" y="41" font-size="13" fill="#0F172A">boleiaapp.com.br</text><circle cx="208" cy="36" r="21" fill="#FEF3C7" stroke="#F59E0B" stroke-width="5"/><circle cx="208" cy="26" r="3.6" fill="#0F172A"/><circle cx="208" cy="36" r="3.6" fill="#0F172A"/><circle cx="208" cy="46" r="3.6" fill="#0F172A"/><rect x="22" y="74" width="196" height="9" rx="4" fill="#E2E8F0"/><rect x="22" y="92" width="196" height="9" rx="4" fill="#E2E8F0"/><rect x="22" y="110" width="196" height="9" rx="4" fill="#E2E8F0"/></svg></li><li><p>Na lista, toque em <strong>"Adicionar à tela inicial"</strong> (em alguns celulares está escrito "Instalar app")</p><svg class="atalho-desenho" viewBox="0 0 240 130" role="img" aria-label="Menu com a opção Adicionar à tela inicial marcada" font-family="system-ui,-apple-system,Roboto,Arial,sans-serif"><rect x="3" y="3" width="234" height="124" rx="14" fill="#fff" stroke="#0F172A" stroke-width="3"/><rect x="54" y="18" width="120" height="9" rx="4" fill="#E2E8F0"/><rect x="54" y="34" width="120" height="9" rx="4" fill="#E2E8F0"/><rect x="12" y="50" width="216" height="42" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="5"/><g fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"><rect x="24" y="61" width="20" height="20" rx="5"/><path d="M34 66v10M29 71h10"/></g><text x="54" y="76" font-size="14.5" font-weight="800" fill="#0F172A">Adicionar à tela inicial</text><rect x="54" y="102" width="120" height="9" rx="4" fill="#E2E8F0"/></svg></li><li><p>Toque em <strong>"Instalar"</strong> ou <strong>"Adicionar"</strong>. Pronto: o ícone 🚚 fica junto dos outros aplicativos</p><svg class="atalho-desenho" viewBox="0 0 240 130" role="img" aria-label="Janela com o ícone do Boleia e o botão Instalar" font-family="system-ui,-apple-system,Roboto,Arial,sans-serif"><rect x="3" y="3" width="234" height="124" rx="14" fill="#fff" stroke="#0F172A" stroke-width="3"/><rect x="22" y="22" width="46" height="46" rx="11" fill="#1D4ED8"/><text x="45" y="55" font-size="27" text-anchor="middle">🚚</text><text x="80" y="51" font-size="19" font-weight="800" fill="#0F172A">Boleia</text><rect x="128" y="80" width="96" height="36" rx="18" fill="#1D4ED8" stroke="#F59E0B" stroke-width="5"/><text x="176.0" y="104" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">Instalar</text></svg></li></ol></div>
+      <div id="ver-iphone"><h3>No iPhone (Safari)</h3><ol class="atalho-passos"><li><p>Toque no botão <strong>Compartilhar</strong>: o quadrado com a seta para cima. Se ele não aparecer, toque antes nos <strong>três pontinhos •••</strong></p><svg class="atalho-desenho" viewBox="0 0 240 130" role="img" aria-label="Tela do Safari com o botão Compartilhar marcado embaixo: um quadrado com uma seta para cima" font-family="system-ui,-apple-system,Roboto,Arial,sans-serif"><rect x="3" y="3" width="234" height="124" rx="14" fill="#fff" stroke="#0F172A" stroke-width="3"/><rect x="22" y="20" width="196" height="9" rx="4" fill="#E2E8F0"/><rect x="22" y="38" width="196" height="9" rx="4" fill="#E2E8F0"/><rect x="22" y="56" width="196" height="9" rx="4" fill="#E2E8F0"/><path d="M3 82h234" stroke="#E2E8F0" stroke-width="2"/><circle cx="120" cy="104" r="19" fill="#FEF3C7" stroke="#F59E0B" stroke-width="5"/><g fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M115 101h-4v16h18v-16h-4M120 109v-17M115 97l5-5 5 5"/></g><g fill="none" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"><path d="M34 96l-7 8 7 8M206 96l7 8-7 8"/></g></svg></li><li><p>Arraste a lista para cima e toque em <strong>"Adicionar à Tela de Início"</strong></p><svg class="atalho-desenho" viewBox="0 0 240 130" role="img" aria-label="Lista com a opção Adicionar à Tela de Início marcada" font-family="system-ui,-apple-system,Roboto,Arial,sans-serif"><rect x="3" y="3" width="234" height="124" rx="14" fill="#fff" stroke="#0F172A" stroke-width="3"/><rect x="54" y="18" width="120" height="9" rx="4" fill="#E2E8F0"/><rect x="54" y="34" width="120" height="9" rx="4" fill="#E2E8F0"/><rect x="12" y="50" width="216" height="42" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="5"/><g fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"><rect x="24" y="61" width="20" height="20" rx="5"/><path d="M34 66v10M29 71h10"/></g><text x="54" y="76" font-size="14.5" font-weight="800" fill="#0F172A">Adicionar à Tela de Início</text><rect x="54" y="102" width="120" height="9" rx="4" fill="#E2E8F0"/></svg></li><li><p>Toque em <strong>"Adicionar"</strong>. Pronto: o ícone 🚚 fica junto dos outros aplicativos</p><svg class="atalho-desenho" viewBox="0 0 240 130" role="img" aria-label="Janela com o ícone do Boleia e o botão Adicionar" font-family="system-ui,-apple-system,Roboto,Arial,sans-serif"><rect x="3" y="3" width="234" height="124" rx="14" fill="#fff" stroke="#0F172A" stroke-width="3"/><rect x="22" y="22" width="46" height="46" rx="11" fill="#1D4ED8"/><text x="45" y="55" font-size="27" text-anchor="middle">🚚</text><text x="80" y="51" font-size="19" font-weight="800" fill="#0F172A">Boleia</text><rect x="122" y="80" width="102" height="36" rx="18" fill="#1D4ED8" stroke="#F59E0B" stroke-width="5"/><text x="173.0" y="104" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">Adicionar</text></svg></li></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco" id="comecar">
+  <div class="envolve estreito">
+    <h2>Como começar (leva 2 minutos)</h2>
+    <div class="celular" style="margin:0 auto 24px"><img src="img/tela-inicio.png" alt="Tela inicial do Boleia com os botões Foto do recibo, Anotar frete e Anotar gasto" width="412" height="824" loading="lazy"></div>
+    <ol class="passos-num">
+      <li><strong>Abra o Boleia</strong> no celular (<a href="app/">toque aqui para abrir</a>). Não precisa de senha.</li>
+      <li><strong>Escreva o seu nome</strong> e o modelo do caminhão. O app já te chama pelo nome.</li>
+      <li>Da próxima vez que pagar diesel, toque em <strong>FOTO DO RECIBO</strong> e fotografe o papel. Pronto: o app lê o valor e guarda tudo.</li>
+    </ol>
+    <p class="nota">Cada tela tem uma dica na primeira vez que você abre. Ficou com dúvida? Na aba <strong>Ajuda</strong> do app tem o passo a passo.</p>
+  </div>
+</section>
+
+<section class="bloco cinza" id="recursos">
+  <div class="envolve">
+    <h2>Tudo o que o caminhoneiro precisa, num lugar só</h2>
+    <div class="grade">
+      <div class="cartao"><span class="ico" aria-hidden="true">📷</span><h3>Foto do recibo</h3><p>Tire a foto e o app lê o valor, a data e o tipo do gasto. A foto fica guardada.</p></div>
+      <div class="cartao"><span class="ico" aria-hidden="true">🤔</span><h3>Vale a pena esse frete?</h3><p>Digite o que ofereceram. O app desconta diesel, pneus, pedágio e comissão e mostra quanto sobra.</p></div>
+      <div class="cartao"><span class="ico" aria-hidden="true">🗺️</span><h3>Planejar a viagem</h3><p>Quanto dinheiro levar, quantos litros de diesel e onde parar para cumprir a Lei do Caminhoneiro.</p></div>
+      <div class="cartao"><span class="ico" aria-hidden="true">💰</span><h3>Custo por km</h3><p>Calculado pelo seu próprio caderno: diesel, pneus, oficina e seguro do seu caminhão.</p></div>
+      <div class="cartao"><span class="ico" aria-hidden="true">🧾</span><h3>MEI em dia</h3><p>Os 12 boletos do DAS, aviso de vencimento e o limite de faturamento do MEI Caminhoneiro.</p></div>
+      <div class="cartao"><span class="ico" aria-hidden="true">📊</span><h3>Imposto de Renda</h3><p>Mostra quanto do frete é isento e o que lançar na declaração, a partir dos gastos com nota.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco" id="frete">
+  <div class="envolve conta">
+    <div>
+      <h2>Antes de aceitar, faça a conta</h2>
+      <p class="sub">Frete de R$ 5.000 por 500 km parece bom. Com a volta vazia, o diesel, os pneus e a comissão, quanto sobra? O Boleia responde em segundos, com os números do <strong>seu</strong> caminhão.</p>
+      <ul class="lista-check">
+        <li>Preço mínimo para não ter prejuízo</li>
+        <li>Lembrete do vale-pedágio, que é obrigação de quem contrata</li>
+        <li>Botão para mandar a conta no WhatsApp</li>
+      </ul>
+      <div class="botoes" style="margin-top:20px"><a class="btn btn-placa" href="calculadora-de-frete/">Calculadora de frete grátis</a></div>
+    </div>
+    <div class="celular"><img src="img/tela-frete.png" alt="Resultado da calculadora: vale a pena, sobra R$ 1.800,00" width="412" height="824" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="bloco cinza" id="calculadoras">
+  <div class="envolve">
+    <h2>Calculadoras grátis, sem cadastro</h2>
+    <div class="grade">
+      <a class="cartao" style="text-decoration:none;color:inherit" href="calculadora-de-frete/"><span class="ico" aria-hidden="true">🤔</span><h3 style="color:var(--azul)">Vale a pena esse frete? →</h3><p>Quanto sobra depois de diesel, pneus, pedágio e comissão.</p></a>
+      <a class="cartao" style="text-decoration:none;color:inherit" href="custo-por-km-caminhao/"><span class="ico" aria-hidden="true">💰</span><h3 style="color:var(--azul)">Custo por km do caminhão →</h3><p>Diesel, pneus, oficina e seguro em reais por km.</p></a>
+      <a class="cartao" style="text-decoration:none;color:inherit" href="planejar-viagem-caminhao/"><span class="ico" aria-hidden="true">🗺️</span><h3 style="color:var(--azul)">Planejar a viagem →</h3><p>Dinheiro para levar, litros de diesel e as paradas da Lei.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="bloco" id="familia">
+  <div class="envolve estreito">
+    <div class="destaque">
+      <h2>Cuida da papelada do seu pai?</h2>
+      <p>Instale o Boleia no celular dele e entre com a mesma conta no seu. O que ele anota na estrada aparece para você em casa, com as fotos dos recibos, na hora de pagar o DAS e fazer o Imposto de Renda.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloco cinza" id="duvidas">
+  <div class="envolve estreito">
+    <h2>Dúvidas</h2>
+    <details><summary>É grátis mesmo?</summary><p>Sim. Anotar, fotografar recibos, as calculadoras e a cópia das anotações na nuvem são grátis. No futuro haverá um plano pago opcional para quem quiser guardar as fotos na nuvem e o relatório do ano para o contador.</p></details>
+    <details><summary>Funciona sem internet?</summary><p>Funciona. Tudo fica guardado no celular na hora. Quando o sinal volta, a cópia na nuvem é atualizada sozinha.</p></details>
+    <details><summary>E se eu perder o celular?</summary><p>Entre com a mesma conta (Google ou e-mail) no celular novo e tudo volta.</p></details>
+    <details><summary>Quem vê os meus dados?</summary><p>Só você. A leitura do recibo é feita no próprio celular, e ninguém mais acessa a sua conta. Você pode apagar a conta e tudo o que está nela quando quiser. Veja a <a href="privacidade.html">política de privacidade</a>.</p></details>
+    <details><summary>O app substitui o contador?</summary><p>Não. Ele organiza fretes, gastos e notas e mostra as contas do MEI e do Imposto de Renda. Para a declaração, confira com um contador.</p></details>
+  </div>
+</section>
+</main>
+<footer><div class="envolve"><span><strong>Boleia</strong></span><span><a href="app/">Abrir o app</a></span><span><a href="privacidade.html">Privacidade</a></span><span><a href="apagar-conta/">Apagar conta</a></span><span><a href="mailto:eng.trevis@gmail.com">eng.trevis@gmail.com</a></span></div></footer>
+<script>
+(function(){
+  var a = document.querySelector('.atalho-abas'), bs = a.querySelectorAll('button');
+  function ver(q){
+    bs.forEach(function(b){ var on = b.getAttribute('data-ver') === q; b.setAttribute('aria-pressed', String(on)); document.getElementById('ver-' + b.getAttribute('data-ver')).hidden = !on; });
+  }
+  a.hidden = false;
+  bs.forEach(function(b){ b.addEventListener('click', function(){ ver(b.getAttribute('data-ver')); }); });
+  ver(/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? 'iphone' : 'android');
+})();
+</script>
+</body>
+</html>
