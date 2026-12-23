@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-/ejU30d5pPa4rpbKpxHx1ZR+WZYG8qB6RYRpcuA7JrI='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://valhalla1.openstreetmap.de; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-Zu91C8vzyAN1Qsbo8qdDdbtH5kv2FCt+76FfKkqhtYM='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://valhalla1.openstreetmap.de; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#171B22">
 <meta name="color-scheme" content="light">
@@ -55,7 +55,10 @@ select{
   min-height:58px;padding:6px 12px;border:3px solid var(--azul);border-radius:12px;max-width:100%;
 }
 .topo select{background:var(--asfalto2);color:#fff;border:2px solid #7C8797;min-height:48px;font-size:20px;padding:4px 8px}
-@media (max-width:360px){.marca small{display:none}}
+.btn-conta{margin-left:auto;flex:none;min-height:48px;padding:6px 14px;border-radius:12px;border:0;background:var(--faixa);color:#171B22;font:inherit;font-size:18px;font-weight:800;cursor:pointer;white-space:nowrap}
+.btn-conta.dentro{background:var(--asfalto2);color:#fff;border:2px solid #7C8797}
+@media (max-width:640px){.marca small,.ano-escolha span{display:none}}
+@media (max-width:360px){.marca-icone{display:none}.btn-conta{padding:6px 10px}.topo-linha{gap:8px}.topo select{padding:4px}}
 
 /* ---------- Abas: embaixo no celular (perto do polegar), no alto no computador ---------- */
 .ic{width:1em;height:1em;display:block}
@@ -292,6 +295,12 @@ details.mais[open]>summary{margin-bottom:8px}
 .selo-nuvem{display:block;width:100%;text-align:left;font:inherit;font-size:18px;font-weight:700;border:2px solid;border-radius:12px;padding:10px 14px;margin:-6px 0 18px;cursor:pointer;min-height:52px;line-height:1.3}
 .selo-nuvem.ok{background:var(--verde-fundo);border-color:var(--verde);color:#052E16}
 .selo-nuvem.atencao{background:var(--ambar-fundo);border-color:var(--ambar);color:#000}
+.selo-nuvem{margin-top:8px}
+#fala-bt{margin-bottom:20px}
+.selo-nuvem.convite{background:var(--faixa);border:0;color:#171B22;box-shadow:inset 0 0 0 4px var(--faixa),inset 0 0 0 7px #171B22;padding:16px 18px;border-radius:14px}
+.selo-nuvem.convite strong,.selo-nuvem.convite span{display:block}.selo-nuvem.convite strong{font-size:22px;font-weight:900}.selo-nuvem.convite span{font-size:17px;font-weight:600;margin-top:2px}
+.lista-exemplos{margin:0 0 16px;padding-left:22px}.lista-exemplos li{padding:3px 0;font-weight:700}
+.rascunho{border:3px solid var(--azul)}
 .selo-nuvem.sem{background:var(--cinza-fundo);border-color:var(--borda-forte);color:var(--texto2)}
 .btn-google{background:#fff;color:#1F1F1F;border:3px solid #747775;text-transform:none;font-size:22px;min-height:68px;gap:14px}
 .btn-google svg{flex:none}
@@ -299,8 +308,8 @@ details.mais[open]>summary{margin-bottom:8px}
 .btn[disabled]{opacity:.6;cursor:wait}
 
 /* ---------- DAS ---------- */
-.das-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-@media (max-width:359px){.das-grade{grid-template-columns:repeat(2,1fr)}}
+.das-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+@media (max-width:389px){.das-grade{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:720px){.das-grade{grid-template-columns:repeat(4,1fr)}}
 .das-mes{
   min-height:100px;border-radius:14px;border:2px solid var(--borda-forte);background:#fff;color:var(--texto);
@@ -495,7 +504,8 @@ input::placeholder{color:#64748B;opacity:1}
         <img class="marca-icone" src="icone-192.png" alt="" width="44" height="44">
         <div><strong>Boleia</strong><small>Caderno do caminhoneiro</small></div>
       </div>
-      <label class="ano-escolha" for="seletorAno">Ano <select id="seletorAno" aria-label="Escolher o ano das contas"></select></label>
+      <button type="button" class="btn-conta" id="btnConta" data-acao="login" hidden>👤 Entrar</button>
+      <label class="ano-escolha" for="seletorAno"><span>Ano</span> <select id="seletorAno" aria-label="Escolher o ano das contas"></select></label>
     </div>
   </header>
 
@@ -542,7 +552,7 @@ input::placeholder{color:#64748B;opacity:1}
    CONSTANTES
    ========================================================= */
 var CHAVE = 'boleia-v1';
-var APP_NOME = 'Boleia', VERSAO_APP = '20261223113317', PASSOS_ATALHO = {"android": "<ol class=\"atalho-passos\"><li><p>No alto da tela, à direita, toque nos <strong>três pontinhos ⋮</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Chrome com os três pontinhos marcados no alto, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"16\" y=\"22\" width=\"162\" height=\"28\" rx=\"14\" fill=\"#E2E8F0\"/><text x=\"30\" y=\"41\" font-size=\"13\" fill=\"#0F172A\">engtrevis.github.io</text><circle cx=\"208\" cy=\"36\" r=\"21\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><circle cx=\"208\" cy=\"26\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"36\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"46\" r=\"3.6\" fill=\"#0F172A\"/><rect x=\"22\" y=\"74\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"92\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"110\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Na lista, toque em <strong>\"Adicionar à tela inicial\"</strong> (em alguns celulares está escrito \"Instalar app\")</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar à tela inicial marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à tela inicial</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Instalar\"</strong> ou <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Instalar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"128\" y=\"80\" width=\"96\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"176.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Instalar</text></svg></li></ol>", "samsung": "<ol class=\"atalho-passos\"><li><p>Embaixo da tela, à direita, toque nos <strong>três risquinhos ☰</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do navegador da Samsung com os três risquinhos marcados embaixo, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"208\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g stroke=\"#0F172A\" stroke-width=\"3.5\" stroke-linecap=\"round\"><path d=\"M199 97h18M199 104h18M199 111h18\"/></g></svg></li><li><p>Toque em <strong>\"Adicionar página a\"</strong> e depois em <strong>\"Tela inicial\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar página a marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar página a</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>", "iphone": "<ol class=\"atalho-passos\"><li><p>Toque no botão <strong>Compartilhar</strong>: o quadrado com a seta para cima. Se ele não aparecer, toque antes nos <strong>três pontinhos •••</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Safari com o botão Compartilhar marcado embaixo: um quadrado com uma seta para cima\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#1D4ED8\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M115 101h-4v16h18v-16h-4M120 109v-17M115 97l5-5 5 5\"/></g><g fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M34 96l-7 8 7 8M206 96l7 8-7 8\"/></g></svg></li><li><p>Arraste a lista para cima e toque em <strong>\"Adicionar à Tela de Início\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Lista com a opção Adicionar à Tela de Início marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à Tela de Início</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>"};
+var APP_NOME = 'Boleia', VERSAO_APP = '20261223120712', PASSOS_ATALHO = {"android": "<ol class=\"atalho-passos\"><li><p>No alto da tela, à direita, toque nos <strong>três pontinhos ⋮</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Chrome com os três pontinhos marcados no alto, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"16\" y=\"22\" width=\"162\" height=\"28\" rx=\"14\" fill=\"#E2E8F0\"/><text x=\"30\" y=\"41\" font-size=\"13\" fill=\"#0F172A\">engtrevis.github.io</text><circle cx=\"208\" cy=\"36\" r=\"21\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><circle cx=\"208\" cy=\"26\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"36\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"46\" r=\"3.6\" fill=\"#0F172A\"/><rect x=\"22\" y=\"74\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"92\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"110\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Na lista, toque em <strong>\"Adicionar à tela inicial\"</strong> (em alguns celulares está escrito \"Instalar app\")</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar à tela inicial marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à tela inicial</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Instalar\"</strong> ou <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Instalar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"128\" y=\"80\" width=\"96\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"176.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Instalar</text></svg></li></ol>", "samsung": "<ol class=\"atalho-passos\"><li><p>Embaixo da tela, à direita, toque nos <strong>três risquinhos ☰</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do navegador da Samsung com os três risquinhos marcados embaixo, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"208\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g stroke=\"#0F172A\" stroke-width=\"3.5\" stroke-linecap=\"round\"><path d=\"M199 97h18M199 104h18M199 111h18\"/></g></svg></li><li><p>Toque em <strong>\"Adicionar página a\"</strong> e depois em <strong>\"Tela inicial\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar página a marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar página a</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>", "iphone": "<ol class=\"atalho-passos\"><li><p>Toque no botão <strong>Compartilhar</strong>: o quadrado com a seta para cima. Se ele não aparecer, toque antes nos <strong>três pontinhos •••</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Safari com o botão Compartilhar marcado embaixo: um quadrado com uma seta para cima\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#1D4ED8\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M115 101h-4v16h18v-16h-4M120 109v-17M115 97l5-5 5 5\"/></g><g fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M34 96l-7 8 7 8M206 96l7 8-7 8\"/></g></svg></li><li><p>Arraste a lista para cima e toque em <strong>\"Adicionar à Tela de Início\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Lista com a opção Adicionar à Tela de Início marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à Tela de Início</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>"};
 var ICONES = {"camera": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 8a2 2 0 0 1 2-2h2.500L9 3.500h6L16.500 6H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/></svg>", "rota": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"6\" cy=\"19\" r=\"2.500\"/><path d=\"M18 9.500s4-3.300 4-5.500a4 4 0 0 0-8 0c0 2.200 4 5.500 4 5.500z\" transform=\"translate(0 1.500)\"/><path d=\"M8.500 19H16a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h2\"/></svg>", "relogio": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9.500\"/><path d=\"M12 6.500V12l3.500 2.500\"/></svg>"};
 var UFS = ['AC','AL','AM','AP','BA','CE','DF','ES','GO','MA','MG','MS','MT','PA','PB','PE','PI','PR','RJ','RN','RO','RR','RS','SC','SE','SP','TO'];
 var TETO_ANUAL = 251600;
@@ -1130,7 +1140,8 @@ function renderInicio(){
   h += dicaHtml('inicio', 'Comece por aqui: toda vez que pagar alguma coisa, toque em <strong>FOTO DO RECIBO</strong> e fotografe o papel. O app lê o valor sozinho. Quando receber um frete, toque em <strong>ANOTAR FRETE</strong>.');
   if (!nuvemConfigurada()) h += nuvemAvisoHtml();
   h += alertaDasHtml();
-  h += '<section class="painel faixa" aria-labelledby="t-resumo"><div class="painel-mes">' +
+  h += rascunhoHtml();
+  var painel = '<section class="painel faixa" aria-labelledby="t-resumo"><div class="painel-mes">' +
       '<button type="button" class="painel-seta" data-acao="mes-anterior" aria-label="Mês anterior">◀</button>' +
       '<h2 id="t-resumo" aria-live="polite">' + MESES[mes - 1] + ' de ' + ano + '</h2>' +
       '<button type="button" class="painel-seta" data-acao="mes-seguinte" aria-label="Próximo mês">▶</button></div>' +
@@ -1138,8 +1149,7 @@ function renderInicio(){
     '<div class="painel-contas"><div class="entrou"><span>Fretes</span><b>' + brl(fretes) + '</b></div><div class="saiu"><span>Gastos</span><b>' + brl(gastos) + '</b></div></div>' +
     (doMes.length ? '<button type="button" class="btn-link" data-acao="ver-caderno-mes">Ver as anotações do mês</button>' : '') +
   '</section>';
-  h += andandoHtml();
-  h += '<div class="acoes-topo">' +
+  var acoes = andandoHtml() + '<div class="acoes-topo">' +
     '<div class="acao-foto">' +
       '<button type="button" class="btn btn-placa placa-azul btn-largo" data-acao="foto-recibo">' + ICONES.camera + '<span>Foto do recibo<small>o aplicativo lê o valor sozinho</small></span></button>' +
       '<button type="button" class="btn-link" data-acao="foto-galeria">ou escolher uma foto já tirada</button>' +
@@ -1149,7 +1159,9 @@ function renderInicio(){
     '<button type="button" class="btn btn-placa placa-ambar inteiro" data-acao="simular"><span class="sinal" aria-hidden="true">?</span><span>Vale a pena esse frete?<small>faça a conta antes de aceitar</small></span></button>' +
     '<div class="atalhos-inicio"><button type="button" class="atalho-inicio" data-acao="viagem">' + ICONES.rota + 'Planejar a viagem</button>' +
     '<button type="button" class="atalho-inicio" data-acao="estadia">' + ICONES.relogio + 'Cobrar a espera</button></div>' +
+    '<button type="button" class="btn btn-claro btn-largo inteiro" data-acao="fala">🎤 Anotar falando</button>' +
   '</div>';
+  h += S.lanc.length ? painel + acoes : acoes + painel;
   h += viagensHtml();
   h += dasHtml();
   h += termometroHtml();
@@ -1593,7 +1605,7 @@ function abrirModal(html){
 function formAlterado(){
   if (FORM && FORM.tipo === 'estadia') return false;   /* só uma conta: não há o que salvar */
   if (FORM && FORM.tipo === 'viagem') return FORM.passo > 1;
-  if (!FORM || FORM.tipo === 'sim' || FORM.tipo === 'resultado') return false;
+  if (!FORM || FORM.tipo === 'sim' || FORM.tipo === 'resultado' || FORM.tipo === 'fala') return false;
   var mudou = $$('#modal input').some(function(i){ return i.value !== i.defaultValue; });
   if (FORM.inicial && (FORM.categoria !== FORM.inicial.categoria || FORM.nota !== FORM.inicial.nota)) mudou = true;
   if (FORM.daFoto) mudou = true;
@@ -1602,6 +1614,7 @@ function formAlterado(){
 function fecharModal(forcar){
   var m = $('#modal'); if (m.hidden) return;
   function fechar(){
+    pararEscuta(); if (FORM && (FORM.tipo === 'viagem' || FORM.tipo === 'resultado')){ apagarRascunho(); if ($('.rascunho')) setTimeout(renderInicio, 0); }
     if (FORM && FORM.foto){ var f = FORM.foto; setTimeout(function(){ try { URL.revokeObjectURL(f); } catch (e) {} }, 1000); }
     m.hidden = true; m.innerHTML = ''; FORM = null; destravar(); setTimeout(atualizarGuarda, 0);
     if (ATALHO_DEPOIS){ var dep = ATALHO_DEPOIS; ATALHO_DEPOIS = null; setTimeout(dep, 0); }
@@ -2549,12 +2562,12 @@ function boasVindas(passo){
     if (!nuvemConfigurada() || logado()){ terminarBoasVindas(); return; }
     abrirModal(
       '<div class="boas-vindas tela-login">' +
-      '<h2 id="m-tit" tabindex="-1">☁️ Quer guardar na nuvem?</h2>' +
-      '<p style="font-size:21px">Entrando com sua conta, as anotações e as fotos dos recibos ficam guardadas também na internet. <strong>Se o celular quebrar ou for roubado, nada se perde.</strong></p>' +
-      '<button type="button" class="btn btn-google btn-largo" data-acao="login-google">' + iconeGoogle() + '<span>Entrar com Google</span></button>' +
+      '<h2 id="m-tit" tabindex="-1">👤 Crie a sua conta grátis</h2>' +
+      '<p style="font-size:21px">Um toque e pronto, sem senha nova. Suas anotações ficam guardadas na nuvem. <strong>Se o celular quebrar ou for roubado, nada se perde.</strong></p>' +
+      '<button type="button" class="btn btn-google btn-largo" data-acao="login-google">' + iconeGoogle() + '<span>Continuar com Google</span></button>' +
       '<p class="ajuda" style="text-align:center;margin:10px 0 18px">É a mesma conta do Gmail e da Play Store do seu celular.</p>' +
       '<div class="modal-botoes">' +
-        '<button type="button" class="btn btn-claro btn-largo" data-acao="login">Entrar de outro jeito</button>' +
+        '<button type="button" class="btn btn-claro btn-largo" data-acao="login">Usar e-mail e senha</button>' +
         '<button type="button" class="btn btn-claro btn-largo" data-acao="bv-terminar">Agora não, usar só ' + (noComputador() ? 'neste computador' : 'neste celular') + '</button>' +
       '</div></div>');
     return;
@@ -2715,7 +2728,7 @@ function entrarDeVez(u){
 function temAnotacoes(){ return S.lanc.length > 0 || S.pessoais.length > 0 || S.viagens.length > 0; }
 function limparLocal(){
   gravarJson(CHAVE_VISTO, null);
-  try { localStorage.removeItem(CHAVE); localStorage.removeItem(CHAVE_PLANO); } catch (e) {}
+  try { localStorage.removeItem(CHAVE); localStorage.removeItem(CHAVE_PLANO); localStorage.removeItem(CHAVE_RASC); } catch (e) {}
   gravarLixeira([]);
   S = padrao(); S.boasVindas = true; S.salvoEm = Date.now(); zerarRegistro();
   /* apaga também as cópias guardadas antes de recuperar um arquivo */
@@ -2790,7 +2803,7 @@ function telaLogin(){
   if (!nuvemConfigurada()){ aviso('Nuvem ainda não ligada', 'Este aplicativo ainda não foi ligado à nuvem. Ele funciona normalmente e guarda tudo neste celular.'); return; }
   abrirModal(
     '<div class="tela-login">' +
-    '<div class="modal-topo"><h2 id="m-tit" tabindex="-1">☁️ Criar conta ou entrar</h2>' +
+    '<div class="modal-topo"><h2 id="m-tit" tabindex="-1">👤 Criar conta ou entrar</h2>' +
       '<button type="button" class="btn btn-claro fechar" data-acao="fechar-modal" aria-label="Fechar">✕</button></div>' +
     '<p style="font-size:21px">É grátis. As anotações e fotos ficam guardadas também na internet. Se o celular quebrar ou for trocado, <strong>nada se perde</strong>.</p>' +
     (online() ? '' : '<div class="alerta alerta-ambar"><p>Agora está sem internet. Para entrar, precisa de sinal. Pode continuar anotando: tudo fica no celular.</p></div>') +
@@ -2806,12 +2819,14 @@ function telaLogin(){
       '<button type="button" class="btn btn-claro btn-largo" style="margin-top:12px" data-acao="login-esqueci">Esqueci a senha</button>' +
       '<p class="ajuda" style="margin-top:12px">Na primeira vez, invente uma senha com 8 letras ou números, ou mais. Anote num lugar seguro.</p>' +
     '</div></details>' +
-    '<p class="ajuda" style="margin-top:16px">Ao entrar, você concorda com os <a href="privacidade.html" target="_blank" rel="noopener">termos e a política de privacidade</a>.</p>' +
+    '<p class="ajuda" style="margin-top:16px"><a href="../criar-conta/" target="_blank" rel="noopener"><strong>Ver o passo a passo com fotos</strong></a></p>' +
+    '<p class="ajuda">Ao entrar, você concorda com os <a href="privacidade.html" target="_blank" rel="noopener">termos e a política de privacidade</a>.</p>' +
     '<div class="modal-botoes"><button type="button" class="btn btn-claro btn-largo" data-acao="fechar-modal">Agora não</button></div>' +
     '</div>');
 }
 function loginGoogle(){
   if (!online()){ aviso('Sem internet', 'Para entrar, o celular precisa de sinal de internet.'); return; }
+  if (dentroDeOutroApp()){ aviso('Abra no ' + (aparelho() === 'iphone' ? 'Safari' : 'Chrome'), 'O Google não deixa entrar por dentro de outro aplicativo.<br><br>Toque nos <strong>três pontinhos</strong> no alto da tela e escolha <strong>Abrir no navegador</strong>. Depois toque de novo em Continuar com Google.<br><br>Ou digite no navegador:<br><strong style="overflow-wrap:anywhere">' + esc(enderecoApp().replace(/^https?:\/\//, '')) + '</strong>'); return; }
   gravarJson(CHAVE_APAGAR, null);
   irParaGoogle();
 }
@@ -2945,19 +2960,31 @@ function textoSituacao(){
   return { cls:'atencao', txt:'☁️ Conectando à nuvem…' };
 }
 function seloNuvemHtml(){
-  var s = textoSituacao();
-  return '<button type="button" class="selo-nuvem ' + s.cls + '" id="seloNuvem" data-acao="' + (logado() ? 'ver-conta' : 'login') + '" aria-live="polite">' + s.txt + '</button>';
+  var c = conviteConta(), s = textoSituacao();
+  return '<button type="button" class="selo-nuvem ' + (c ? 'convite' : s.cls) + '" id="seloNuvem" data-acao="' + (logado() ? 'ver-conta' : 'login') + '" aria-live="polite">' + (c || s.txt) + '</button>';
 }
 function atualizarSelo(){
   var el = $('#seloNuvem'); if (!el) return;
-  var s = textoSituacao(); el.className = 'selo-nuvem ' + s.cls; el.textContent = s.txt;
+  var c = conviteConta(), s = textoSituacao(); el.className = 'selo-nuvem ' + (c ? 'convite' : s.cls); if (c) el.innerHTML = c; else el.textContent = s.txt;
+  atualizarBotaoConta();
+}
+/* Sem conta: o selo vira um botão amarelo que diz o que fazer */
+function conviteConta(){
+  if (!nuvemConfigurada() || logado()) return '';
+  return '<strong>👤 Criar conta grátis ou entrar</strong><span>' + (noComputador() ? 'Só neste computador' : 'Só neste celular') + ' por enquanto. Com a conta, nada se perde.</span>';
+}
+function atualizarBotaoConta(){
+  var b = $('#btnConta'); if (!b) return;
+  b.hidden = !nuvemConfigurada(); b.setAttribute('data-acao', logado() ? 'ver-conta' : 'login'); b.className = 'btn-conta' + (logado() ? ' dentro' : '');
+  b.textContent = logado() ? '👤 ' + (S.nome ? S.nome.split(' ')[0].slice(0, 9) : 'Conta') : '👤 Entrar';
+  b.setAttribute('aria-label', logado() ? 'Sua conta' : 'Criar conta ou entrar');
 }
 function contaHtml(){
   if (!nuvemConfigurada()) return '';
   if (!logado()){
-    return '<section class="cartao conta" aria-labelledby="t-conta"><h2 id="t-conta">☁️ Nuvem</h2>' +
-      '<p>Você está usando o app <strong>só neste ' + (noComputador() ? 'computador' : 'celular') + '</strong>. Entre com sua conta para guardar tudo também na internet e não perder nada se trocar de aparelho.</p>' +
-      '<button type="button" class="btn btn-azul btn-largo" data-acao="login">☁️ Entrar e guardar na nuvem</button></section>';
+    return '<section class="cartao conta" aria-labelledby="t-conta"><h2 id="t-conta">👤 Criar conta ou entrar</h2>' +
+      '<p>Você está usando o app <strong>só neste ' + (noComputador() ? 'computador' : 'celular') + '</strong>. Com a conta grátis, tudo fica guardado também na internet e volta se você trocar de aparelho.</p>' +
+      '<button type="button" class="btn btn-azul btn-largo" data-acao="login">👤 Criar conta grátis ou entrar</button><p class="ajuda" style="margin-top:12px"><a href="../criar-conta/" target="_blank" rel="noopener">Ver o passo a passo com fotos</a></p></section>';
   }
   return '<section class="cartao conta" id="conta" aria-labelledby="t-conta"><h2 id="t-conta">☁️ Sua conta</h2>' +
     '<p>Entrou como <strong>' + esc(NUVEM.user.email || '') + '</strong>.</p>' +
@@ -3001,6 +3028,7 @@ function mostrarAba(id, rolar){
   setTimeout(atualizarGuarda, 0);
 }
 function render(){
+  atualizarBotaoConta();
   renderAnos(); renderInicio(); renderCaderno(); renderImposto(); renderCaminhao(); renderManual();
   mostrarAba(UI.aba, false); mostrarAvisoArmaz();
 }
@@ -3018,7 +3046,12 @@ document.addEventListener('click', function(e){
     case 'plano-conferir': conferirPlano(); break;
     case 'relatorio-mandar': mandarRelatorio(); break;
     case 'relatorio-baixar': baixarRelatorio(); break;
-    case 'viagem': VIAGEM = null; abrirViagem(); break;
+    case 'viagem': planejarViagem(); break;
+    case 'rascunho-apagar': apagarRascunho(); renderInicio(); break;
+    case 'viagem-anotar-frete': anotarFreteDaViagem(id); break;
+    case 'fala': abrirFala(); break;
+    case 'falar': falar(); break;
+    case 'fala-ok': falaPronta(); break;
     case 'viagem-mudar': abrirViagem(VIAGEM); break;
     case 'rota-calcular': calcularRotaTela(); break;
     case 'viagem-repetir': repetirViagem(id, false); break;
@@ -3145,7 +3178,7 @@ document.addEventListener('keydown', function(e){
   /* Enter (ou "Ir" no teclado do celular): avança na viagem; nas outras telas só fecha o teclado */
   if (e.key === 'Enter' && e.target.matches && e.target.matches('#modal input') && $('#confirma').hidden){
     e.preventDefault();
-    if (FORM && FORM.tipo === 'viagem' && $('#v-prox')) $('#v-prox').click(); else e.target.blur();
+    if (FORM && FORM.tipo === 'viagem' && $('#v-prox')) $('#v-prox').click(); else if (FORM && FORM.tipo === 'fala') falaPronta(); else e.target.blur();
   }
 });
 $('#modal').addEventListener('click', function(e){ if (e.target === this && !LEITURA) fecharModal(); });
@@ -3157,7 +3190,7 @@ window.addEventListener('storage', function(e){
 });
 document.addEventListener('change', function(e){ if (e.target.id === 'l-ver') $('#l-senha').type = e.target.checked ? 'text' : 'password'; });
 
-if (window.__TESTE__) window.__boleia = { lerInteiro:lerInteiro, lerValor:lerValor, lerMetro:lerMetro, render:render, rotasFeitas:rotasFeitas, historicoDaRota:historicoDaRota, enxugarViagens:enxugarViagens, compararViagem:compararViagem, pedagioDaRota:pedagioDaRota, acharCidade:acharCidade, consumoDasViagens:consumoDasViagens, fotoLer:fotoLer, impostoAnual:impostoAnual, contaEstadia:contaEstadia, normalizar:normalizar, celCsv:celCsv, lerFoto:function(i, p){ return lerFoto(i, p || function(){}); }, carregarImagem:carregarImagem, iniciarOCR:iniciarOCR, planoAtivo:planoAtivo, atualizarPlano:atualizarPlano, NUVEM:NUVEM, fbBanco:function(c, o){ return fbBanco(c, o); }, fotoParaNuvem:function(b){ return fotoParaNuvem(b); }, sincronizar:sincronizar, custoPorKm:custoPorKm, contaFrete:contaFrete, agendaViagem:agendaViagem, contaViagem:contaViagem, salvar:function(){ salvar(); }, estado:function(){ return S; } };
+if (window.__TESTE__) window.__boleia = { entenderFala:entenderFala, fotoParaNuvem:fotoParaNuvem, lerInteiro:lerInteiro, lerValor:lerValor, lerMetro:lerMetro, render:render, rotasFeitas:rotasFeitas, historicoDaRota:historicoDaRota, enxugarViagens:enxugarViagens, compararViagem:compararViagem, pedagioDaRota:pedagioDaRota, acharCidade:acharCidade, consumoDasViagens:consumoDasViagens, fotoLer:fotoLer, impostoAnual:impostoAnual, contaEstadia:contaEstadia, normalizar:normalizar, celCsv:celCsv, lerFoto:function(i, p){ return lerFoto(i, p || function(){}); }, carregarImagem:carregarImagem, iniciarOCR:iniciarOCR, planoAtivo:planoAtivo, atualizarPlano:atualizarPlano, NUVEM:NUVEM, fbBanco:function(c, o){ return fbBanco(c, o); }, fotoParaNuvem:function(b){ return fotoParaNuvem(b); }, sincronizar:sincronizar, custoPorKm:custoPorKm, contaFrete:contaFrete, agendaViagem:agendaViagem, contaViagem:contaViagem, salvar:function(){ salvar(); }, estado:function(){ return S; } };
 /* Recarregou com a "página extra" do botão voltar por cima: só tira a marca, sem voltar
    (voltar aqui podia levar para fora do app quando ele é a primeira página aberta) */
 try { if (history.state && history.state.cadernoGuarda) history.replaceState(null, ''); } catch (e) {}
@@ -3180,6 +3213,7 @@ abrirBanco().then(function(ok){
 }).then(function(){
   render();
   var link = (location.hash || '').replace('#', '');
+  if (link === 'conta' && nuvemConfigurada() && !NUVEM.entrando){ try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {} if (logado()) mostrarAba('manual', true); else telaLogin(); return aquecerLeitura(); }
   if (['simular', 'viagem', 'custos', 'estadia', 'direitos', 'imposto'].indexOf(link) >= 0 && !NUVEM.entrando) abrirPeloLink();   /* veio de uma página do site: abre a calculadora direto (as boas-vindas ficam para a próxima vez) */
   else if (!S.boasVindas && !logado() && !NUVEM.entrando){
     if (S.nome) terminarBoasVindas(); else if (aparelho() === 'iphone') avisoAtalho(function(){ if (!logado() && !NUVEM.entrando && !S.boasVindas && $('#modal').hidden) boasVindas(1); }); else boasVindas(1);
@@ -3388,15 +3422,17 @@ function tentarSync(uidAtual, tentativa){
 /* ---------- Fotos: dentro do banco, em tamanho menor (a original continua no celular) ---------- */
 function caminhoFoto(uidAtual, id){ return 'cadernos/' + uidAtual + '/fotos/' + encodeURIComponent(id); }
 function fotoParaNuvem(blob){
-  if (blob.size <= FB_FOTO) return Promise.resolve(blob);
-  var modos = [[1400, 0.6], [1200, 0.55], [1000, 0.5], [900, 0.4], [700, 0.35]];
+  /* a nuvem guarda uma versão mais leve, que ainda dá para ler; a foto grande fica no celular */
+  var ALVO = 110 * 1024;
+  if (blob.size <= ALVO) return Promise.resolve(blob);
+  var modos = [[1300, 0.55], [1200, 0.45], [1050, 0.4], [900, 0.35], [700, 0.35]];
   return carregarImagem(blob).then(function(o){
     function tentar(i){
       var w = o.img.naturalWidth, h = o.img.naturalHeight, e = Math.min(1, modos[i][0] / Math.max(w, h));
       var c = document.createElement('canvas'); c.width = Math.round(w * e); c.height = Math.round(h * e);
       c.getContext('2d').drawImage(o.img, 0, 0, c.width, c.height);
       return new Promise(function(ok, falha){ c.toBlob(function(b){ if (b) ok(b); else falha(new Error('foto')); }, 'image/jpeg', modos[i][1]); })
-        .then(function(b){ return b.size > FB_FOTO && i < modos.length - 1 ? tentar(i + 1) : b; });
+        .then(function(b){ return b.size > ALVO && i < modos.length - 1 ? tentar(i + 1) : b; });
     }
     return tentar(0).then(function(b){ URL.revokeObjectURL(o.url); return b; }, function(e){ URL.revokeObjectURL(o.url); throw e; });
   });
@@ -4439,6 +4475,7 @@ function irParaPasso(n){
   if (n === 2){ conferirRota(); avisoRotaFeita(); }
   if (n === 3) lembreteMedidas();
   if (n === 2) $('#v-ver-km').href = linkMapsRota($('#v-origem').value.trim(), $('#v-destino').value.trim());
+  guardarRascunho();
   var m = $('#modal'); if (m) m.scrollTop = 0;
   var foco = $('.passo-wiz[data-passo="' + n + '"] input'); if (foco && n !== 3) try { foco.focus(); } catch (e) {}
 }
@@ -4539,7 +4576,7 @@ function guardarViagem(){
   if (i >= 0) S.viagens[i] = v; else S.viagens.push(v);
   enxugarViagens();
   VIAGEM = Object.assign(v, { _r: VIAGEM._r });
-  salvar(); render(); vibrar();
+  apagarRascunho(); salvar(); render(); vibrar();
   mostrarViagem(VIAGEM);
   toast('Viagem guardada. Ela aparece no Início.');
 }
@@ -4985,6 +5022,7 @@ function mostrarPrevistoReal(id){
       (c.km ? '<li><strong>Km</strong><span>Previsto <b>' + fmtNum(c.kmPrev || v.km, 0) + '</b></span><span>Real <b>' + fmtNum(c.km, 0) + '</b></span><em>' + (c.kml ? fmtNum(c.kml, 2) + ' km por litro' : '') + '</em></li>' : '') + '</ul>' +
     (fr.length ? '<ul class="frases">' + fr.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
     (v.fim && v.frete ? '<div class="caixa-lucro"><span class="rotulo">Frete menos o que gastou na viagem</span><span class="valor-gigante">' + brl(v.frete - c.real) + '</span><p class="ajuda" style="margin:4px 0 0">Ainda sem descontar o desgaste do caminhão.</p></div>' : '') +
+    freteDaViagemHtml(v) +
     (ap && (!atual || Math.abs(ap.kml - atual) / ap.kml > 0.03) ? '<div class="alerta alerta-azul"><p>Nas últimas ' + ap.n + ' viagens, o caminhão fez <strong>' + fmtNum(ap.kml, 2) + ' km por litro</strong>. Usar esse número nos próximos planos?</p><button type="button" class="btn btn-azul" data-acao="viagem-consumo" data-valor="' + ap.kml + '">Usar ' + fmtNum(ap.kml, 2) + '</button></div>' : '') +
     (todos.length ? '<details class="mais"' + (FORM && FORM.itens ? ' open' : '') + '><summary>Gastos desta viagem (' + c.itens.length + ')</summary><ul class="lista-pracas">' + todos.map(function(l){ var fora = v.fora.indexOf(l.id) >= 0;
       return '<li' + (fora ? ' class="fora"' : '') + '><span>' + fmtData(l.data).slice(0, 5) + ' · ' + esc(nomeCat(l.categoria)) + ' · ' + brl(l.valor) + '</span><button type="button" class="btn-link" data-acao="viagem-item" data-id="' + esc(v.id) + '" data-valor="' + esc(l.id) + '">' + (fora ? 'Pôr de volta' : 'Não é desta viagem') + '</button></li>'; }).join('') + '</ul></details>' : '') +
@@ -5114,6 +5152,154 @@ function enxugarViagens(){
     if (!x) return;
     S.viagens.splice(S.viagens.indexOf(x), 1);
   }
+}
+
+
+/* =========================================================
+   MENOS TRABALHO PARA O MOTORISTA
+   1) plano de viagem pela metade não se perde  2) frete da viagem no caderno com um toque  3) anotar falando
+   ========================================================= */
+var CHAVE_RASC = 'boleia-rascunho';   /* só neste aparelho; some ao guardar, ao fechar de propósito e ao sair da conta */
+
+/* ---------- 1) Rascunho do plano (o celular fecha o app quando ele vai olhar o mapa) ---------- */
+function guardarRascunho(){
+  if (!FORM || FORM.tipo !== 'viagem' || FORM.id || !$('#v-destino')) return;
+  var c = {}; $$('#modal input[id^="v-"]').forEach(function(i){ c[i.id] = i.value; });
+  if (!c['v-destino'].trim() && !c['v-origem'].trim()) return;
+  gravarJson(CHAVE_RASC, { em:Date.now(), dono:S.dono || '', passo:FORM.passo, quando:FORM.quando, vale:FORM.vale, rota:FORM.rota, repetida:!!FORM.repetida, eixosPed:FORM.eixosPed || null, campos:c });
+}
+function lerRascunho(){
+  var r = lerJson(CHAVE_RASC);
+  if (!r || typeof r !== 'object' || !r.campos || typeof r.campos !== 'object' || !(Date.now() - r.em < 3 * 864e5) || r.dono !== (S.dono || '')) return null;
+  return r;
+}
+function apagarRascunho(){ gravarJson(CHAVE_RASC, null); }
+function planejarViagem(){
+  var r = lerRascunho(); VIAGEM = null; abrirViagem();
+  if (!r) return;
+  Object.keys(r.campos).forEach(function(id){ var i = /^v-[a-z-]+$/.test(id) && $('#' + id); if (i) i.value = String(r.campos[id]).slice(0, 80); });
+  FORM.quando = ['agora', 'amanha', 'outro'].indexOf(r.quando) >= 0 ? r.quando : 'agora'; FORM.vale = r.vale === 'sim' ? 'sim' : 'nao';
+  FORM.rota = normalizarRota(r.rota); FORM.repetida = !!r.repetida; FORM.eixosPed = numV(r.eixosPed, 2, 12);
+  $$('[data-acao="viagem-vale"]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-valor') === FORM.vale)); });
+  atualizarQuando(); irParaPasso(Math.max(1, Math.min(4, +r.passo || 1))); toast('Continuei de onde você parou.');
+}
+function rascunhoHtml(){
+  var r = lerRascunho(); if (!r) return '';
+  return '<section class="cartao rascunho"><h2>📝 Viagem pela metade</h2><p>Você estava planejando <strong>' + esc([r.campos['v-origem'], r.campos['v-destino']].filter(Boolean).join(' → ')) + '</strong>.</p>' +
+    '<button type="button" class="btn btn-azul btn-largo" data-acao="viagem">Continuar de onde parei</button><button type="button" class="btn-link" data-acao="rascunho-apagar">Não quero mais</button></section>';
+}
+document.addEventListener('input', function(e){ if (e.target.id && e.target.id.indexOf('v-') === 0) guardarRascunho(); });
+
+/* ---------- 2) Frete da viagem ---------- */
+function freteJaAnotado(v){
+  return S.lanc.some(function(l){ return l.tipo === 'frete' && l.data >= v.ini.data && (v.frete ? Math.abs(l.valor - v.frete) < 0.005 : chaveCidade(l.destino) === chaveCidade(v.destino)); });
+}
+function freteDaViagemHtml(v){
+  if (!v.fim) return '';
+  if (freteJaAnotado(v)) return '<p class="ajuda">✅ O frete desta viagem já está no caderno.</p>';
+  return '<button type="button" class="btn btn-verde btn-largo" data-acao="viagem-anotar-frete" data-id="' + esc(v.id) + '">🚚 Anotar ' + (v.frete ? 'o frete de ' + brl(v.frete) : 'o frete desta viagem') + '</button><p class="ajuda">Toque quando receber. Ele entra no caderno e no Imposto de Renda.</p>';
+}
+function anotarFreteDaViagem(id){
+  var v = viagemPorId(id); if (!v || !v.fim || freteJaAnotado(v)) return;
+  if (!v.frete){ fecharModal(true); abrirFrete(null, { origem:v.origem, destino:v.destino }); return; }
+  FORM = { tipo:'frete', id:null };
+  gravarLanc({ tipo:'frete', data:hojeISO(), valor:v.frete, origem:v.origem, destino:v.destino, obs:'', categoria:'', nota:false });
+}
+
+/* ---------- 3) Anotar falando ---------- */
+var NUM_FALADO = { zero:0, um:1, uma:1, dois:2, duas:2, tres:3, quatro:4, cinco:5, seis:6, sete:7, oito:8, nove:9, dez:10, onze:11, doze:12, treze:13, quatorze:14, catorze:14, quinze:15, dezesseis:16, dezessete:17, dezoito:18, dezenove:19,
+  vinte:20, trinta:30, quarenta:40, cinquenta:50, sessenta:60, setenta:70, oitenta:80, noventa:90, cem:100, cento:100, duzentos:200, trezentos:300, quatrocentos:400, quinhentos:500, seiscentos:600, setecentos:700, oitocentos:800, novecentos:900 };
+/* "tres mil e quinhentos reais" -> "3500 reais" */
+function numerosEmAlgarismo(t){
+  var p = t.split(' '), o = [], i = 0;
+  function val(x){ if (NUM_FALADO.hasOwnProperty(x)) return NUM_FALADO[x]; return /^\d[\d.]*(,\d+)?$/.test(x) ? lerValor(x) : null; }
+  while (i < p.length){
+    var v = val(p[i]);
+    if (v === null && p[i] !== 'mil'){ o.push(p[i++]); continue; }
+    var tot = 0, cur = 0;
+    if (p[i] === 'mil') tot = 1000; else cur = v;
+    i++;
+    while (i < p.length){
+      if (p[i] === 'mil' && cur < 1000 && tot === 0){ tot = (cur || 1) * 1000; cur = 0; i++; continue; }
+      var j = p[i] === 'e' ? i + 1 : i, n = j < p.length ? val(p[j]) : null;
+      if (n === null || (cur > 0 && n >= cur) || (tot && n >= 1000) || (j === i && !(tot && cur === 0))) break;
+      cur += n; i = j + 1;
+    }
+    o.push(String(r2(tot + cur)).replace('.', ','));
+  }
+  return o.join(' ');
+}
+var FALA_CAT = [['das', /\bdas\b|boleto do mei/], ['pedagio', /pedagio|sem parar|\btag\b/], ['pneus', /pneu|borrach|recap/], ['seguro', /seguro|rastreador/], ['documentos', /licenciamento|ipva|documento/],
+  ['oficina', /oficina|mecanic|\bpecas?\b|troca de oleo|oleo do motor|conserto|freio|embreagem|molas?\b|eletricista/], ['outros', /\barla\b|almoc|jant|comida|lanche|\bcafe|banho|hotel|pernoite|chapa|balsa|estaciona/], ['diesel', /diesel|abastec|combustivel|gasolina|\bposto\b/]];
+/* "recebi 3 mil de frete de Rio de Janeiro para São Paulo ontem" -> ['Rio de Janeiro', 'São Paulo'] */
+function cidadesFaladas(bruto){
+  var p = bruto.replace(/[!?;]|[.,](?!\d)/g, ' ').replace(/r\$/ig, ' ').trim().split(/\s+/), c = p.map(function(x){ return semAcento(x).toLowerCase(); });
+  var k = -1; c.forEach(function(x, n){ if (k < 0 && n && (x === 'para' || x === 'pra' || x === 'ate')) k = n; });
+  if (k < 0) return ['', ''];
+  function some(x, l){ return l.indexOf(x) >= 0; }
+  var ini = 0, fim = k + 1;
+  for (var n = 0; n < k; n++) if (/\d/.test(c[n]) || some(c[n], ['frete', 'mil', 'reais', 'real', 'contos', 'centavos', 'ontem', 'hoje', 'anteontem', 'recebi', 'ganhei', 'saindo', 'fiz', 'cem'])) ini = n + 1;
+  while (ini < k && some(c[ini], ['de', 'do', 'da', 'um', 'e', 'por', 'no', 'valor'])) ini++;
+  while (fim < p.length && !/\d/.test(c[fim]) && !some(c[fim], ['por', 'ontem', 'hoje', 'anteontem', 'valor', 'deu', 'foi', 'no', 'recebi', 'ganhei', 'reais'])) fim++;
+  return [p.slice(ini, k).join(' ').slice(0, 60), p.slice(k + 1, fim).join(' ').slice(0, 60)];
+}
+function entenderFala(texto){
+  var bruto = String(texto || '').trim(), t = semAcento(bruto).toLowerCase().replace(/r\$\s*/g, '').replace(/[.!?;](\s|$)/g, '$1').replace(/,(?!\d)/g, ' ').replace(/\s+/g, ' ').trim();
+  t = numerosEmAlgarismo(t);
+  var N = '(\\d+(?:,\\d+)?)', r = { tipo:'gasto', valor:null, litros:null, categoria:'', data:hojeISO(), origem:'', destino:'' }, m;
+  if (/\bfrete\b|\brecebi\b|\bganhei\b/.test(t) && !/\bgastei\b|\bpaguei\b|\babasteci\b/.test(t)) r.tipo = 'frete';
+  if ((m = new RegExp(N + ' litros?').exec(t))) r.litros = lerValor(m[1]);
+  var limpo = t.replace(new RegExp(N + ' (litros?|km|quilometros?|toneladas?|dias?|horas?|eixos?)\\b', 'g'), ' ').replace(new RegExp('\\b(dia|br|km|sp|rodovia) ' + N, 'g'), ' ');
+  if ((m = new RegExp(N + ' (?:reais|real|contos?|pilas?)(?: e ' + N + ' centavos?)?').exec(limpo))) r.valor = r2(lerValor(m[1]) + (m[2] ? lerValor(m[2]) / 100 : 0));
+  else { var l = (limpo.match(/\d+(?:,\d+)?/g) || []).map(lerValor); if (l.length) r.valor = Math.max.apply(null, l); }
+  if (!(r.valor > 0)) r.valor = null;
+  var d = new Date(); if (/\banteontem\b/.test(t)) d.setDate(d.getDate() - 2); else if (/\bontem\b/.test(t)) d.setDate(d.getDate() - 1);
+  r.data = isoDe(d);
+  if (r.tipo === 'frete'){
+    m = cidadesFaladas(bruto); r.origem = m[0]; r.destino = m[1];
+  } else { var c = FALA_CAT.filter(function(x){ return x[1].test(t); })[0]; r.categoria = c ? c[0] : ''; if (r.categoria !== 'diesel') r.litros = null; }
+  return r;
+}
+var ESCUTA = null;
+function ouvidoDoNavegador(){ return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
+function abrirFala(){
+  abrirModal('<div class="modal-topo"><h2 id="m-tit" tabindex="-1">🎤 Anotar falando</h2><button type="button" class="btn btn-claro fechar" data-acao="fechar-modal" aria-label="Fechar">✕</button></div>' +
+    '<p>Fale como se fosse para um amigo:</p><ul class="lista-exemplos"><li>"Gastei 300 reais de diesel"</li><li>"Paguei 85 de pedágio ontem"</li><li>"Recebi 3 mil de frete de Santos para Curitiba"</li></ul>' +
+    (ouvidoDoNavegador() ? '<button type="button" class="btn btn-verde btn-largo" id="fala-bt" data-acao="falar">🎤 Tocar e falar</button>' : '') +
+    '<div class="campo"><label for="fala-txt">' + (ouvidoDoNavegador() ? 'O que eu ouvi (pode corrigir)' : 'Escreva, ou use o microfone 🎤 do teclado') + '</label><input type="text" id="fala-txt" maxlength="200" autocomplete="off" placeholder="Ex.: gastei 300 de diesel"></div>' +
+    '<div id="fala-erro" class="erro" role="alert"></div>' +
+    '<div class="modal-botoes"><button type="button" class="btn btn-azul btn-largo" data-acao="fala-ok">Continuar</button></div>' +
+    '<p class="ajuda">Nada é salvo antes de você conferir.' + (ouvidoDoNavegador() ? ' Quem transforma a voz em texto é o serviço do seu navegador (Google ou Apple), e pode precisar de internet. O Boleia não guarda o áudio.' : '') + '</p>');
+  FORM = { tipo:'fala' };
+}
+function pararEscuta(){ if (ESCUTA){ var e = ESCUTA; ESCUTA = null; try { e.abort(); } catch (x) {} } }
+function falar(){
+  var O = ouvidoDoNavegador(), b = $('#fala-bt'); if (!O || !b) return;
+  if (ESCUTA){ try { ESCUTA.stop(); } catch (e) {} return; }
+  var r = new O(), ouviu = ''; ESCUTA = r; r.lang = 'pt-BR'; r.interimResults = true; r.maxAlternatives = 1;
+  function volta(){ if (ESCUTA === r) ESCUTA = null; var y = $('#fala-bt'); if (y) y.textContent = '🎤 Tocar e falar'; }
+  r.onresult = function(e){ ouviu = Array.prototype.map.call(e.results, function(x){ return x[0].transcript; }).join(' '); var c = $('#fala-txt'); if (c && ESCUTA === r) c.value = ouviu; };
+  r.onerror = function(e){
+    var m = { 'not-allowed':'O microfone está bloqueado para este site. Escreva aqui embaixo, ou use o microfone 🎤 do teclado.', 'service-not-allowed':'Este celular não deixa falar aqui. Toque no campo e use o microfone 🎤 do teclado.', 'no-speech':'Não ouvi nada. Toque no botão e fale perto do celular.', network:'Sem internet para entender a voz. Escreva aqui embaixo.', aborted:'' }[e.error];
+    if ($('#fala-erro') && m !== '') mostrarErro('fala-erro', [m || 'Não consegui ouvir. Tente de novo ou escreva aqui embaixo.']); ouviu = ''; volta();
+  };
+  r.onend = function(){ var vivo = ESCUTA === r; volta(); if (vivo && ouviu.trim() && $('#fala-txt')) falaPronta(); };
+  $('#fala-erro').innerHTML = ''; b.textContent = '👂 Ouvindo... fale agora';
+  try { r.start(); } catch (e) { volta(); mostrarErro('fala-erro', ['Não consegui ligar o microfone. Escreva aqui embaixo.']); }
+}
+function falaPronta(){
+  var t = ($('#fala-txt').value || '').trim(), r = entenderFala(t);
+  if (!t) return mostrarErro('fala-erro', ['Fale ou escreva o que aconteceu. Exemplo: gastei 300 de diesel']);
+  if (!r.valor) return mostrarErro('fala-erro', ['Não achei o valor. Diga também quanto foi. Exemplo: gastei 300 de diesel']);
+  pararEscuta(); fecharModal(true);
+  function por(id, v){ var i = $('#' + id); if (i && v){ i.value = v; i.dispatchEvent(new Event('input', { bubbles:true })); } }
+  if (r.tipo === 'frete'){ abrirFrete(null, { origem:r.origem, destino:r.destino }); por('f-valor', numBR(r.valor)); por('f-data', r.data); }
+  else {
+    abrirGasto(); por('g-valor', numBR(r.valor)); por('g-data', r.data);
+    var c = r.categoria && $('[data-acao="escolher-cat"][data-valor="' + r.categoria + '"]'); if (c) c.click();
+    if (r.litros) por('g-litros', fmtNum(r.litros, 2));
+  }
+  $('#modal .modal-topo').insertAdjacentHTML('afterend', '<div class="alerta alerta-azul"><p>Entendi: <strong>"' + esc(t.slice(0, 200)) + '"</strong>. Confira e toque em Salvar.</p></div>');
 }
 
 
@@ -5551,6 +5737,8 @@ function navegadorCerto(){
   if (aparelho() === 'iphone') return /Version\/[\d.]+.*Safari\//.test(u) && !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo|YaBrowser/.test(u);
   return !/; wv\)/.test(u);
 }
+/* O Google recusa login no navegador de dentro do Facebook, Instagram e TikTok */
+function dentroDeOutroApp(){ return /FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent || ''); }
 function atalhoVezes(){ try { return +localStorage.getItem(CHAVE_ATALHO) || 0; } catch (e) { return 99; } }
 function atalhoGravar(n){ try { localStorage.setItem(CHAVE_ATALHO, String(n)); return atalhoVezes() === n; } catch (e) { return false; } }
 function enderecoApp(){ return (CFG.site ? CFG.site + 'app/' : location.origin + location.pathname.replace(/index\.html$/, '')); }
