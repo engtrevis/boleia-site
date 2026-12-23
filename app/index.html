@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-noHWDw9AiRicBChH/velPpI05/btGzZgg0sogL+GSj8='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://valhalla1.openstreetmap.de; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-RKeuZ/URWRsYXWDYyt9n9A+nhkygJnbZmpecsn6xbT4='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://valhalla1.openstreetmap.de; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#171B22">
 <meta name="color-scheme" content="light">
@@ -276,6 +276,8 @@ details.mais[open]>summary{margin-bottom:8px}
 
 .seletor-mes{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .seletor-mes .btn{min-width:64px;padding:8px;font-size:26px}
+@media (max-width:330px){.seletor-mes{gap:6px}.seletor-mes .btn{min-width:52px;padding:4px}.seletor-mes>*{min-width:0}}
+.instalar strong{overflow-wrap:anywhere}
 .mes-nome{flex:1;text-align:center;font-size:24px;font-weight:900;line-height:1.2}
 
 /* ---------- Alertas ---------- */
@@ -540,7 +542,7 @@ input::placeholder{color:#64748B;opacity:1}
    CONSTANTES
    ========================================================= */
 var CHAVE = 'boleia-v1';
-var APP_NOME = 'Boleia', VERSAO_APP = '20261223112007', PASSOS_ATALHO = {"android": "<ol class=\"atalho-passos\"><li><p>No alto da tela, à direita, toque nos <strong>três pontinhos ⋮</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Chrome com os três pontinhos marcados no alto, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"16\" y=\"22\" width=\"162\" height=\"28\" rx=\"14\" fill=\"#E2E8F0\"/><text x=\"30\" y=\"41\" font-size=\"13\" fill=\"#0F172A\">engtrevis.github.io</text><circle cx=\"208\" cy=\"36\" r=\"21\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><circle cx=\"208\" cy=\"26\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"36\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"46\" r=\"3.6\" fill=\"#0F172A\"/><rect x=\"22\" y=\"74\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"92\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"110\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Na lista, toque em <strong>\"Adicionar à tela inicial\"</strong> (em alguns celulares está escrito \"Instalar app\")</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar à tela inicial marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à tela inicial</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Instalar\"</strong> ou <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Instalar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"128\" y=\"80\" width=\"96\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"176.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Instalar</text></svg></li></ol>", "samsung": "<ol class=\"atalho-passos\"><li><p>Embaixo da tela, à direita, toque nos <strong>três risquinhos ☰</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do navegador da Samsung com os três risquinhos marcados embaixo, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"208\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g stroke=\"#0F172A\" stroke-width=\"3.5\" stroke-linecap=\"round\"><path d=\"M199 97h18M199 104h18M199 111h18\"/></g></svg></li><li><p>Toque em <strong>\"Adicionar página a\"</strong> e depois em <strong>\"Tela inicial\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar página a marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar página a</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>", "iphone": "<ol class=\"atalho-passos\"><li><p>Toque no botão <strong>Compartilhar</strong>: o quadrado com a seta para cima. Se ele não aparecer, toque antes nos <strong>três pontinhos •••</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Safari com o botão Compartilhar marcado embaixo: um quadrado com uma seta para cima\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#1D4ED8\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M115 101h-4v16h18v-16h-4M120 109v-17M115 97l5-5 5 5\"/></g><g fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M34 96l-7 8 7 8M206 96l7 8-7 8\"/></g></svg></li><li><p>Arraste a lista para cima e toque em <strong>\"Adicionar à Tela de Início\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Lista com a opção Adicionar à Tela de Início marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à Tela de Início</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>"};
+var APP_NOME = 'Boleia', VERSAO_APP = '20261223113121', PASSOS_ATALHO = {"android": "<ol class=\"atalho-passos\"><li><p>No alto da tela, à direita, toque nos <strong>três pontinhos ⋮</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Chrome com os três pontinhos marcados no alto, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"16\" y=\"22\" width=\"162\" height=\"28\" rx=\"14\" fill=\"#E2E8F0\"/><text x=\"30\" y=\"41\" font-size=\"13\" fill=\"#0F172A\">engtrevis.github.io</text><circle cx=\"208\" cy=\"36\" r=\"21\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><circle cx=\"208\" cy=\"26\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"36\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"46\" r=\"3.6\" fill=\"#0F172A\"/><rect x=\"22\" y=\"74\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"92\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"110\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Na lista, toque em <strong>\"Adicionar à tela inicial\"</strong> (em alguns celulares está escrito \"Instalar app\")</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar à tela inicial marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à tela inicial</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Instalar\"</strong> ou <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Instalar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"128\" y=\"80\" width=\"96\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"176.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Instalar</text></svg></li></ol>", "samsung": "<ol class=\"atalho-passos\"><li><p>Embaixo da tela, à direita, toque nos <strong>três risquinhos ☰</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do navegador da Samsung com os três risquinhos marcados embaixo, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"208\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g stroke=\"#0F172A\" stroke-width=\"3.5\" stroke-linecap=\"round\"><path d=\"M199 97h18M199 104h18M199 111h18\"/></g></svg></li><li><p>Toque em <strong>\"Adicionar página a\"</strong> e depois em <strong>\"Tela inicial\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar página a marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar página a</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>", "iphone": "<ol class=\"atalho-passos\"><li><p>Toque no botão <strong>Compartilhar</strong>: o quadrado com a seta para cima. Se ele não aparecer, toque antes nos <strong>três pontinhos •••</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Safari com o botão Compartilhar marcado embaixo: um quadrado com uma seta para cima\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#1D4ED8\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M115 101h-4v16h18v-16h-4M120 109v-17M115 97l5-5 5 5\"/></g><g fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M34 96l-7 8 7 8M206 96l7 8-7 8\"/></g></svg></li><li><p>Arraste a lista para cima e toque em <strong>\"Adicionar à Tela de Início\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Lista com a opção Adicionar à Tela de Início marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à Tela de Início</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>"};
 var ICONES = {"camera": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 8a2 2 0 0 1 2-2h2.500L9 3.500h6L16.500 6H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/></svg>", "rota": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"6\" cy=\"19\" r=\"2.500\"/><path d=\"M18 9.500s4-3.300 4-5.500a4 4 0 0 0-8 0c0 2.200 4 5.500 4 5.500z\" transform=\"translate(0 1.500)\"/><path d=\"M8.500 19H16a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h2\"/></svg>", "relogio": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9.500\"/><path d=\"M12 6.500V12l3.500 2.500\"/></svg>"};
 var UFS = ['AC','AL','AM','AP','BA','CE','DF','ES','GO','MA','MG','MS','MT','PA','PB','PE','PI','PR','RJ','RN','RO','RR','RS','SC','SE','SP','TO'];
 var TETO_ANUAL = 251600;
@@ -698,7 +700,8 @@ function lerValor(s){
   return isFinite(n) ? r2(n) : NaN;
 }
 function lerInteiro(s){
-  var t = String(s == null ? '' : s).replace(/\D/g, '');
+  /* "1.250,50" e "1250.5" são 1250: a parte quebrada sai (antes virava 125050) */
+  var t = String(s == null ? '' : s).replace(/,\d*\D*$/, '').replace(/\.\d{1,2}\D*$/, '').replace(/\D/g, '');
   return t ? parseInt(t, 10) : null;
 }
 function lerData(s){
@@ -1154,7 +1157,11 @@ function renderInicio(){
   if (podeInstalar() && noComputador()) h += '<section class="cartao instalar"><h2>📲 Use o ' + APP_NOME + ' no celular também</h2><p>Abra <strong>' + esc(enderecoApp().replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</strong> no celular e entre com a mesma conta. O que você anota num aparece no outro.</p></section>';
   else if (podeInstalar()) h += '<section class="cartao instalar"><h2>📲 Pôr o ' + APP_NOME + ' na tela do celular</h2><p>Assim ele abre com um toque, igual aos outros aplicativos, funciona sem internet e fica mais protegido.</p>' +
     '<button type="button" class="btn btn-azul btn-largo" data-acao="instalar">Pôr na tela do celular</button></section>';
+  /* a tela se redesenha sozinha (nuvem, fotos): o que o motorista abriu continua aberto */
+  function nomeDet(d){ var s = d.querySelector('summary'); return s ? s.textContent.replace(/\d+/g, '') : ''; }
+  var abertos = $$('#aba-inicio details[open]').map(nomeDet);
   $('#aba-inicio').innerHTML = h;
+  if (abertos.length) $$('#aba-inicio details').forEach(function(d){ if (abertos.indexOf(nomeDet(d)) >= 0) d.open = true; });
 }
 
 /* =========================================================
@@ -1585,7 +1592,8 @@ function abrirModal(html){
 }
 function formAlterado(){
   if (FORM && FORM.tipo === 'estadia') return false;   /* só uma conta: não há o que salvar */
-  if (!FORM || FORM.tipo === 'sim' || FORM.tipo === 'resultado' || FORM.tipo === 'viagem') return false;
+  if (FORM && FORM.tipo === 'viagem') return FORM.passo > 1;
+  if (!FORM || FORM.tipo === 'sim' || FORM.tipo === 'resultado') return false;
   var mudou = $$('#modal input').some(function(i){ return i.value !== i.defaultValue; });
   if (FORM.inicial && (FORM.categoria !== FORM.inicial.categoria || FORM.nota !== FORM.inicial.nota)) mudou = true;
   if (FORM.daFoto) mudou = true;
@@ -1901,7 +1909,7 @@ function salvarCaminhao(){
     pf.uf = $('#c-uf').value || '';
     var pn = lerInteiro($('#c-pneus').value); pf.pneus = (pn >= 4 && pn <= 40) ? pn : 10;
     pf.eixos = numV(lerInteiro($('#c-eixos').value), 2, 12);
-    var al = lerValor($('#c-altura').value); pf.altura = isNaN(al) ? null : numV(al >= 100 ? al / 100 : al, 1.5, 7);
+    pf.altura = numV(lerMetro($('#c-altura').value), 1.5, 7);
     salvar(); render(); toast('Dados do caminhão salvos');
   }
   if (km !== null && c.km !== null && km < c.km){
@@ -2503,7 +2511,9 @@ window.addEventListener('popstate', function(){
     var b = $('#confirma [data-c="nao"]') || $('#confirma [data-acao="mais-recibo-nao"]') || $('#confirma [data-c="sim"]');
     if (b) b.click();
   } else if (!$('#modal').hidden){
-    if (LEITURA) cancelarLeitura(); else fecharModal();
+    if (LEITURA) cancelarLeitura();
+    else if (FORM && FORM.tipo === 'viagem' && FORM.passo > 1) irParaPasso(FORM.passo - 1);   /* botão voltar do celular volta um passo, não apaga tudo */
+    else fecharModal();
   } else if (UI.aba !== 'inicio'){
     mostrarAba('inicio', true);
   }
@@ -3011,6 +3021,9 @@ document.addEventListener('click', function(e){
     case 'viagem': VIAGEM = null; abrirViagem(); break;
     case 'viagem-mudar': abrirViagem(VIAGEM); break;
     case 'rota-calcular': calcularRotaTela(); break;
+    case 'viagem-repetir': repetirViagem(id, false); break;
+    case 'viagem-volta': repetirViagem(id, true); break;
+    case 'viagem-ultima-vez': usarUltimaVez(); break;
     case 'viagem-comecar': comecarViagem(id); break;
     case 'viagem-comecar-ok': confirmarComeco(); break;
     case 'viagem-chegar': chegarViagem(id); break;
@@ -3129,6 +3142,11 @@ document.addEventListener('change', function(e){
 });
 document.addEventListener('keydown', function(e){
   if (e.key === 'Escape' && !$('#modal').hidden && $('#confirma').hidden){ if (LEITURA) cancelarLeitura(); else fecharModal(); }
+  /* Enter (ou "Ir" no teclado do celular): avança na viagem; nas outras telas só fecha o teclado */
+  if (e.key === 'Enter' && e.target.matches && e.target.matches('#modal input') && $('#confirma').hidden){
+    e.preventDefault();
+    if (FORM && FORM.tipo === 'viagem' && $('#v-prox')) $('#v-prox').click(); else e.target.blur();
+  }
 });
 $('#modal').addEventListener('click', function(e){ if (e.target === this && !LEITURA) fecharModal(); });
 window.addEventListener('beforeprint', montarRelatorio);
@@ -3139,7 +3157,7 @@ window.addEventListener('storage', function(e){
 });
 document.addEventListener('change', function(e){ if (e.target.id === 'l-ver') $('#l-senha').type = e.target.checked ? 'text' : 'password'; });
 
-if (window.__TESTE__) window.__boleia = { compararViagem:compararViagem, pedagioDaRota:pedagioDaRota, acharCidade:acharCidade, consumoDasViagens:consumoDasViagens, fotoLer:fotoLer, impostoAnual:impostoAnual, contaEstadia:contaEstadia, normalizar:normalizar, celCsv:celCsv, lerFoto:function(i, p){ return lerFoto(i, p || function(){}); }, carregarImagem:carregarImagem, iniciarOCR:iniciarOCR, planoAtivo:planoAtivo, atualizarPlano:atualizarPlano, NUVEM:NUVEM, fbBanco:function(c, o){ return fbBanco(c, o); }, fotoParaNuvem:function(b){ return fotoParaNuvem(b); }, sincronizar:sincronizar, custoPorKm:custoPorKm, contaFrete:contaFrete, agendaViagem:agendaViagem, contaViagem:contaViagem, salvar:function(){ salvar(); }, estado:function(){ return S; } };
+if (window.__TESTE__) window.__boleia = { lerInteiro:lerInteiro, lerValor:lerValor, lerMetro:lerMetro, render:render, rotasFeitas:rotasFeitas, historicoDaRota:historicoDaRota, enxugarViagens:enxugarViagens, compararViagem:compararViagem, pedagioDaRota:pedagioDaRota, acharCidade:acharCidade, consumoDasViagens:consumoDasViagens, fotoLer:fotoLer, impostoAnual:impostoAnual, contaEstadia:contaEstadia, normalizar:normalizar, celCsv:celCsv, lerFoto:function(i, p){ return lerFoto(i, p || function(){}); }, carregarImagem:carregarImagem, iniciarOCR:iniciarOCR, planoAtivo:planoAtivo, atualizarPlano:atualizarPlano, NUVEM:NUVEM, fbBanco:function(c, o){ return fbBanco(c, o); }, fotoParaNuvem:function(b){ return fotoParaNuvem(b); }, sincronizar:sincronizar, custoPorKm:custoPorKm, contaFrete:contaFrete, agendaViagem:agendaViagem, contaViagem:contaViagem, salvar:function(){ salvar(); }, estado:function(){ return S; } };
 /* Recarregou com a "página extra" do botão voltar por cima: só tira a marca, sem voltar
    (voltar aqui podia levar para fora do app quando ele é a primeira página aberta) */
 try { if (history.state && history.state.cadernoGuarda) history.replaceState(null, ''); } catch (e) {}
@@ -4318,14 +4336,15 @@ function abrirViagem(base){
     '<div class="progresso-passos" aria-live="polite"><span id="v-passo-txt">Passo 1 de ' + 4 + '</span><div class="barra"><div id="v-passo-barra"></div></div></div>' +
 
     '<div class="passo-wiz" data-passo="1">' +
-      '<h3 class="pergunta">Para onde você vai?</h3>' +
+      (v.id || v.destino ? '' : rotasFeitasHtml()) +
+      '<h3 class="pergunta">' + (rotasFeitas().length && !v.id && !v.destino ? 'Ou escreva uma rota nova' : 'Para onde você vai?') + '</h3>' +
       campoTexto('v-origem', 'Saindo de (cidade e estado)', v.origem || '', 'Ex.: Ribeirão Preto, SP', ' list="lista-cidades"') +
       campoTexto('v-destino', 'Indo para (cidade e estado)', v.destino || '', 'Ex.: Porto Alegre, RS', ' list="lista-cidades"') +
       '<p class="ajuda">Escreva o estado junto (SP, RS...). Assim o mapa acha a cidade certa.</p><datalist id="lista-cidades"></datalist>' +
     '</div>' +
 
     '<div class="passo-wiz" data-passo="2" hidden>' +
-      '<h3 class="pergunta">Qual é o caminho?</h3>' +
+      '<h3 class="pergunta">Qual é o caminho?</h3><div id="v-ja-fez"></div>' +
       (rotaLigada() ? campoMedidas(v) + '<button type="button" class="btn btn-azul btn-largo" id="v-calc-rota" data-acao="rota-calcular">🛣️ Calcular km, pedágio e altura</button>' +
         '<p class="ajuda">Precisa de internet. Ou digite os km aqui embaixo.</p><div id="v-rota" aria-live="polite"></div>' : '') +
       '<a class="btn btn-claro btn-largo" id="v-ver-km" href="#" target="_blank" rel="noopener">🗺️ Ver os km no Google Maps</a>' +
@@ -4334,7 +4353,7 @@ function abrirViagem(base){
     '</div>' +
 
     '<div class="passo-wiz" data-passo="3" hidden>' +
-      '<h3 class="pergunta">Quando você sai?</h3>' +
+      '<h3 class="pergunta">Quando você sai?</h3><div id="v-medidas"></div>' +
       '<div class="escolhas escolhas-quando">' +
         '<button type="button" class="escolha escolha-azul" data-acao="viagem-quando" data-valor="agora" aria-pressed="' + (FORM.quando === 'agora') + '"><span class="ico" aria-hidden="true">🚚</span><span>Agora</span></button>' +
         '<button type="button" class="escolha escolha-azul" data-acao="viagem-quando" data-valor="amanha" aria-pressed="false"><span class="ico" aria-hidden="true">🌅</span><span>Amanhã às 5h</span></button>' +
@@ -4376,6 +4395,7 @@ function saidaDoForm(){
   var s = new Date(); if (FORM.quando === 'amanha') s.setDate(s.getDate() + 1); return s;
 }
 function pedInfo(){
+  if (FORM.eixosPed && rotaLigada() && lerMedidas().eixos !== FORM.eixosPed){ $('#v-ped').value = ''; FORM.eixosPed = null; }   /* pedágio da última vez era com outros eixos */
   var m = rotaLigada() ? lerMedidas() : {}, o = $('#v-origem').value.trim(), d = $('#v-destino').value.trim(), r = rotaValida(FORM.rota, o, d, m), ex = m.eixos || S.perfil.eixos || 2, p = pedagioDaRota(r, ex, saidaDoForm()), u = ultimoPedagio(o, d), h = '';
   if (p && p.pracas) h += '<div class="alerta alerta-azul"><p>🛣️ Pedágio estimado: <strong>' + brl(p.valor) + '</strong> (' + p.pracas + (p.pracas > 1 ? ' praças' : ' praça') + ' × ' + ex + ' eixos)' + (p.semTarifa ? ', mais ' + p.semTarifa + ' sem valor no mapa' : '') + '. Se deixar em branco, uso este valor.</p></div>';
   if (u) h += '<p class="ajuda">Na última vez nesta rota, você anotou <strong>' + brl(u.valor) + '</strong> de pedágio (' + fmtData(u.data) + ').</p>';
@@ -4404,6 +4424,9 @@ function validarPasso(n){
 function viagemPasso(n){
   if (!FORM || FORM.tipo !== 'viagem') return;
   if (n > FORM.passo && !validarPasso(FORM.passo)) return;
+  irParaPasso(n);
+}
+function irParaPasso(n){
   if (n < 1) return;
   if (n > 4){ calcularViagem(); return; }
   FORM.passo = n;
@@ -4413,7 +4436,8 @@ function viagemPasso(n){
   $('#v-prox').textContent = n === 4 ? '✓ Ver o plano da viagem' : 'Próximo →';
   $('#v-volta').hidden = n === 1;
   if (n === 4) pedInfo();
-  if (n === 2) conferirRota();
+  if (n === 2){ conferirRota(); avisoRotaFeita(); }
+  if (n === 3) lembreteMedidas();
   if (n === 2) $('#v-ver-km').href = linkMapsRota($('#v-origem').value.trim(), $('#v-destino').value.trim());
   var m = $('#modal'); if (m) m.scrollTop = 0;
   var foco = $('.passo-wiz[data-passo="' + n + '"] input'); if (foco && n !== 3) try { foco.focus(); } catch (e) {}
@@ -4471,7 +4495,7 @@ function mostrarViagem(v){
       '<div class="cartao-mini"><span class="rotulo">⛽ Diesel</span><strong>' + (r.litros ? fmtNum(r.litros, 0) + ' litros' : '—') + '</strong>' + (e.kml ? '<small>' + fmtNum(e.kml, 2) + ' km por litro</small>' : '') + '</div>' +
       '<div class="cartao-mini"><span class="rotulo">🏁 Chegada</span><strong>' + fmtQuando(r.ag.chegada, ref) + '</strong><small>' + fmtHoras(r.horas) + ' dirigindo' + (r.ag.noites ? ', ' + r.ag.noites + (r.ag.noites > 1 ? ' noites' : ' noite') + ' de descanso' : '') + '</small></div>' +
     '</div>' +
-    custoViagemHtml(v, e, r) +
+    historicoHtml(v) + custoViagemHtml(v, e, r) +
     (v.rota ? '<details class="mais"' + (baixos(v.rota.lim, v.rota, 0).length ? ' open' : '') + '><summary>🛣️ Pedágio, altura e largura no caminho</summary>' + pedagioHtml(v.rota, v.eixos || S.perfil.eixos || 2, e.saida) + alturaHtml(v.rota) + '</details><p class="ajuda"><strong>Pedágio, altura e largura são só uma recomendação.</strong> Meça a carga e siga as placas da estrada.</p>' : '') +
     (guardada && !v.ini ? '<button type="button" class="btn btn-verde btn-largo" data-acao="viagem-comecar" data-id="' + esc(v.id) + '">🚚 Comecei a viagem</button>' : '') +
     (v.ini ? '<button type="button" class="btn btn-verde btn-largo" data-acao="viagem-resultado" data-id="' + esc(v.id) + '">📊 Previsto e real</button>' : '') +
@@ -4513,11 +4537,7 @@ function guardarViagem(){
   if (!v.criado) v.criado = Date.now();
   var i = S.viagens.findIndex(function(x){ return x.id === v.id; });
   if (i >= 0) S.viagens[i] = v; else S.viagens.push(v);
-  /* guarda no máximo 30: as que já passaram há mais tempo saem primeiro (plano não é anotação, não precisa ficar para sempre) */
-  if (S.viagens.length > 30){
-    S.viagens.sort(function(a, b){ return a.saida < b.saida ? -1 : 1; });
-    S.viagens = S.viagens.slice(S.viagens.length - 30);
-  }
+  enxugarViagens();
   VIAGEM = Object.assign(v, { _r: VIAGEM._r });
   salvar(); render(); vibrar();
   mostrarViagem(VIAGEM);
@@ -4803,10 +4823,16 @@ function campoMedidas(v){
       campoNumero('v-altura', 'Altura com a carga (metros)', v.altura || p.altura || '', 'Ex.: 4,20', 'Do chão até o ponto mais alto. Meça com a carga.') +
     '</div>' + campoNumero('v-largura', 'Largura com a carga (metros)', v.largura || p.largura || '', 'Em branco, uso 2,60');
 }
+/* Aceita 4,20 / 4.20 / 420 / 4,20 m / 420 cm / 4m20 */
+function lerMetro(t){
+  t = String(t || '').toLowerCase().trim();
+  var p = /^(\d)\s*m\s*(\d{1,2})$/.exec(t); if (p) return +p[1] + (+(p[2] + '0').slice(0, 2)) / 100;
+  var x = lerValor(t.replace(/\s*(metros?|mts?|cm|m)\.?$/, ''));
+  return isNaN(x) ? null : x >= 100 ? r2(x / 100) : x;
+}
 function lerMedidas(){
-  function n(id){ var x = lerValor(($('#' + id) || {}).value || ''); return isNaN(x) ? null : x; }
-  function metro(x){ return x !== null && x >= 100 ? x / 100 : x; }   /* 420 = 4,20 m */
-  return { eixos:numV(lerInteiro(($('#v-eixos') || {}).value || ''), 2, 12), altura:numV(metro(n('v-altura')), 1.5, 7), largura:numV(metro(n('v-largura')), 1.5, 7) };
+  function n(id){ return lerMetro(($('#' + id) || {}).value); }
+  return { eixos:numV(lerInteiro(($('#v-eixos') || {}).value || ''), 2, 12), altura:numV(n('v-altura'), 1.5, 7), largura:numV(n('v-largura'), 1.5, 7) };
 }
 function errosMedidas(m){
   var e = [];
@@ -4964,6 +4990,7 @@ function mostrarPrevistoReal(id){
       return '<li' + (fora ? ' class="fora"' : '') + '><span>' + fmtData(l.data).slice(0, 5) + ' · ' + esc(nomeCat(l.categoria)) + ' · ' + brl(l.valor) + '</span><button type="button" class="btn-link" data-acao="viagem-item" data-id="' + esc(v.id) + '" data-valor="' + esc(l.id) + '">' + (fora ? 'Pôr de volta' : 'Não é desta viagem') + '</button></li>'; }).join('') + '</ul></details>' : '') +
     '<p class="ajuda">O diesel sai aproximado se o tanque não estava cheio na saída e na chegada.</p>' +
     '<div class="modal-botoes">' + (v.fim ? '<button type="button" class="btn btn-whats btn-largo" data-acao="compartilhar-resultado" data-id="' + esc(v.id) + '">📲 Mandar no WhatsApp</button>' : '<button type="button" class="btn btn-verde btn-largo" data-acao="viagem-chegar" data-id="' + esc(v.id) + '">🏁 Cheguei</button>') +
+      (v.fim ? '<button type="button" class="btn btn-azul btn-largo" data-acao="viagem-repetir" data-id="' + esc(v.id) + '">🔁 Fazer esta rota de novo</button>' + (v.origem ? '<button type="button" class="btn btn-claro btn-largo" data-acao="viagem-volta" data-id="' + esc(v.id) + '">↩️ Planejar a volta</button>' : '') : '') +
       '<button type="button" class="btn btn-claro btn-largo" data-acao="viagem-abrir" data-id="' + esc(v.id) + '">🗺️ Ver o plano</button><button type="button" class="btn btn-claro btn-largo" data-acao="fechar-modal">Fechar</button></div>');
   FORM = { tipo:'resultado' };
 }
@@ -4991,6 +5018,102 @@ function andandoHtml(){
   var v = viagemAndando(); if (!v) return '';
   return '<section class="cartao viagem-andando" aria-labelledby="t-and"><h2 id="t-and">🚚 Viagem em andamento</h2><p><strong>' + esc(rotaTxt(v)) + '</strong><br>Gastou ' + brl(soma(gastosDaViagem(v))) + ' desde ' + fmtData(v.ini.data).slice(0, 5) + '.</p>' +
     '<div class="fila-botoes coluna"><button type="button" class="btn btn-verde btn-largo" data-acao="viagem-chegar" data-id="' + esc(v.id) + '">🏁 Cheguei</button><button type="button" class="btn btn-claro btn-largo" data-acao="viagem-resultado" data-id="' + esc(v.id) + '">Ver os gastos até agora</button></div></section>';
+}
+
+
+/* =========================================================
+   ROTAS QUE EU JÁ FIZ
+   Saem das viagens guardadas do próprio motorista (vão junto na conta dele). Nada novo para preencher.
+   Repetir traz km, caminho, eixos, comida e o pedágio pago. O diesel usa o consumo real da rota com o preço de hoje.
+   ========================================================= */
+function mesmaRota(v, o, d){ return !!chaveCidade(d) && chaveCidade(v.origem) === chaveCidade(o) && chaveCidade(v.destino) === chaveCidade(d); }
+function quandoFoi(v){ return v.fim ? v.fim.em : (dataDeLocal(v.saida) || new Date(0)).getTime(); }
+/* Uma linha por rota. Conta só viagem feita: fechada, em andamento ou com a data já passada */
+function rotasFeitas(){
+  var agora = Date.now(), m = {}, l = [];
+  S.viagens.forEach(function(v){
+    if (!v.destino || !(v.ini || quandoFoi(v) < agora)) return;
+    var k = chaveCidade(v.origem) + '>' + chaveCidade(v.destino);
+    if (!m[k]){ m[k] = { ultima:v, vezes:0 }; l.push(m[k]); }
+    m[k].vezes++;
+    var u = m[k].ultima; if ((!!v.fim) > (!!u.fim) || (!!v.fim === !!u.fim && quandoFoi(v) > quandoFoi(u))) m[k].ultima = v;   /* a fechada tem os gastos de verdade */
+  });
+  return l.sort(function(a, b){ return quandoFoi(b.ultima) - quandoFoi(a.ultima); });
+}
+/* O que a rota custou de verdade nas vezes fechadas */
+function historicoDaRota(o, d){
+  var l = S.viagens.filter(function(v){ return v.fim && mesmaRota(v, o, d); }).sort(function(a, b){ return a.fim.em - b.fim.em; }).map(function(v){ return { v:v, c:compararViagem(v) }; }).filter(function(x){ return x.c.real > 0; });
+  if (!l.length) return null;
+  var bons = l.filter(function(x){ return x.c.kml >= 0.8 && x.c.kml <= 15; }).slice(-3), u = l[l.length - 1];
+  return { n:l.length, media:r2(l.reduce(function(t, x){ return t + x.c.real; }, 0) / l.length), ultimo:u.c.real, data:u.v.fim.data, frete:u.v.frete,
+           kml:bons.length ? r2(bons.reduce(function(t, x){ return t + x.c.km; }, 0) / bons.reduce(function(t, x){ return t + x.c.litros; }, 0)) : null };
+}
+/* Viagem nova com os dados da antiga. Frete e data ficam em branco: mudam toda vez. */
+function copiaDaViagem(v, volta){
+  var o = volta ? v.destino : v.origem, d = volta ? v.origem : v.destino, ir = volta ? S.viagens.filter(function(x){ return x.fim && mesmaRota(x, o, d); }).pop() : null;
+  if (ir) return copiaDaViagem(ir, false);
+  var h = historicoDaRota(o, d), pg = volta ? null : ultimoPedagio(o, d);
+  return { origem:o, destino:d, km:v.km, eixos:v.eixos, altura:volta ? null : v.altura, largura:volta ? null : v.largura, rota:volta ? null : v.rota, vel:v.vel, porDia:v.porDia, extra:volta ? null : v.extra,
+           kml:h && h.kml ? h.kml : v.kml, preco:null, ped:pg ? pg.valor : (volta || v.rota ? null : v.ped), frete:null, vale:false };
+}
+function repetirViagem(id, volta){
+  var v = viagemPorId(id); if (!v) return;
+  var c = copiaDaViagem(v, volta);
+  VIAGEM = null; abrirViagem(c); FORM.repetida = true; FORM.eixosPed = c.ped !== null ? c.eixos : null;
+  FORM.passo = c.origem || !volta ? (volta && !c.rota ? 2 : 3) : 1;
+  var p = FORM.passo; FORM.passo = p - 1; irParaPasso(p);
+}
+function usarUltimaVez(){
+  var o = $('#v-origem').value.trim(), d = $('#v-destino').value.trim(), l = rotasFeitas().filter(function(r){ return mesmaRota(r.ultima, o, d); })[0];
+  if (l) repetirViagem(l.ultima.id, false);
+}
+function rotaBotao(r){
+  var v = r.ultima, c = v.fim ? compararViagem(v) : null;
+  return '<li class="viagem-item"><button type="button" class="viagem-botao" data-acao="viagem-repetir" data-id="' + esc(v.id) + '"><span class="viagem-rota">' + esc(rotaTxt(v)) + '</span>' +
+    '<span class="viagem-quando">' + fmtNum(v.km, 0) + ' km' + (r.vezes > 1 ? ' · ' + r.vezes + ' vezes' : '') + (c && c.real ? ' · gastou ' + brl(c.real) : '') + '</span><span class="viagem-abrir" aria-hidden="true">Ir de novo ›</span></button></li>';
+}
+function rotasFeitasHtml(){
+  var l = rotasFeitas(); if (!l.length) return '';
+  return '<div class="rotas-feitas"><h3>🔁 Rotas que você já fez</h3><p class="ajuda">Toque numa delas. O resto já vem preenchido.</p><ul class="lista-viagens">' + l.slice(0, 3).map(rotaBotao).join('') + '</ul>' +
+    (l.length > 3 ? '<details class="mais"><summary>Ver todas (' + l.length + ')</summary><ul class="lista-viagens">' + l.slice(3, 40).map(rotaBotao).join('') + '</ul></details>' : '') + '</div>';
+}
+/* Passo 2: digitou à mão uma rota já feita, ou parecida (as duas pontas a até 40 km) */
+function avisoRotaFeita(){
+  var c = $('#v-ja-fez'); if (!c) return;
+  c.innerHTML = ''; if (FORM.repetida || FORM.id) return;
+  var o = $('#v-origem').value.trim(), d = $('#v-destino').value.trim(), l = rotasFeitas(), meu = FORM;
+  if (l.some(function(r){ return mesmaRota(r.ultima, o, d); })){
+    c.innerHTML = '<div class="alerta alerta-azul"><p><strong>Você já fez esta rota.</strong></p><button type="button" class="btn btn-azul btn-largo" data-acao="viagem-ultima-vez">🔁 Usar os dados da última vez</button></div>'; return;
+  }
+  if (!l.length) return;
+  carregarCidades().then(function(cs){
+    var a = acharCidade(o, cs).cidade, b = acharCidade(d, cs).cidade; if (!a || !b || FORM !== meu || !$('#v-ja-fez')) return;
+    function perto(x, nome){ var y = acharCidade(nome, cs).cidade; return y && Math.hypot((x.lat - y.lat) * 110.6, (x.lon - y.lon) * 111.3 * Math.cos(x.lat * Math.PI / 180)) <= 40; }
+    var p = l.filter(function(r){ return r.ultima.fim && perto(a, r.ultima.origem) && perto(b, r.ultima.destino); })[0], q = p && compararViagem(p.ultima);
+    if (q && q.real) c.innerHTML = '<div class="alerta alerta-azul"><p>Parecida com <strong>' + esc(rotaTxt(p.ultima)) + '</strong>, que você já fez: gastou <strong>' + brl(q.real) + '</strong> em ' + fmtNum(q.km, 0) + ' km (' + brl(q.real / q.km) + ' por km).</p></div>';
+  }).catch(function(){});
+}
+/* Passo 3: medidas que vieram da última vez. Carga mais alta muda tudo, então pergunta. */
+function lembreteMedidas(){
+  var c = $('#v-medidas'); if (!c) return;
+  c.innerHTML = '';
+  if (!FORM.repetida || !rotaLigada()) return;
+  var m = lerMedidas(), t = [m.eixos ? m.eixos + ' eixos' : '', m.altura ? fmtMetro(m.altura) + ' de altura' : ''].filter(Boolean).join(' e ');
+  c.innerHTML = '<div class="alerta alerta-ambar"><p>' + (t ? 'Da última vez: <strong>' + t + '</strong>. A carga é igual?' : 'Confira os eixos e a altura da carga.') + '</p><button type="button" class="btn btn-claro btn-largo" data-acao="viagem-voltar">Mudou, vou corrigir</button></div>';
+}
+function historicoHtml(v){
+  var h = historicoDaRota(v.origem, v.destino); if (!h) return '';
+  return '<p class="ajuda historico-rota">🔁 ' + (h.n > 1 ? 'Nas ' + h.n + ' vezes que você fez esta rota, gastou em média <strong>' + brl(h.media) + '</strong>.' : 'Da última vez (' + fmtData(h.data) + '), esta rota gastou <strong>' + brl(h.ultimo) + '</strong>.') +
+    (h.frete ? ' O último frete foi de <strong>' + brl(h.frete) + '</strong>.' : '') + '</p>';
+}
+/* Guarda no máximo 40 viagens. Sai primeiro o plano que não foi feito, depois a repetida mais velha: cada rota fica com a última vez. */
+function enxugarViagens(){
+  while (S.viagens.length > 40){
+    var l = S.viagens.slice().sort(function(a, b){ return quandoFoi(a) - quandoFoi(b); }), ult = rotasFeitas().map(function(r){ return r.ultima.id; }), agora = Date.now();
+    var x = l.filter(function(v){ return !v.ini && quandoFoi(v) < agora && ult.indexOf(v.id) < 0; })[0] || l.filter(function(v){ return !(v.ini && !v.fim) && quandoFoi(v) < agora && ult.indexOf(v.id) < 0; })[0] || l.filter(function(v){ return !(v.ini && !v.fim); })[0];
+    if (!x) return;
+    S.viagens.splice(S.viagens.indexOf(x), 1);
+  }
 }
 
 
