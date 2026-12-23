@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://boleiaapp.com.br/sitemap.xml
+Sitemap: https://engtrevis.github.io/boleia-site/sitemap.xml
