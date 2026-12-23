@@ -16,5 +16,6 @@ window.BOLEIA_CONFIG = {
 };
 
 /* preenchido pelo site.json */
-window.BOLEIA_CONFIG.site = 'https://engtrevis.github.io/boleia-site/';
+window.BOLEIA_CONFIG.site = 'https://boleia.pages.dev/';
 window.BOLEIA_CONFIG.contato = "eng.trevis@gmail.com";
+window.BOLEIA_CONFIG.mudou = "https://boleia.pages.dev/";

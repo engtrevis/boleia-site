@@ -1,11 +1,19 @@
 /* Boleia: guarda o aplicativo no celular para abrir sem internet */
-var CACHE = 'boleia-20261223130244';
+var CACHE = 'boleia-20261223133320';
 var LEITURA = 'boleia-leitura-v1';
 var BASE = ['./', './index.html', './config.js', './vendor/jspdf.umd.min.js', './ocr/tesseract.min.js',
             './manifest.webmanifest', './icone-192.png', './icone-512.png', './privacidade.html'];
 
+/* O servidor pode redirecionar index.html para ./ : o navegador recusa abrir página com resposta redirecionada, então guarda uma cópia limpa */
+function limpa(r){
+  if (!r || !r.redirected) return Promise.resolve(r);
+  return r.blob().then(function(b){ return new Response(b, { status:r.status, statusText:r.statusText, headers:r.headers }); });
+}
+
 self.addEventListener('install', function(e){
-  e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(BASE.map(function(u){ return new Request(u, { cache:'reload' }); })); }).then(function(){ return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function(c){ return Promise.all(BASE.map(function(u){
+    return fetch(new Request(u, { cache:'reload' })).then(function(r){ if (!r.ok) throw new Error(u); return limpa(r); }).then(function(r){ return c.put(u, r); });
+  })); }).then(function(){ return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function(e){
   e.waitUntil(caches.keys().then(function(ks){
@@ -34,7 +42,7 @@ self.addEventListener('fetch', function(e){
   e.respondWith(caches.open(CACHE).then(function(c){
     return c.match(chave, { ignoreSearch:true }).then(function(g){
       /* no-cache: pergunta ao site se mudou, para não misturar versão velha do navegador com a nova */
-      var rede = fetch(ehApp ? './index.html' : req.url, { cache:'no-cache', credentials:'same-origin' }).then(function(r){
+      var rede = fetch(ehApp ? './index.html' : req.url, { cache:'no-cache', credentials:'same-origin' }).then(limpa).then(function(r){
         if (r && r.ok) c.put(chave, r.clone());
         return r;
       }).catch(function(){ return g; });
