@@ -272,7 +272,7 @@ details.config .dentro{padding:16px}
 /* ---------- Formulários ---------- */
 .campo{margin:0 0 18px;border:0;padding:0;min-width:0}
 .campo label,.campo legend{display:block;font-weight:800;font-size:21px;margin-bottom:6px;padding:0;line-height:1.3}
-input[type=text],input[type=date],input[type=number],input[type=tel],select.largo{
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=number],input[type=tel],select.largo{
   width:100%;min-height:60px;font:inherit;font-size:22px;color:var(--texto);background:#fff;
   padding:10px 14px;border:2px solid var(--borda-forte);border-radius:12px;
 }
@@ -469,7 +469,6 @@ input::placeholder{color:#64748B;opacity:1}
 <input type="file" id="fotoCamera" accept="image/*" capture="environment" hidden>
 <input type="file" id="fotoGaleria" accept="image/*" hidden>
 <script src="config.js"></script>
-<script src="vendor/supabase.js"></script>
 <script src="ocr/tesseract.min.js"></script>
 <script>
 (function(){
@@ -479,7 +478,7 @@ input::placeholder{color:#64748B;opacity:1}
    CONSTANTES
    ========================================================= */
 var CHAVE = 'boleia-v1';
-var APP_NOME = 'Boleia', VERSAO_APP = '20261223082248', PASSOS_ATALHO = {"android": "<ol class=\"atalho-passos\"><li><p>No alto da tela, à direita, toque nos <strong>três pontinhos ⋮</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Chrome com os três pontinhos marcados no alto, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"16\" y=\"22\" width=\"162\" height=\"28\" rx=\"14\" fill=\"#E2E8F0\"/><text x=\"30\" y=\"41\" font-size=\"13\" fill=\"#0F172A\">boleiaapp.com.br</text><circle cx=\"208\" cy=\"36\" r=\"21\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><circle cx=\"208\" cy=\"26\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"36\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"46\" r=\"3.6\" fill=\"#0F172A\"/><rect x=\"22\" y=\"74\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"92\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"110\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Na lista, toque em <strong>\"Adicionar à tela inicial\"</strong> (em alguns celulares está escrito \"Instalar app\")</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar à tela inicial marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à tela inicial</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Instalar\"</strong> ou <strong>\"Adicionar\"</strong>. Pronto: o ícone 🚚 fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Instalar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"22\" width=\"46\" height=\"46\" rx=\"11\" fill=\"#1D4ED8\"/><text x=\"45\" y=\"55\" font-size=\"27\" text-anchor=\"middle\">🚚</text><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"128\" y=\"80\" width=\"96\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"176.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Instalar</text></svg></li></ol>", "samsung": "<ol class=\"atalho-passos\"><li><p>Embaixo da tela, à direita, toque nos <strong>três risquinhos ☰</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do navegador da Samsung com os três risquinhos marcados embaixo, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"208\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g stroke=\"#0F172A\" stroke-width=\"3.5\" stroke-linecap=\"round\"><path d=\"M199 97h18M199 104h18M199 111h18\"/></g></svg></li><li><p>Toque em <strong>\"Adicionar página a\"</strong> e depois em <strong>\"Tela inicial\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar página a marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar página a</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone 🚚 fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"22\" width=\"46\" height=\"46\" rx=\"11\" fill=\"#1D4ED8\"/><text x=\"45\" y=\"55\" font-size=\"27\" text-anchor=\"middle\">🚚</text><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>", "iphone": "<ol class=\"atalho-passos\"><li><p>Toque no botão <strong>Compartilhar</strong>: o quadrado com a seta para cima. Se ele não aparecer, toque antes nos <strong>três pontinhos •••</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Safari com o botão Compartilhar marcado embaixo: um quadrado com uma seta para cima\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#1D4ED8\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M115 101h-4v16h18v-16h-4M120 109v-17M115 97l5-5 5 5\"/></g><g fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M34 96l-7 8 7 8M206 96l7 8-7 8\"/></g></svg></li><li><p>Arraste a lista para cima e toque em <strong>\"Adicionar à Tela de Início\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Lista com a opção Adicionar à Tela de Início marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à Tela de Início</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone 🚚 fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"22\" width=\"46\" height=\"46\" rx=\"11\" fill=\"#1D4ED8\"/><text x=\"45\" y=\"55\" font-size=\"27\" text-anchor=\"middle\">🚚</text><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>"};
+var APP_NOME = 'Boleia', VERSAO_APP = '20261223085231', PASSOS_ATALHO = {"android": "<ol class=\"atalho-passos\"><li><p>No alto da tela, à direita, toque nos <strong>três pontinhos ⋮</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Chrome com os três pontinhos marcados no alto, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"16\" y=\"22\" width=\"162\" height=\"28\" rx=\"14\" fill=\"#E2E8F0\"/><text x=\"30\" y=\"41\" font-size=\"13\" fill=\"#0F172A\">boleiaapp.com.br</text><circle cx=\"208\" cy=\"36\" r=\"21\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><circle cx=\"208\" cy=\"26\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"36\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"46\" r=\"3.6\" fill=\"#0F172A\"/><rect x=\"22\" y=\"74\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"92\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"110\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Na lista, toque em <strong>\"Adicionar à tela inicial\"</strong> (em alguns celulares está escrito \"Instalar app\")</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar à tela inicial marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à tela inicial</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Instalar\"</strong> ou <strong>\"Adicionar\"</strong>. Pronto: o ícone 🚚 fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Instalar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"22\" width=\"46\" height=\"46\" rx=\"11\" fill=\"#1D4ED8\"/><text x=\"45\" y=\"55\" font-size=\"27\" text-anchor=\"middle\">🚚</text><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"128\" y=\"80\" width=\"96\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"176.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Instalar</text></svg></li></ol>", "samsung": "<ol class=\"atalho-passos\"><li><p>Embaixo da tela, à direita, toque nos <strong>três risquinhos ☰</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do navegador da Samsung com os três risquinhos marcados embaixo, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"208\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g stroke=\"#0F172A\" stroke-width=\"3.5\" stroke-linecap=\"round\"><path d=\"M199 97h18M199 104h18M199 111h18\"/></g></svg></li><li><p>Toque em <strong>\"Adicionar página a\"</strong> e depois em <strong>\"Tela inicial\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar página a marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar página a</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone 🚚 fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"22\" width=\"46\" height=\"46\" rx=\"11\" fill=\"#1D4ED8\"/><text x=\"45\" y=\"55\" font-size=\"27\" text-anchor=\"middle\">🚚</text><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>", "iphone": "<ol class=\"atalho-passos\"><li><p>Toque no botão <strong>Compartilhar</strong>: o quadrado com a seta para cima. Se ele não aparecer, toque antes nos <strong>três pontinhos •••</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Safari com o botão Compartilhar marcado embaixo: um quadrado com uma seta para cima\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#1D4ED8\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M115 101h-4v16h18v-16h-4M120 109v-17M115 97l5-5 5 5\"/></g><g fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M34 96l-7 8 7 8M206 96l7 8-7 8\"/></g></svg></li><li><p>Arraste a lista para cima e toque em <strong>\"Adicionar à Tela de Início\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Lista com a opção Adicionar à Tela de Início marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à Tela de Início</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone 🚚 fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"22\" width=\"46\" height=\"46\" rx=\"11\" fill=\"#1D4ED8\"/><text x=\"45\" y=\"55\" font-size=\"27\" text-anchor=\"middle\">🚚</text><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>"};
 var UFS = ['AC','AL','AM','AP','BA','CE','DF','ES','GO','MA','MG','MS','MT','PA','PB','PE','PI','PR','RJ','RN','RO','RR','RS','SC','SE','SP','TO'];
 var TETO_ANUAL = 251600;
 var TETO_MENSAL = TETO_ANUAL / 12;
@@ -2719,16 +2718,15 @@ function terminarBoasVindas(){
 
 
 /* =========================================================
-   NUVEM: LOGIN E SINCRONIZAÇÃO (Supabase, plano gratuito)
+   NUVEM: LOGIN E SINCRONIZAÇÃO (Firebase, plano gratuito; a conversa com ele está em firebase.js)
    O app continua funcionando sem internet. A nuvem só
    recebe e devolve as anotações quando há sinal.
    ========================================================= */
 var CFG = window.BOLEIA_CONFIG || {};
-var NUVEM = { cli:null, user:null, estado:'desligado', erro:'', ultima:0, timer:null, rodando:null, deNovo:false, emailEnviado:'' };
-var BUCKET = 'recibos';
+var NUVEM = { ligada:false, apagando:false, user:null, estado:'desligado', erro:'', ultima:0, timer:null, rodando:null, deNovo:false, emailEnviado:'' };
 var CHAVE_LIXEIRA = 'boleia-lixeira-fotos';
 
-function nuvemConfigurada(){ return !!(CFG.supabaseUrl && CFG.supabaseKey && window.supabase && window.supabase.createClient); }
+function nuvemConfigurada(){ var f = CFG.firebase || {}; return !!(f.apiKey && f.projeto && f.googleId); }
 function logado(){ return !!NUVEM.user; }
 function online(){ return navigator.onLine !== false; }
 
@@ -2775,15 +2773,19 @@ function mesclar(local, remoto){
   r.pessoais = junta(local.pessoais, remoto.pessoais);
   r.viagens = junta(local.viagens || [], remoto.viagens || []);   /* planos de viagem: nunca entram no caderno */
   r.apagados = apag;
+  var branco = padrao();
   SECOES.forEach(function(k){
     var tr = (remoto.secUpd || {})[k] || 0, tl = (local.secUpd || {})[k] || 0;
-    if (tr > tl){ r[k] = JSON.parse(JSON.stringify(remoto[k])); r.secUpd[k] = tr; }
+    var jr = JSON.stringify(remoto[k]), jl = JSON.stringify(local[k]), vazio = JSON.stringify(branco[k]);
+    /* empate com valores diferentes: vale o que está preenchido; se os dois estiverem, a escolha é a mesma em todo aparelho */
+    var empate = tr === tl && jr !== undefined && jr !== jl && jr !== vazio && (jl === vazio || jr > jl);
+    if (tr > tl || empate){ r[k] = JSON.parse(jr); r.secUpd[k] = tr; }
   });
   return normalizar(r);
 }
 function dadosParaNuvem(s){
   var d = JSON.parse(JSON.stringify(s));
-  delete d.boasVindas; delete d.ultimoBackup; delete d.ultimaNuvem; delete d.salvoEm; delete d.dono;
+  delete d.boasVindas; delete d.ultimoBackup; delete d.ultimaNuvem; delete d.salvoEm; delete d.dono; delete d.dicas;
   return d;
 }
 function salvarLocalSemMarcar(){
@@ -2794,22 +2796,14 @@ function salvarLocalSemMarcar(){
 /* ---------- Início da nuvem ---------- */
 function iniciarNuvem(){
   if (!nuvemConfigurada()) { NUVEM.estado = 'desligado'; return Promise.resolve(); }
-  try {
-    NUVEM.cli = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, {
-      auth: { persistSession:true, autoRefreshToken:true, detectSessionInUrl:true, storageKey:'boleia-sessao' }
-    });
-  } catch (e) { NUVEM.estado = 'erro'; NUVEM.erro = 'config'; return Promise.resolve(); }
-  NUVEM.cli.auth.onAuthStateChange(function(ev, sess){
-    var u = sess && sess.user;
-    setTimeout(function(){
-      if (u && (!NUVEM.user || NUVEM.user.id !== u.id)) aoEntrar(u);
-      else if (!u && NUVEM.user && ev === 'SIGNED_OUT'){ NUVEM.user = null; NUVEM.estado = 'desligado'; render(); }
-    }, 0);
+  NUVEM.ligada = true;
+  return voltaDoGoogle().catch(function(){
+    if ($('#modal').hidden) aviso('Não deu para entrar', 'Tente de novo daqui a pouco.');
+    return null;
+  }).then(function(u){
+    u = u || usuarioGuardado();
+    return u ? aoEntrar(u) : null;
   });
-  return NUVEM.cli.auth.getSession().then(function(r){
-    var u = r && r.data && r.data.session && r.data.session.user;
-    if (u && (!NUVEM.user || NUVEM.user.id !== u.id)) return aoEntrar(u);
-  }).catch(function(){});
 }
 
 function aoEntrar(u){
@@ -2822,7 +2816,7 @@ function entrarOuTrocar(u){
     return confirmar({ titulo:'Este celular tem anotações de outra conta',
       texto:'Para entrar com <strong>' + esc(u.email || 'esta conta') + '</strong>, as anotações que estão neste celular serão tiradas daqui. Elas continuam guardadas na nuvem da outra conta.',
       sim:'Tirar daqui e entrar', nao:'Não, cancelar', perigo:true }).then(function(ok){
-      if (!ok){ NUVEM.cli.auth.signOut().catch(function(){}); return; }
+      if (!ok){ fecharSessao(); return; }
       return limparLocal().then(function(){ return entrarDeVez(u); });
     });
   }
@@ -2833,6 +2827,7 @@ function entrarDeVez(u){
   if (S.dono !== u.id){ S.dono = u.id; salvarLocalSemMarcar(); }
   if ($('#modal') && !$('#modal').hidden && $('#modal .tela-login')) fecharModal(true);
   render();
+  if (apagarPendente(u)) return Promise.resolve();
   return sincronizar().then(function(){
     if (!S.boasVindas && S.nome){ S.boasVindas = true; salvarLocalSemMarcar(); }
     if (!S.boasVindas) boasVindas(1);
@@ -2840,6 +2835,7 @@ function entrarDeVez(u){
 }
 function temAnotacoes(){ return S.lanc.length > 0 || S.pessoais.length > 0 || S.viagens.length > 0; }
 function limparLocal(){
+  gravarJson(CHAVE_VISTO, null);
   S = padrao(); S.boasVindas = true; zerarRegistro(); salvarLocalSemMarcar();
   return fotosTodas().then(function(fs){ return Promise.all(fs.map(function(f){ return fotoApagar(f.id); })); })
     .catch(function(){}).then(function(){ return contarFotos(); }).then(function(){ render(); });
@@ -2852,7 +2848,7 @@ function agendarSync(ms){
   NUVEM.timer = setTimeout(sincronizar, ms == null ? 2500 : ms);
 }
 function sincronizar(){
-  if (!logado() || !NUVEM.cli) return Promise.resolve();
+  if (!logado() || !NUVEM.ligada || NUVEM.apagando) return Promise.resolve();
   if (!online()){ NUVEM.estado = 'offline'; atualizarSelo(); return Promise.resolve(); }
   if (NUVEM.rodando){ NUVEM.deNovo = true; return NUVEM.rodando; }
   NUVEM.estado = 'sincronizando'; atualizarSelo();
@@ -2874,39 +2870,7 @@ function sincronizar(){
   });
   return NUVEM.rodando;
 }
-function tentarSync(uidAtual, tentativa){
-  var cli = NUVEM.cli;
-  return cli.from('cadernos').select('dados,versao').eq('user_id', uidAtual).maybeSingle().then(function(r){
-    if (r.error) throw r.error;
-    if (!NUVEM.user || NUVEM.user.id !== uidAtual) throw new Error('conta trocada');
-    var linha = r.data;
-    var antes = JSON.stringify(dadosParaNuvem(S));
-    if (linha && linha.dados){
-      var junto = mesclar(S, normalizar(linha.dados));
-      ['boasVindas','ultimoBackup','ultimaNuvem','dono'].forEach(function(k){ junto[k] = S[k]; });
-      if (JSON.stringify(dadosParaNuvem(junto)) !== antes){
-        S = junto; zerarRegistro(); salvarLocalSemMarcar(); render();
-      }
-    }
-    var novo = dadosParaNuvem(S);
-    if (linha && JSON.stringify(linha.dados) === JSON.stringify(novo)) return;
-    var op = linha ?
-      cli.from('cadernos').update({ dados:novo, versao:linha.versao + 1, atualizado_em:new Date().toISOString() })
-        .eq('user_id', uidAtual).eq('versao', linha.versao).select('versao') :
-      cli.from('cadernos').insert({ user_id:uidAtual, dados:novo, versao:1 }).select('versao');
-    return op.then(function(w){
-      var conflito = (w.error && (w.error.code === '23505' || w.status === 409)) || (!w.error && (!w.data || !w.data.length));
-      if (conflito){
-        if (tentativa >= 3) throw new Error('conflito');
-        return tentarSync(uidAtual, tentativa + 1);
-      }
-      if (w.error) throw w.error;
-    });
-  });
-}
-
 /* ---------- Fotos dos recibos na nuvem ---------- */
-function caminhoFoto(uidAtual, id){ return uidAtual + '/' + id + '.jpg'; }
 function enviarFotosPendentes(uidAtual){
   if (!podeSubirFoto()) return Promise.resolve();   /* plano grátis com a cobrança ligada: fotos novas ficam só no celular */
   return fotosTodas().catch(function(){ return []; }).then(function(fs){
@@ -2914,8 +2878,7 @@ function enviarFotosPendentes(uidAtual){
     return vivas.reduce(function(p, f){
       return p.then(function(){
         if (!NUVEM.user || NUVEM.user.id !== uidAtual) return;
-        return NUVEM.cli.storage.from(BUCKET).upload(caminhoFoto(uidAtual, f.id), f.blob, { upsert:true, contentType:'image/jpeg' })
-          .then(function(r){ if (r.error) throw r.error; f.subiu = true; return fotoGuardar(f); });
+        return subirFoto(uidAtual, f).then(function(){ f.subiu = true; return fotoGuardar(f); });
       });
     }, Promise.resolve());
   });
@@ -2925,16 +2888,14 @@ function gravarLixeira(l){ try { localStorage.setItem(CHAVE_LIXEIRA, JSON.string
 function fotoParaLixeira(id){ var l = lerLixeira(); if (l.indexOf(id) < 0){ l.push(id); gravarLixeira(l); } }
 function limparLixeira(uidAtual){
   var l = lerLixeira(); if (!l.length) return Promise.resolve();
-  return NUVEM.cli.storage.from(BUCKET).remove(l.map(function(id){ return caminhoFoto(uidAtual, id); })).then(function(r){
-    if (!r.error) gravarLixeira([]);
-  });
+  return apagarFotosNuvem(uidAtual, l).then(function(){ gravarLixeira([]); });
 }
 function baixarFotoDaNuvem(id){
   if (!logado() || !online()) return Promise.resolve(null);
-  return NUVEM.cli.storage.from(BUCKET).download(caminhoFoto(NUVEM.user.id, id)).then(function(r){
-    if (r.error || !r.data) return null;
+  return buscarFoto(NUVEM.user.id, id).then(function(b){
+    if (!b) return null;
     var l = S.lanc.filter(function(x){ return x.id === id; })[0] || {};
-    var reg = { id:id, blob:r.data, data:l.data, valor:l.valor, categoria:l.categoria, criado:Date.now(), naNuvem:true, subiu:true };
+    var reg = { id:id, blob:b, data:l.data, valor:l.valor, categoria:l.categoria, criado:Date.now(), naNuvem:true, subiu:true };
     return fotoGuardar(reg).then(function(){ return reg; });
   }).catch(function(){ return null; });
 }
@@ -2953,15 +2914,15 @@ function telaLogin(){
     (online() ? '' : '<div class="alerta alerta-ambar"><p>Agora está sem internet. Para entrar, precisa de sinal. Pode continuar anotando: tudo fica no celular.</p></div>') +
     '<button type="button" class="btn btn-google btn-largo" data-acao="login-google">' + iconeGoogle() + '<span>Entrar com Google</span></button>' +
     '<p class="ajuda" style="text-align:center;margin:10px 0 18px">É a mesma conta do Gmail e da Play Store do seu celular.</p>' +
-    '<details class="config"><summary>Prefiro entrar com e-mail</summary><div class="dentro">' +
-      '<div class="campo"><label for="l-email">Seu e-mail</label><input type="email" id="l-email" autocomplete="email" inputmode="email" placeholder="seunome@gmail.com" value="' + esc(NUVEM.emailEnviado) + '"></div>' +
+    '<details class="config"' + (NUVEM.emailEnviado ? ' open' : '') + '><summary>Não uso Google: entrar com e-mail e senha</summary><div class="dentro">' +
+      '<div class="campo"><label for="l-email">Seu e-mail</label><input type="email" id="l-email" autocomplete="username" inputmode="email" placeholder="seunome@email.com" value="' + esc(NUVEM.emailEnviado) + '"></div>' +
+      '<div class="campo"><label for="l-senha">Senha do Boleia</label><input type="password" id="l-senha" autocomplete="current-password" maxlength="100"></div>' +
+      '<label class="ver-senha" style="display:flex;gap:12px;align-items:center;min-height:48px;font-size:20px"><input type="checkbox" id="l-ver" style="width:28px;height:28px"> Mostrar a senha</label>' +
       '<div id="l-erro" class="erro" role="alert"></div>' +
-      '<button type="button" class="btn btn-azul btn-largo" data-acao="login-email">Mandar código para o e-mail</button>' +
-      '<div id="l-codigo"' + (NUVEM.emailEnviado ? '' : ' hidden') + '>' +
-        '<p style="margin-top:16px">Abra o seu e-mail. Toque no link que chegou <strong>ou</strong> digite aqui o código de 6 números.</p>' +
-        '<div class="campo"><label for="l-cod">Código</label><input type="text" id="l-cod" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456"></div>' +
-        '<button type="button" class="btn btn-verde btn-largo" data-acao="login-codigo">Entrar</button>' +
-      '</div>' +
+      '<button type="button" class="btn btn-verde btn-largo" data-acao="login-email">Entrar</button>' +
+      '<button type="button" class="btn btn-claro btn-largo" style="margin-top:12px" data-acao="login-criar">É a primeira vez: criar conta</button>' +
+      '<button type="button" class="btn btn-claro btn-largo" style="margin-top:12px" data-acao="login-esqueci">Esqueci a senha</button>' +
+      '<p class="ajuda" style="margin-top:12px">Na primeira vez, invente uma senha com 8 letras ou números, ou mais. Anote num lugar seguro.</p>' +
     '</div></details>' +
     '<p class="ajuda" style="margin-top:16px">Ao entrar, você concorda com os <a href="privacidade.html" target="_blank" rel="noopener">termos e a política de privacidade</a>.</p>' +
     '<div class="modal-botoes"><button type="button" class="btn btn-claro btn-largo" data-acao="fechar-modal">Agora não</button></div>' +
@@ -2969,37 +2930,59 @@ function telaLogin(){
 }
 function loginGoogle(){
   if (!online()){ aviso('Sem internet', 'Para entrar, o celular precisa de sinal de internet.'); return; }
-  var volta = location.origin + location.pathname;
-  NUVEM.cli.auth.signInWithOAuth({ provider:'google', options:{ redirectTo:volta, queryParams:{ prompt:'select_account' } } })
-    .then(function(r){ if (r.error) aviso('Não deu para entrar', 'Tente de novo daqui a pouco. (' + esc(r.error.message) + ')'); });
+  gravarJson(CHAVE_APAGAR, null);
+  irParaGoogle();
+}
+function erroLogin(e){
+  var m = String(e && e.message || '');
+  if (/INVALID_LOGIN_CREDENTIALS|EMAIL_NOT_FOUND|INVALID_PASSWORD/.test(m)) return 'E-mail ou senha não conferem. Se é a primeira vez, toque em <strong>criar conta</strong>. Se já entrou com o Google, use o botão do Google.';
+  if (/EMAIL_EXISTS/.test(m)) return 'Esse e-mail já tem conta. Toque em <strong>Entrar</strong>, use o botão do Google ou toque em <strong>Esqueci a senha</strong>.';
+  if (/WEAK_PASSWORD|PASSWORD_DOES_NOT_MEET/.test(m)) return 'Senha fraca. Use 8 letras ou números, ou mais.';
+  if (/TOO_MANY_ATTEMPTS|QUOTA_EXCEEDED|RESET_PASSWORD_EXCEED_LIMIT/.test(m)) return 'Muitas tentativas. Espere um pouco e tente de novo.';
+  if (/INVALID_EMAIL/.test(m)) return 'Confira o e-mail. Exemplo: seunome@email.com';
+  return 'Não deu certo agora. Confira a internet e tente de novo.';
+}
+function emailDigitado(){
+  var email = ($('#l-email').value || '').trim().toLowerCase(), err = $('#l-erro');
+  err.innerHTML = '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ err.innerHTML = 'Confira o e-mail. Exemplo: seunome@email.com'; return ''; }
+  if (!online()){ err.innerHTML = 'Sem internet agora. Tente quando tiver sinal.'; return ''; }
+  NUVEM.emailEnviado = email;
+  return email;
+}
+function comSenha(acao, email, senha, botao){
+  var b = $('[data-acao="' + botao + '"]'), txt = b && b.textContent;
+  if (b){ b.disabled = true; b.textContent = 'Um momento…'; }
+  return fbLogin(acao, { email:email, password:senha, returnSecureToken:true }).then(function(r){
+    var u = abrirSessao(r, 'senha'); toast('Pronto! Você entrou.');
+    return aoEntrar(u);
+  }).catch(function(e){ var err = $('#l-erro'); if (err) err.innerHTML = erroLogin(e); }).then(function(){
+    if (b){ b.disabled = false; b.textContent = txt; }
+  });
 }
 function loginEmail(){
-  var email = ($('#l-email').value || '').trim().toLowerCase(), err = $('#l-erro');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ err.innerHTML = 'Confira o e-mail. Exemplo: seunome@gmail.com'; return; }
-  if (!online()){ err.innerHTML = 'Sem internet agora. Tente quando tiver sinal.'; return; }
-  err.innerHTML = '';
-  var b = $('[data-acao="login-email"]'); if (b){ b.disabled = true; b.textContent = 'Mandando…'; }
-  NUVEM.cli.auth.signInWithOtp({ email:email, options:{ emailRedirectTo: location.origin + location.pathname, shouldCreateUser:true } }).then(function(r){
-    if (b){ b.disabled = false; b.textContent = 'Mandar de novo'; }
-    if (r.error){ err.innerHTML = 'Não consegui mandar o código. Espere 1 minuto e tente de novo.'; return; }
-    NUVEM.emailEnviado = email;
-    $('#l-codigo').hidden = false; var c = $('#l-cod'); if (c) c.focus();
-    toast('Código mandado para ' + email);
-  });
+  var email = emailDigitado(); if (!email) return;
+  var senha = $('#l-senha').value; if (!senha){ $('#l-erro').innerHTML = 'Digite a senha.'; return; }
+  comSenha('signInWithPassword', email, senha, 'login-email');
 }
-function loginCodigo(){
-  var cod = ($('#l-cod').value || '').replace(/\D/g, ''), err = $('#l-erro');
-  if (cod.length < 6){ err.innerHTML = 'Digite os números do código que chegou no e-mail.'; return; }
-  NUVEM.cli.auth.verifyOtp({ email:NUVEM.emailEnviado, token:cod, type:'email' }).then(function(r){
-    if (r.error){ err.innerHTML = 'Código errado ou vencido. Confira ou peça outro.'; return; }
-    toast('Pronto! Você entrou.');
-  });
+function loginCriar(){
+  var email = emailDigitado(); if (!email) return;
+  var senha = $('#l-senha').value; if (senha.length < 8){ $('#l-erro').innerHTML = 'Invente uma senha com 8 letras ou números, ou mais.'; return; }
+  confirmar({ titulo:'O e-mail está certo?', texto:'<strong style="overflow-wrap:anywhere">' + esc(email) + '</strong><br>É por ele que você troca a senha, se esquecer.', sim:'Sim, criar conta', nao:'Não, corrigir' })
+    .then(function(ok){ if (ok) comSenha('signUp', email, senha, 'login-criar'); });
+}
+function loginEsqueci(){
+  var email = emailDigitado(); if (!email) return;
+  fbLogin('sendOobCode', { requestType:'PASSWORD_RESET', email:email }).catch(function(e){ if (!/EMAIL_NOT_FOUND/.test(e.message)) throw e; }).then(function(){
+    aviso('Veja o seu e-mail', 'Se <strong>' + esc(email) + '</strong> tiver conta, chega um e-mail para trocar a senha. Olhe também no lixo eletrônico (spam). Depois volte aqui e entre com a senha nova.');
+  }).catch(function(e){ $('#l-erro').innerHTML = erroLogin(e); });
 }
 function sair(){
   confirmar({ titulo:'Sair da conta?', texto:'As anotações continuam neste celular e na nuvem. Para voltar a guardar na nuvem, é só entrar de novo.',
               sim:'Sim, sair', nao:'Não' }).then(function(ok){
     if (!ok) return;
-    sincronizar().then(function(){ return NUVEM.cli.auth.signOut(); }).catch(function(){}).then(function(){
+    sincronizar().catch(function(){}).then(function(){
+      fecharSessao();
       NUVEM.user = null; NUVEM.estado = 'desligado'; render(); toast('Você saiu da conta');
     });
   });
@@ -3012,19 +2995,45 @@ function apagarConta(){
   }).then(function(ok){
     if (!ok) return;
     if (!online()){ aviso('Sem internet', 'Para apagar a conta, o celular precisa de sinal.'); return; }
-    var uidAtual = NUVEM.user.id, st = NUVEM.cli.storage.from(BUCKET);
-    st.list(uidAtual, { limit:1000 }).then(function(r){
-      var nomes = (r.data || []).map(function(o){ return uidAtual + '/' + o.name; });
-      return nomes.length ? st.remove(nomes) : null;
-    }).then(function(){ return NUVEM.cli.rpc('apagar_minha_conta'); }).then(function(r){
-      if (r && r.error) throw r.error;
-      return NUVEM.cli.auth.signOut().catch(function(){});
-    }).then(function(){
-      NUVEM.user = null; NUVEM.estado = 'desligado';
-      return limparLocal();
-    }).then(function(){ aviso('Conta apagada', 'Sua conta e seus dados foram apagados.'); })
-      .catch(function(e){ aviso('Não consegui apagar', 'Tente de novo com internet. Se continuar, fale com o suporte. (' + esc(String(e && e.message || e)) + ')'); });
+    if (loginRecente()) return apagarDeVez();
+    var s = lerJson(CHAVE_SESSAO) || {};
+    if (s.prov === 'google'){
+      return confirmar({ titulo:'Entre de novo para apagar', texto:'Por segurança, escolha outra vez a sua conta <strong>' + esc(s.email) + '</strong> na tela do Google. Na volta, tudo será apagado.', sim:'Ir para o Google', nao:'Cancelar', perigo:true }).then(function(vai){
+        if (!vai) return;
+        gravarJson(CHAVE_APAGAR, { uid:s.uid, quando:Date.now() }); irParaGoogle(s.email);
+      });
+    }
+    abrirModal('<div class="modal-topo"><h2 id="m-tit" tabindex="-1">Digite a senha para apagar</h2>' +
+      '<button type="button" class="btn btn-claro fechar" data-acao="fechar-modal" aria-label="Fechar">✕</button></div>' +
+      '<p>Conta: <strong>' + esc(s.email) + '</strong></p>' +
+      '<div class="campo"><label for="l-senha">Senha do Boleia</label><input type="password" id="l-senha" autocomplete="current-password" maxlength="100"></div>' +
+      '<div id="l-erro" class="erro" role="alert"></div>' +
+      '<div class="modal-botoes"><button type="button" class="btn btn-claro-vermelho btn-largo" data-acao="apagar-senha">Apagar para sempre</button>' +
+      '<button type="button" class="btn btn-claro btn-largo" data-acao="fechar-modal">Cancelar</button></div>');
   });
+}
+function apagarComSenha(){
+  var s = lerJson(CHAVE_SESSAO) || {};
+  fbLogin('signInWithPassword', { email:s.email, password:$('#l-senha').value, returnSecureToken:true }).then(function(r){
+    if (r.localId !== s.uid) throw new Error('conta trocada');
+    abrirSessao(r, 'senha'); fecharModal(true); return apagarDeVez();
+  }).catch(function(e){ var err = $('#l-erro'); if (err) err.innerHTML = /CREDENTIALS|PASSWORD/.test(e.message) ? 'A senha não confere.' : erroLogin(e); });
+}
+/* Voltou do Google para apagar a conta */
+function apagarPendente(u){
+  var p = lerJson(CHAVE_APAGAR); gravarJson(CHAVE_APAGAR, null);
+  if (!p || p.uid !== u.id || Date.now() - p.quando > 600000 || !loginRecente()) return false;
+  apagarDeVez(); return true;
+}
+function apagarDeVez(){
+  var uidAtual = NUVEM.user.id;
+  NUVEM.apagando = true; clearTimeout(NUVEM.timer);
+  return Promise.resolve(NUVEM.rodando).then(function(){ return apagarNaNuvem(uidAtual); }).then(function(){
+    fecharSessao(); NUVEM.user = null; NUVEM.estado = 'desligado';
+    return limparLocal();
+  }).then(function(){ aviso('Conta apagada', 'Sua conta e seus dados foram apagados.'); })
+    .catch(function(e){ aviso('Não consegui apagar', 'Tente de novo com internet. Se continuar, mande um e-mail pela aba Ajuda. (' + esc(String(e && e.message || e)) + ')'); })
+    .then(function(){ NUVEM.apagando = false; });
 }
 
 /* ---------- Selos de situação ---------- */
@@ -3072,8 +3081,8 @@ function contaHtml(){
 window.addEventListener('online', function(){ agendarSync(800); atualizarSelo(); });
 window.addEventListener('offline', function(){ if (logado()){ NUVEM.estado = 'offline'; atualizarSelo(); } });
 document.addEventListener('visibilitychange', function(){
-  if (document.visibilityState !== 'visible' || !NUVEM.cli) return;
-  if (!logado()) NUVEM.cli.auth.getSession().then(function(r){ var u = r && r.data && r.data.session && r.data.session.user; if (u) aoEntrar(u); }).catch(function(){});
+  if (document.visibilityState !== 'visible' || !NUVEM.ligada) return;
+  if (!logado()){ var u = usuarioGuardado(); if (u) aoEntrar(u); }
   else agendarSync(300);
 });
 setInterval(function(){ if (logado() && document.visibilityState === 'visible') sincronizar(); }, 5 * 60 * 1000);
@@ -3158,7 +3167,9 @@ document.addEventListener('click', function(e){
     case 'login': fecharModal(true); telaLogin(); break;
     case 'login-google': loginGoogle(); break;
     case 'login-email': loginEmail(); break;
-    case 'login-codigo': loginCodigo(); break;
+    case 'login-criar': loginCriar(); break;
+    case 'login-esqueci': loginEsqueci(); break;
+    case 'apagar-senha': apagarComSenha(); break;
     case 'sair': sair(); break;
     case 'apagar-conta': apagarConta(); break;
     case 'sync-agora': sincronizar().then(function(){ render(); toast(NUVEM.estado === 'ok' ? 'Guardado na nuvem' : 'Sem internet agora. Fica guardado no celular.'); }); break;
@@ -3217,9 +3228,14 @@ document.addEventListener('keydown', function(e){
 });
 $('#modal').addEventListener('click', function(e){ if (e.target === this && !LEITURA) fecharModal(); });
 window.addEventListener('beforeprint', montarRelatorio);
-window.addEventListener('storage', function(e){ if (e.key === CHAVE){ S = carregar(); zerarRegistro(); render(); } });
+window.addEventListener('storage', function(e){
+  if (e.key === CHAVE){ S = carregar(); zerarRegistro(); render(); }
+  /* saiu ou trocou de conta em outra aba */
+  if (e.key === CHAVE_SESSAO && NUVEM.user){ var u = usuarioGuardado(); if (!u || u.id !== NUVEM.user.id){ NUVEM.user = null; NUVEM.estado = 'desligado'; render(); } }
+});
+document.addEventListener('change', function(e){ if (e.target.id === 'l-ver') $('#l-senha').type = e.target.checked ? 'text' : 'password'; });
 
-if (window.__TESTE__) window.__boleia = { planoAtivo:planoAtivo, atualizarPlano:atualizarPlano, NUVEM:NUVEM, sincronizar:sincronizar, custoPorKm:custoPorKm, contaFrete:contaFrete, agendaViagem:agendaViagem, contaViagem:contaViagem, salvar:function(){ salvar(); }, estado:function(){ return S; } };
+if (window.__TESTE__) window.__boleia = { planoAtivo:planoAtivo, atualizarPlano:atualizarPlano, NUVEM:NUVEM, fbBanco:function(c, o){ return fbBanco(c, o); }, fotoParaNuvem:function(b){ return fotoParaNuvem(b); }, sincronizar:sincronizar, custoPorKm:custoPorKm, contaFrete:contaFrete, agendaViagem:agendaViagem, contaViagem:contaViagem, salvar:function(){ salvar(); }, estado:function(){ return S; } };
 /* Recarregou com a "página extra" do botão voltar por cima: só tira a marca, sem voltar
    (voltar aqui podia levar para fora do app quando ele é a primeira página aberta) */
 try { if (history.state && history.state.cadernoGuarda) history.replaceState(null, ''); } catch (e) {}
@@ -3254,6 +3270,250 @@ try {
     window.addEventListener('load', function(){ try { navigator.serviceWorker.register('sw.js').catch(function(){}); } catch (e) {} });
   }
 } catch (e) {}
+
+/* =========================================================
+   FIREBASE: conversa direto com a API oficial, sem biblioteca.
+   Login: Google (vai e volta na mesma aba) ou e-mail e senha.
+   Banco (Firestore):
+     cadernos/{uid}            versao, partes, dados (texto JSON; o que passa de 900 mil letras vai em partes)
+     cadernos/{uid}/partes/{n} versao, dados
+     cadernos/{uid}/fotos/{id} img
+     assinaturas/{uid}         plano, valido_ate (o app só lê)
+     apagadas/{uid}            marca de conta apagada: impede outro celular de recriar os dados
+   Quem protege os dados é static/firestore.rules.
+   ========================================================= */
+var CHAVE_SESSAO = 'boleia-sessao', CHAVE_VISTO = 'boleia-nuvem-visto', CHAVE_GOOGLE = 'boleia-google', CHAVE_APAGAR = 'boleia-apagar';
+var FB_PARTE = 900000, FB_MAX_PARTES = 9, FB_FOTO = 200000;
+var fbRenovando = null;
+
+function fbCfg(){ return CFG.firebase || {}; }
+function fbUrl(qual){
+  var t = fbCfg().teste || {};   /* só nos testes: endereço do emulador */
+  return t[qual] || { login:'https://identitytoolkit.googleapis.com', token:'https://securetoken.googleapis.com',
+    banco:'https://firestore.googleapis.com', google:'https://accounts.google.com/o/oauth2/v2/auth' }[qual];
+}
+function lerJson(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+function gravarJson(k, v){ try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+function fbPedir(url, opc){
+  var ctl = window.AbortController ? new AbortController() : null;
+  var rel = setTimeout(function(){ if (ctl) ctl.abort(); }, 60000);
+  opc = opc || {}; if (ctl) opc.signal = ctl.signal;
+  return fetch(url, opc).then(function(r){
+    return r.text().then(function(t){
+      var j = null; try { j = t ? JSON.parse(t) : {}; } catch (e) {}
+      if (r.ok && j) return j;
+      var er = (j && j.error) || {}, e = new Error((typeof er === 'string' ? er : er.message) || ('erro ' + r.status));
+      e.http = r.status; e.status = er.status || ''; throw e;
+    });
+  }).then(function(v){ clearTimeout(rel); return v; }, function(e){ clearTimeout(rel); throw e; });
+}
+function fbLogin(acao, corpo){
+  return fbPedir(fbUrl('login') + '/v1/accounts:' + acao + '?key=' + encodeURIComponent(fbCfg().apiKey),
+    { method:'POST', headers:{ 'Content-Type':'application/json', 'X-Firebase-Locale':'pt-BR' }, body:JSON.stringify(corpo) });
+}
+
+/* ---------- Sessão ---------- */
+function lerJwt(t){
+  try {
+    var p = t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); while (p.length % 4) p += '=';
+    return JSON.parse(decodeURIComponent(atob(p).split('').map(function(c){ return '%' + ('0' + c.charCodeAt(0).toString(16)).slice(-2); }).join('')));
+  } catch (e) { return {}; }
+}
+function abrirSessao(r, prov){
+  var s = { uid:r.localId, email:r.email || '', prov:prov, token:r.idToken, refresh:r.refreshToken, exp:Date.now() + (+r.expiresIn || 3600) * 1000 };
+  gravarJson(CHAVE_SESSAO, s);
+  return { id:s.uid, email:s.email };
+}
+function usuarioGuardado(){ var s = lerJson(CHAVE_SESSAO); return s && s.uid && s.refresh ? { id:s.uid, email:s.email } : null; }
+function fecharSessao(){ gravarJson(CHAVE_SESSAO, null); gravarJson(CHAVE_VISTO, null); }
+function fbToken(){
+  var s = lerJson(CHAVE_SESSAO);
+  if (!s) return Promise.reject(new Error('sem sessão'));
+  if (s.exp - Date.now() > 120000) return Promise.resolve(s.token);
+  if (fbRenovando) return fbRenovando;
+  fbRenovando = fbPedir(fbUrl('token') + '/v1/token?key=' + encodeURIComponent(fbCfg().apiKey), { method:'POST',
+    headers:{ 'Content-Type':'application/x-www-form-urlencoded' }, body:'grant_type=refresh_token&refresh_token=' + encodeURIComponent(s.refresh) }).then(function(r){
+    var agora = lerJson(CHAVE_SESSAO);
+    if (!agora || agora.uid !== s.uid) throw new Error('conta trocada');
+    agora.token = r.id_token; agora.refresh = r.refresh_token || agora.refresh; agora.exp = Date.now() + (+r.expires_in || 3600) * 1000;
+    gravarJson(CHAVE_SESSAO, agora);
+    return agora.token;
+  }).catch(function(e){
+    /* conta apagada, senha trocada ou acesso cancelado: sai da conta, sem mexer nas anotações do celular */
+    if (/TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN/.test(e.message)){ fecharSessao(); NUVEM.user = null; NUVEM.estado = 'desligado'; setTimeout(render, 0); }
+    throw e;
+  }).then(function(v){ fbRenovando = null; return v; }, function(e){ fbRenovando = null; throw e; });
+  return fbRenovando;
+}
+/* Apagar a conta exige ter entrado há menos de 5 minutos */
+function loginRecente(){ var s = lerJson(CHAVE_SESSAO); return !!s && (Date.now() / 1000 - (+lerJwt(s.token).auth_time || 0)) < 240; }
+
+/* ---------- Entrar com Google ---------- */
+function sorteio(){
+  var a = new Uint8Array(24); window.crypto.getRandomValues(a);
+  return Array.prototype.map.call(a, function(b){ return ('0' + b.toString(16)).slice(-2); }).join('');
+}
+function enderecoVolta(){ return location.origin + location.pathname.replace(/index\.html$/, ''); }
+function irParaGoogle(email){
+  var g = { state:sorteio(), nonce:sorteio(), quando:Date.now() };
+  gravarJson(CHAVE_GOOGLE, g);
+  var q = { client_id:fbCfg().googleId, redirect_uri:enderecoVolta(), response_type:'id_token', scope:'openid email profile', state:g.state, nonce:g.nonce, prompt:'select_account', hl:'pt-BR' };
+  if (email) q.login_hint = email;
+  location.assign(fbUrl('google') + '?' + Object.keys(q).map(function(k){ return k + '=' + encodeURIComponent(q[k]); }).join('&'));
+}
+/* Chamado na abertura do app: se a página voltou do Google, termina de entrar */
+function voltaDoGoogle(){
+  var h = (location.hash || '').slice(1);
+  if (!/(^|&)state=/.test(h) || !/(^|&)(id_token|error)=/.test(h)) return Promise.resolve(null);
+  var v = {}; h.split('&').forEach(function(p){ var i = p.indexOf('='); v[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1).replace(/\+/g, ' ')); });
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  var g = lerJson(CHAVE_GOOGLE); gravarJson(CHAVE_GOOGLE, null);
+  if (v.error) return Promise.resolve(null);   /* a pessoa desistiu na tela do Google */
+  if (!g || g.state !== v.state || lerJwt(v.id_token).nonce !== g.nonce) return Promise.reject(new Error('volta do Google não confere'));
+  return fbLogin('signInWithIdp', { postBody:'id_token=' + encodeURIComponent(v.id_token) + '&providerId=google.com', requestUri:enderecoVolta(), returnSecureToken:true, returnIdpCredential:false })
+    .then(function(r){ if (!r.idToken) throw new Error('conta já existe'); return abrirSessao(r, 'google'); });
+}
+
+/* ---------- Banco ---------- */
+function fbNome(caminho){ return 'projects/' + fbCfg().projeto + '/databases/(default)/documents' + (caminho ? '/' + caminho : ''); }
+function fbBanco(caminho, opc){
+  return fbToken().then(function(t){
+    opc = opc || {}; opc.headers = { Authorization:'Bearer ' + t };
+    if (opc.body) opc.headers['Content-Type'] = 'application/json';
+    return fbPedir(fbUrl('banco') + '/v1/' + fbNome('') + caminho, opc);
+  });
+}
+function fbLer(caminho, campos){
+  return fbBanco('/' + caminho + (campos ? '?' + campos.map(function(c){ return 'mask.fieldPaths=' + c; }).join('&') : '')).catch(function(e){ if (e.http === 404) return null; throw e; });
+}
+function fbGravar(escritas){ return fbBanco(':commit', { method:'POST', body:JSON.stringify({ writes:escritas }) }); }
+function fbConflito(e){ return e.http === 409 || e.status === 'FAILED_PRECONDITION' || e.status === 'ABORTED' || e.status === 'ALREADY_EXISTS'; }
+function fbTexto(d, k){ return (d && d.fields && d.fields[k] && d.fields[k].stringValue) || ''; }
+function fbNum(d, k){ return +((d && d.fields && d.fields[k] && d.fields[k].integerValue) || 0); }
+
+/* JSON só com letras simples: cada letra ocupa 1 byte e o texto pode ser cortado em qualquer ponto */
+/* ordem fixa: dois aparelhos com as mesmas anotações geram o mesmo texto e não ficam regravando um por cima do outro */
+function emOrdem(o){
+  if (Array.isArray(o)) return o.map(emOrdem);
+  if (!o || typeof o !== 'object') return o;
+  var r = {}; Object.keys(o).sort().forEach(function(k){ r[k] = emOrdem(o[k]); }); return r;
+}
+function textoNuvem(s){
+  var d = dadosParaNuvem(s);
+  ['lanc','pessoais','viagens'].forEach(function(k){ (d[k] || []).sort(function(a, b){ return String(a.id) < String(b.id) ? -1 : 1; }); });
+  return JSON.stringify(emOrdem(d)).replace(/[\u007f-\uffff]/g, function(c){ return '\\u' + ('000' + c.charCodeAt(0).toString(16)).slice(-4); });
+}
+function resumoTexto(t){
+  var a = 0xdeadbeef, b = 0x41c6ce57;
+  for (var i = 0; i < t.length; i++){ var c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+  return t.length + '-' + (a >>> 0).toString(36) + (b >>> 0).toString(36);
+}
+function lerCadernoNuvem(uidAtual){
+  return fbLer('cadernos/' + uidAtual).then(function(d){
+    if (!d) return null;
+    var versao = fbNum(d, 'versao'), n = fbNum(d, 'partes'), nums = [];
+    for (var i = 1; i < n; i++) nums.push(i);
+    return Promise.all(nums.map(function(i){ return fbLer('cadernos/' + uidAtual + '/partes/' + i); })).then(function(ps){
+      /* outro celular gravou no meio da leitura: ler de novo */
+      if (ps.some(function(p){ return !p || fbNum(p, 'versao') !== versao; })){ var e = new Error('mudou durante a leitura'); e.status = 'ABORTED'; throw e; }
+      return { texto:fbTexto(d, 'dados') + ps.map(function(p){ return fbTexto(p, 'dados'); }).join(''), versao:versao, partes:n, ut:d.updateTime };
+    });
+  });
+}
+function gravarCadernoNuvem(uidAtual, texto, linha){
+  var base = 'cadernos/' + uidAtual, pedacos = [], versao = linha ? linha.versao + 1 : 1;
+  for (var i = 0; i < texto.length; i += FB_PARTE) pedacos.push(texto.slice(i, i + FB_PARTE));
+  if (pedacos.length > FB_MAX_PARTES) return Promise.reject(new Error('caderno grande demais'));
+  var w = pedacos.map(function(p, i){
+    var f = { versao:{ integerValue:String(versao) }, dados:{ stringValue:p } };
+    if (!i) f.partes = { integerValue:String(pedacos.length) };
+    return { update:{ name:fbNome(base + (i ? '/partes/' + i : '')), fields:f } };
+  });
+  /* só grava se ninguém mexeu desde a leitura */
+  w[0].currentDocument = linha ? { updateTime:linha.ut } : { exists:false };
+  for (var j = pedacos.length; j < (linha ? linha.partes : 0); j++) w.push({ 'delete':fbNome(base + '/partes/' + j) });
+  return fbGravar(w).then(function(r){ return r.writeResults[0].updateTime || r.commitTime; });
+}
+
+function tentarSync(uidAtual, tentativa){
+  function visto(){ var v = lerJson(CHAVE_VISTO); return v && v.uid === uidAtual ? v : null; }
+  var base = 'cadernos/' + uidAtual, v = visto();
+  /* nada mudou aqui desde a última vez? Pergunta só a data da nuvem, sem baixar o caderno inteiro */
+  var rapido = v && v.resumo === resumoTexto(textoNuvem(S)) ?
+    fbLer(base, ['versao']).then(function(d){ return !!d && d.updateTime === v.ut; }) : Promise.resolve(false);
+  return rapido.then(function(igual){
+    if (igual) return;
+    return lerCadernoNuvem(uidAtual).then(function(linha){
+      if (!NUVEM.user || NUVEM.user.id !== uidAtual) throw new Error('conta trocada');
+      if (linha){
+        var antes = textoNuvem(S), junto = mesclar(S, normalizar(JSON.parse(linha.texto)));
+        ['boasVindas','ultimoBackup','ultimaNuvem','dono'].forEach(function(k){ junto[k] = S[k]; });
+        if (textoNuvem(junto) !== antes){ S = junto; zerarRegistro(); salvarLocalSemMarcar(); render(); }
+      }
+      var novo = textoNuvem(S);
+      if (linha && linha.texto === novo) return { ut:linha.ut, texto:novo };
+      return gravarCadernoNuvem(uidAtual, novo, linha).then(function(ut){ return { ut:ut, texto:novo }; });
+    }).then(function(r){
+      gravarJson(CHAVE_VISTO, { uid:uidAtual, ut:r.ut, resumo:resumoTexto(r.texto) });
+    }).catch(function(e){
+      if (fbConflito(e) && tentativa < 3) return tentarSync(uidAtual, tentativa + 1);
+      throw e;
+    });
+  });
+}
+
+/* ---------- Fotos: dentro do banco, em tamanho menor (a original continua no celular) ---------- */
+function caminhoFoto(uidAtual, id){ return 'cadernos/' + uidAtual + '/fotos/' + encodeURIComponent(id); }
+function fotoParaNuvem(blob){
+  if (blob.size <= FB_FOTO) return Promise.resolve(blob);
+  var modos = [[1400, 0.6], [1200, 0.55], [1000, 0.5], [900, 0.4]];
+  return carregarImagem(blob).then(function(o){
+    function tentar(i){
+      var w = o.img.naturalWidth, h = o.img.naturalHeight, e = Math.min(1, modos[i][0] / Math.max(w, h));
+      var c = document.createElement('canvas'); c.width = Math.round(w * e); c.height = Math.round(h * e);
+      c.getContext('2d').drawImage(o.img, 0, 0, c.width, c.height);
+      return new Promise(function(ok, falha){ c.toBlob(function(b){ if (b) ok(b); else falha(new Error('foto')); }, 'image/jpeg', modos[i][1]); })
+        .then(function(b){ return b.size > FB_FOTO && i < modos.length - 1 ? tentar(i + 1) : b; });
+    }
+    return tentar(0).then(function(b){ URL.revokeObjectURL(o.url); return b; }, function(e){ URL.revokeObjectURL(o.url); throw e; });
+  });
+}
+function paraBase64(blob){
+  return new Promise(function(ok, falha){ var r = new FileReader(); r.onload = function(){ ok(String(r.result).split(',')[1] || ''); }; r.onerror = function(){ falha(r.error); }; r.readAsDataURL(blob); });
+}
+function subirFoto(uidAtual, f){
+  return fotoParaNuvem(f.blob).then(paraBase64).then(function(b){
+    return fbBanco('/' + caminhoFoto(uidAtual, f.id) + '?mask.fieldPaths=x', { method:'PATCH', body:JSON.stringify({ fields:{ img:{ bytesValue:b } } }) });
+  });
+}
+function buscarFoto(uidAtual, id){
+  return fbLer(caminhoFoto(uidAtual, id)).then(function(d){
+    var b = d && d.fields && d.fields.img && d.fields.img.bytesValue; if (!b) return null;
+    var t = atob(b), a = new Uint8Array(t.length); for (var i = 0; i < t.length; i++) a[i] = t.charCodeAt(i);
+    return new Blob([a], { type:'image/jpeg' });
+  });
+}
+function apagarFotosNuvem(uidAtual, ids){
+  if (!ids.length) return Promise.resolve();
+  return fbGravar(ids.slice(0, 300).map(function(id){ return { 'delete':fbNome('cadernos/' + uidAtual + '/fotos/' + id) }; })).then(function(){ return apagarFotosNuvem(uidAtual, ids.slice(300)); });
+}
+
+/* ---------- Apagar tudo da nuvem e a conta ---------- */
+function apagarNaNuvem(uidAtual){
+  function fotos(){
+    return fbBanco('/cadernos/' + uidAtual + '/fotos?pageSize=300&mask.fieldPaths=x').then(function(r){
+      var ids = (r.documents || []).map(function(d){ return d.name.split('/').pop(); });
+      return ids.length ? apagarFotosNuvem(uidAtual, ids).then(fotos) : null;
+    });
+  }
+  var marca = fbNome('apagadas/' + uidAtual), w = [{ update:{ name:marca, fields:{} } }];
+  for (var i = 1; i < FB_MAX_PARTES; i++) w.push({ 'delete':fbNome('cadernos/' + uidAtual + '/partes/' + i) });
+  w.push({ 'delete':fbNome('cadernos/' + uidAtual) });
+  return fbGravar(w).then(fotos).then(fbToken).then(function(t){ return fbLogin('delete', { idToken:t }); })
+    .catch(function(e){ return fbGravar([{ 'delete':marca }]).catch(function(){}).then(function(){ throw e; }); });
+}
+
 
 /* =========================================================
    CUSTO DO CAMINHÃO E CALCULADORA "VALE A PENA ESSE FRETE?"
@@ -4289,11 +4549,10 @@ function nomePlano(p){ return { fundador:'Fundador', completo:'Completo' }[p && 
 
 /* Busca no servidor; sem internet, fica com a cópia do celular */
 function atualizarPlano(){
-  if (!cobrancaLigada() || !logado() || !NUVEM.cli || !online()) return Promise.resolve(planoDaConta());
+  if (!cobrancaLigada() || !logado() || !NUVEM.ligada || !online()) return Promise.resolve(planoDaConta());
   var uidAtual = NUVEM.user.id;
-  return NUVEM.cli.from('assinaturas').select('plano,valido_ate').eq('user_id', uidAtual).maybeSingle().then(function(r){
-    if (r.error) return planoDaConta();
-    var p = { uid:uidAtual, plano: r.data ? r.data.plano : 'gratis', validoAte: r.data ? r.data.valido_ate : null, conferido: Date.now() };
+  return fbLer('assinaturas/' + uidAtual).then(function(d){
+    var p = { uid:uidAtual, plano: fbTexto(d, 'plano') || 'gratis', validoAte: fbTexto(d, 'valido_ate') || null, conferido: Date.now() };
     var antes = planoAtivo();
     guardarPlanoLocal(p);
     if (!antes && planoAtivo()){ toast('Boleia ' + nomePlano(p) + ' liberado. Obrigado!'); agendarSync(300); }

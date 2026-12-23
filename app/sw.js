@@ -1,7 +1,7 @@
 /* Boleia: guarda o aplicativo no celular para abrir sem internet */
-var CACHE = 'boleia-20261223082248';
+var CACHE = 'boleia-20261223085231';
 var LEITURA = 'boleia-leitura-v1';
-var BASE = ['./', './index.html', './config.js', './vendor/supabase.js', './vendor/jspdf.umd.min.js', './ocr/tesseract.min.js',
+var BASE = ['./', './index.html', './config.js', './vendor/jspdf.umd.min.js', './ocr/tesseract.min.js',
             './manifest.webmanifest', './icone-192.png', './icone-512.png', './privacidade.html'];
 
 self.addEventListener('install', function(e){
@@ -17,7 +17,7 @@ self.addEventListener('fetch', function(e){
   var req = e.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;           /* nuvem (Supabase) passa direto */
+  if (url.origin !== self.location.origin) return;           /* nuvem (Firebase) passa direto */
   /* Arquivos grandes da leitura do recibo: guardados na primeira vez e usados sempre do celular */
   if (/\/ocr\/(worker\.min\.js|tesseract-core[\w-]*\.wasm\.js|por\.traineddata\.gz)$/.test(url.pathname)){
     e.respondWith(caches.open(LEITURA).then(function(c){
