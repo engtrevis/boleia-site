@@ -1,5 +1,5 @@
 /* Boleia: guarda o aplicativo no celular para abrir sem internet */
-var CACHE = 'boleia-20261223133320';
+var CACHE = 'boleia-20261223135648';
 var LEITURA = 'boleia-leitura-v1';
 var BASE = ['./', './index.html', './config.js', './vendor/jspdf.umd.min.js', './ocr/tesseract.min.js',
             './manifest.webmanifest', './icone-192.png', './icone-512.png', './privacidade.html'];
