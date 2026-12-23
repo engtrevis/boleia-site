@@ -6,7 +6,7 @@
    2) Cobrança: deixe cobranca: false até a hora de vender. Com false, todo mundo tem tudo.
       Para ligar: cobranca: true e os links de pagamento da Hotmart em checkout. */
 window.BOLEIA_CONFIG = {
-  firebase: { apiKey: '', projeto: '', googleId: '' },
+  firebase: { apiKey: 'AIzaSyCVFjYWNKc9sIj8UA-rsPbzqQcUAazU7gw', projeto: 'boleia-518612', googleId: '571105024129-u9klvs2r5gvf1ib56f7r0t2bbb58vdfm.apps.googleusercontent.com' },
   cobranca: false,
   checkout: { anual: '', mensal: '' },
   precos: { anual: 'R$ 179,00', mensal: 'R$ 19,90 por mês' },
