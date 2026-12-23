@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-fOaoYw6yFPhwHud8ii70lwasZLQY31dMRYp0ff1REi8='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-noHWDw9AiRicBChH/velPpI05/btGzZgg0sogL+GSj8='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://valhalla1.openstreetmap.de; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#171B22">
 <meta name="color-scheme" content="light">
@@ -101,6 +101,26 @@ main{max-width:960px;margin:0 auto;padding:16px 14px calc(40px + var(--barra))}
 .painel-contas .saiu span::before{content:"− ";color:#FF9C94;font-weight:900}
 .painel .btn-link{display:block;width:100%;color:#fff;margin-top:8px}
 
+.lista-pracas,.lista-limites,.lista-comparar,.frases{list-style:none;margin:0 0 12px;padding:0}
+.lista-pracas li,.lista-limites li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 14px;padding:10px 0;border-top:1px solid var(--borda)}
+.lista-pracas li:first-child,.lista-limites li:first-child{border-top:0}
+.lista-pracas li>span,.lista-limites li>span{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+.lista-pracas li>strong{white-space:nowrap}
+.lista-pracas .total{border-top:3px solid var(--asfalto);font-size:21px;font-weight:800}
+.lista-pracas .bom strong{color:var(--verde)}.lista-pracas .ruim strong{color:var(--vermelho)}
+.lista-pracas .fora span{text-decoration:line-through;color:var(--texto3)}
+.lista-limites li{border-color:currentColor}.lista-limites a{padding:10px 0;font-weight:800;color:inherit}
+.rota-ped,#v-rota .cartao-mini{margin:12px 0}
+.recomendacao{border-left:8px solid var(--faixa);background:var(--asfalto);color:#fff;border-radius:10px;padding:14px 16px;margin:14px 0}
+.recomendacao p{margin:0 0 8px}.recomendacao p:last-child{margin:0}
+.nota-viagem{font-size:22px;font-weight:800}
+.lista-comparar li{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;border:3px solid var(--borda);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.lista-comparar li>strong,.lista-comparar em{grid-column:1/-1}
+.lista-comparar span{color:var(--texto2)}.lista-comparar b{display:block;font-size:21px;color:var(--texto)}
+.lista-comparar em{font-style:normal;font-weight:800}
+.lista-comparar .mais em{color:var(--vermelho)}.lista-comparar .menos em{color:var(--verde)}
+.frases li{padding:6px 0}
+.viagem-andando{border-color:var(--verde)}
 .lista-datas{list-style:none;margin:0 0 10px;padding:0}
 .lista-datas li{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--borda)}
 .lista-datas li:first-child{border-top:0;padding-top:0}
@@ -278,6 +298,7 @@ details.mais[open]>summary{margin-bottom:8px}
 
 /* ---------- DAS ---------- */
 .das-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+@media (max-width:359px){.das-grade{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:720px){.das-grade{grid-template-columns:repeat(4,1fr)}}
 .das-mes{
   min-height:100px;border-radius:14px;border:2px solid var(--borda-forte);background:#fff;color:var(--texto);
@@ -519,7 +540,7 @@ input::placeholder{color:#64748B;opacity:1}
    CONSTANTES
    ========================================================= */
 var CHAVE = 'boleia-v1';
-var APP_NOME = 'Boleia', VERSAO_APP = '20261223105504', PASSOS_ATALHO = {"android": "<ol class=\"atalho-passos\"><li><p>No alto da tela, à direita, toque nos <strong>três pontinhos ⋮</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Chrome com os três pontinhos marcados no alto, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"16\" y=\"22\" width=\"162\" height=\"28\" rx=\"14\" fill=\"#E2E8F0\"/><text x=\"30\" y=\"41\" font-size=\"13\" fill=\"#0F172A\">engtrevis.github.io</text><circle cx=\"208\" cy=\"36\" r=\"21\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><circle cx=\"208\" cy=\"26\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"36\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"46\" r=\"3.6\" fill=\"#0F172A\"/><rect x=\"22\" y=\"74\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"92\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"110\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Na lista, toque em <strong>\"Adicionar à tela inicial\"</strong> (em alguns celulares está escrito \"Instalar app\")</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar à tela inicial marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à tela inicial</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Instalar\"</strong> ou <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Instalar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"128\" y=\"80\" width=\"96\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"176.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Instalar</text></svg></li></ol>", "samsung": "<ol class=\"atalho-passos\"><li><p>Embaixo da tela, à direita, toque nos <strong>três risquinhos ☰</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do navegador da Samsung com os três risquinhos marcados embaixo, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"208\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g stroke=\"#0F172A\" stroke-width=\"3.5\" stroke-linecap=\"round\"><path d=\"M199 97h18M199 104h18M199 111h18\"/></g></svg></li><li><p>Toque em <strong>\"Adicionar página a\"</strong> e depois em <strong>\"Tela inicial\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar página a marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar página a</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>", "iphone": "<ol class=\"atalho-passos\"><li><p>Toque no botão <strong>Compartilhar</strong>: o quadrado com a seta para cima. Se ele não aparecer, toque antes nos <strong>três pontinhos •••</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Safari com o botão Compartilhar marcado embaixo: um quadrado com uma seta para cima\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#1D4ED8\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M115 101h-4v16h18v-16h-4M120 109v-17M115 97l5-5 5 5\"/></g><g fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M34 96l-7 8 7 8M206 96l7 8-7 8\"/></g></svg></li><li><p>Arraste a lista para cima e toque em <strong>\"Adicionar à Tela de Início\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Lista com a opção Adicionar à Tela de Início marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à Tela de Início</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>"};
+var APP_NOME = 'Boleia', VERSAO_APP = '20261223112007', PASSOS_ATALHO = {"android": "<ol class=\"atalho-passos\"><li><p>No alto da tela, à direita, toque nos <strong>três pontinhos ⋮</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Chrome com os três pontinhos marcados no alto, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"16\" y=\"22\" width=\"162\" height=\"28\" rx=\"14\" fill=\"#E2E8F0\"/><text x=\"30\" y=\"41\" font-size=\"13\" fill=\"#0F172A\">engtrevis.github.io</text><circle cx=\"208\" cy=\"36\" r=\"21\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><circle cx=\"208\" cy=\"26\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"36\" r=\"3.6\" fill=\"#0F172A\"/><circle cx=\"208\" cy=\"46\" r=\"3.6\" fill=\"#0F172A\"/><rect x=\"22\" y=\"74\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"92\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"110\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Na lista, toque em <strong>\"Adicionar à tela inicial\"</strong> (em alguns celulares está escrito \"Instalar app\")</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar à tela inicial marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à tela inicial</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Instalar\"</strong> ou <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Instalar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"128\" y=\"80\" width=\"96\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"176.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Instalar</text></svg></li></ol>", "samsung": "<ol class=\"atalho-passos\"><li><p>Embaixo da tela, à direita, toque nos <strong>três risquinhos ☰</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do navegador da Samsung com os três risquinhos marcados embaixo, à direita\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"208\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g stroke=\"#0F172A\" stroke-width=\"3.5\" stroke-linecap=\"round\"><path d=\"M199 97h18M199 104h18M199 111h18\"/></g></svg></li><li><p>Toque em <strong>\"Adicionar página a\"</strong> e depois em <strong>\"Tela inicial\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Menu com a opção Adicionar página a marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar página a</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>", "iphone": "<ol class=\"atalho-passos\"><li><p>Toque no botão <strong>Compartilhar</strong>: o quadrado com a seta para cima. Se ele não aparecer, toque antes nos <strong>três pontinhos •••</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Tela do Safari com o botão Compartilhar marcado embaixo: um quadrado com uma seta para cima\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"22\" y=\"20\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"38\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"22\" y=\"56\" width=\"196\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><path d=\"M3 82h234\" stroke=\"#E2E8F0\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"104\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#1D4ED8\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M115 101h-4v16h18v-16h-4M120 109v-17M115 97l5-5 5 5\"/></g><g fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M34 96l-7 8 7 8M206 96l7 8-7 8\"/></g></svg></li><li><p>Arraste a lista para cima e toque em <strong>\"Adicionar à Tela de Início\"</strong></p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Lista com a opção Adicionar à Tela de Início marcada\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><rect x=\"54\" y=\"18\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"54\" y=\"34\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/><rect x=\"12\" y=\"50\" width=\"216\" height=\"42\" rx=\"10\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"3\" stroke-linecap=\"round\"><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M34 66v10M29 71h10\"/></g><text x=\"54\" y=\"76\" font-size=\"14.5\" font-weight=\"800\" fill=\"#0F172A\">Adicionar à Tela de Início</text><rect x=\"54\" y=\"102\" width=\"120\" height=\"9\" rx=\"4\" fill=\"#E2E8F0\"/></svg></li><li><p>Toque em <strong>\"Adicionar\"</strong>. Pronto: o ícone do caminhão fica junto dos outros aplicativos</p><svg class=\"atalho-desenho\" viewBox=\"0 0 240 130\" role=\"img\" aria-label=\"Janela com o ícone do Boleia e o botão Adicionar\" font-family=\"system-ui,-apple-system,Roboto,Arial,sans-serif\"><rect x=\"3\" y=\"3\" width=\"234\" height=\"124\" rx=\"14\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\"3\"/><svg x=\"22\" y=\"22\" width=\"46\" height=\"46\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" fill=\"#171B22\"/><path d=\"M150 512 220 330h72l70 182z\" fill=\"#2A303B\"/><path d=\"M247 512l3-46h12l3 46zM251 440l2-30h6l2 30z\" fill=\"#FFC400\"/><rect x=\"132\" y=\"70\" width=\"248\" height=\"60\" rx=\"16\" fill=\"#1D4ED8\"/><g fill=\"#FFC400\"><circle cx=\"168\" cy=\"92\" r=\"9\"/><circle cx=\"212\" cy=\"92\" r=\"9\"/><circle cx=\"256\" cy=\"92\" r=\"9\"/><circle cx=\"300\" cy=\"92\" r=\"9\"/><circle cx=\"344\" cy=\"92\" r=\"9\"/></g><path d=\"M66 150h34v96H78a12 12 0 0 1-12-12zM412 150h34v84a12 12 0 0 1-12 12h-22z\" fill=\"#fff\"/><path d=\"M124 112h264a24 24 0 0 1 24 24v240H100V136a24 24 0 0 1 24-24z\" fill=\"#2E6BFF\"/><path d=\"M126 134h260v24H126z\" fill=\"#FFC400\"/><path d=\"M126 158h260v72H126z\" fill=\"#0E1116\"/><path d=\"M136 166h114v56H136zM262 166h114v56H262z\" fill=\"#BFDDFF\"/><path d=\"M182 250h148l-10 118H192z\" fill=\"#fff\"/><path d=\"M202 272h108M203 296h106M205 320h102M207 344h98\" stroke=\"#171B22\" stroke-width=\"11\"/><rect x=\"110\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"344\" y=\"300\" width=\"58\" height=\"42\" rx=\"10\" fill=\"#FFF3B8\"/><rect x=\"84\" y=\"366\" width=\"344\" height=\"48\" rx=\"12\" fill=\"#fff\"/><rect x=\"212\" y=\"376\" width=\"88\" height=\"28\" rx=\"4\" fill=\"#171B22\"/><path d=\"M112 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8zM336 414h64v30a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z\" fill=\"#07090C\"/></svg><text x=\"80\" y=\"51\" font-size=\"19\" font-weight=\"800\" fill=\"#0F172A\">Boleia</text><rect x=\"122\" y=\"80\" width=\"102\" height=\"36\" rx=\"18\" fill=\"#1D4ED8\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"173.0\" y=\"104\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Adicionar</text></svg></li></ol>"};
 var ICONES = {"camera": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 8a2 2 0 0 1 2-2h2.500L9 3.500h6L16.500 6H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/></svg>", "rota": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"6\" cy=\"19\" r=\"2.500\"/><path d=\"M18 9.500s4-3.300 4-5.500a4 4 0 0 0-8 0c0 2.200 4 5.500 4 5.500z\" transform=\"translate(0 1.500)\"/><path d=\"M8.500 19H16a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h2\"/></svg>", "relogio": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9.500\"/><path d=\"M12 6.500V12l3.500 2.500\"/></svg>"};
 var UFS = ['AC','AL','AM','AP','BA','CE','DF','ES','GO','MA','MG','MS','MT','PA','PB','PE','PI','PR','RJ','RN','RO','RR','RS','SC','SE','SP','TO'];
 var TETO_ANUAL = 251600;
@@ -718,7 +739,7 @@ function padrao(){
     ultimoBackup: '',
     ultimaNuvem: '',
     nome: '',
-    perfil: { modelo:'', ano:null, uf:'', pneus:10 },
+    perfil: { modelo:'', ano:null, uf:'', pneus:10, eixos:null, altura:null, largura:null, cienteRota:0 },
     custos: normalizarCustos(null),
     apagados: {},
     secUpd: {},
@@ -808,6 +829,8 @@ function normalizar(o){
     d.perfil.ano = (+o.perfil.ano >= 1950 && +o.perfil.ano <= 2100) ? +o.perfil.ano : null;
     d.perfil.uf = UFS.indexOf(o.perfil.uf) >= 0 ? o.perfil.uf : '';
     d.perfil.pneus = (+o.perfil.pneus >= 4 && +o.perfil.pneus <= 40) ? Math.round(+o.perfil.pneus) : 10;
+    d.perfil.eixos = numV(o.perfil.eixos, 2, 12); d.perfil.altura = numV(o.perfil.altura, 1.5, 7); d.perfil.largura = numV(o.perfil.largura, 1.5, 7);
+    d.perfil.cienteRota = quandoUpd(o.perfil.cienteRota) || 0;
   }
   ['apagados','secUpd'].forEach(function(k){
     if (o[k] && typeof o[k] === 'object') Object.keys(o[k]).forEach(function(id){ if (+o[k][id] > 0) d[k][id] = quandoUpd(o[k][id]); });
@@ -1112,6 +1135,7 @@ function renderInicio(){
     '<div class="painel-contas"><div class="entrou"><span>Fretes</span><b>' + brl(fretes) + '</b></div><div class="saiu"><span>Gastos</span><b>' + brl(gastos) + '</b></div></div>' +
     (doMes.length ? '<button type="button" class="btn-link" data-acao="ver-caderno-mes">Ver as anotações do mês</button>' : '') +
   '</section>';
+  h += andandoHtml();
   h += '<div class="acoes-topo">' +
     '<div class="acao-foto">' +
       '<button type="button" class="btn btn-placa placa-azul btn-largo" data-acao="foto-recibo">' + ICONES.camera + '<span>Foto do recibo<small>o aplicativo lê o valor sozinho</small></span></button>' +
@@ -1422,6 +1446,10 @@ function renderCaminhao(){
     '<div class="grade-2">' +
       '<div class="campo"><label for="c-uf">Estado do caminhão</label><select class="largo" id="c-uf"><option value="">Escolha</option>' + UFS.map(function(u){ return '<option' + (p.uf === u ? ' selected' : '') + '>' + u + '</option>'; }).join('') + '</select></div>' +
       campoTexto('c-pneus', 'Quantos pneus', p.pneus || 10, '', ' inputmode="numeric" maxlength="2"') +
+    '</div>' +
+    '<div class="grade-2">' +
+      campoTexto('c-eixos', 'Quantos eixos (para o pedágio)', p.eixos || '', 'Ex.: 3', ' inputmode="numeric" maxlength="2"') +
+      campoTexto('c-altura', 'Altura mais usada, com carga (metros)', p.altura ? fmtNum(p.altura, 2) : '', 'Ex.: 4,20', ' inputmode="decimal" maxlength="5"') +
     '</div>' +
     '<div class="campo"><label for="c-km">KM atual do odômetro</label>' +
       '<input type="text" id="c-km" inputmode="numeric" placeholder="Ex.: 412.800" value="' + (c.km !== null ? milhar(c.km) : '') + '">' +
@@ -1872,6 +1900,8 @@ function salvarCaminhao(){
     var an = lerInteiro($('#c-ano').value); pf.ano = (an >= 1950 && an <= new Date().getFullYear() + 1) ? an : null;
     pf.uf = $('#c-uf').value || '';
     var pn = lerInteiro($('#c-pneus').value); pf.pneus = (pn >= 4 && pn <= 40) ? pn : 10;
+    pf.eixos = numV(lerInteiro($('#c-eixos').value), 2, 12);
+    var al = lerValor($('#c-altura').value); pf.altura = isNaN(al) ? null : numV(al >= 100 ? al / 100 : al, 1.5, 7);
     salvar(); render(); toast('Dados do caminhão salvos');
   }
   if (km !== null && c.km !== null && km < c.km){
@@ -2980,6 +3010,16 @@ document.addEventListener('click', function(e){
     case 'relatorio-baixar': baixarRelatorio(); break;
     case 'viagem': VIAGEM = null; abrirViagem(); break;
     case 'viagem-mudar': abrirViagem(VIAGEM); break;
+    case 'rota-calcular': calcularRotaTela(); break;
+    case 'viagem-comecar': comecarViagem(id); break;
+    case 'viagem-comecar-ok': confirmarComeco(); break;
+    case 'viagem-chegar': chegarViagem(id); break;
+    case 'viagem-chegar-ok': confirmarChegada(); break;
+    case 'viagem-resultado': mostrarPrevistoReal(id); break;
+    case 'viagem-item': alternarItem(id, v); break;
+    case 'viagem-consumo': usarConsumo(+v); break;
+    case 'viagem-vale': FORM.vale = v; $$('[data-acao="viagem-vale"]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-valor') === v)); }); break;
+    case 'compartilhar-resultado': mandarWhats(textoResultado(id)); break;
     case 'viagem-proximo': viagemPasso(FORM.passo + 1); break;
     case 'viagem-voltar': viagemPasso(FORM.passo - 1); break;
     case 'viagem-quando': FORM.quando = v; atualizarQuando(); break;
@@ -3071,12 +3111,14 @@ document.addEventListener('click', function(e){
 });
 document.addEventListener('input', function(e){
   if (e.target.matches && e.target.matches('[data-dinheiro]')) atualizarPrevia(e.target);
+  if (e.target.id === 'v-origem' || e.target.id === 'v-destino') sugerirCidades(e.target);
 });
 document.addEventListener('change', function(e){
   var t = e.target;
   if (t.id === 'seletorAno'){ UI.ano = +t.value; render(); toast('Mostrando o ano de ' + UI.ano); }
   else if (t.id === 'arquivoImport'){ importarArquivos(t.files); }
   else if (t.id === 'cfg-galeria'){ S.fotoNaGaleria = t.checked; salvar(); toast(t.checked ? 'As fotos também vão para a pasta Download.' : 'As fotos ficam só dentro do app.'); }
+  else if (['v-altura', 'v-largura', 'v-eixos'].indexOf(t.id) >= 0) conferirRota();
   else if (t.id === 'fotoCamera' || t.id === 'fotoGaleria'){ processarFoto(t.files && t.files[0]); }
   else if (t.matches && t.matches('[data-check]')){
     var k = t.getAttribute('data-check');
@@ -3097,7 +3139,7 @@ window.addEventListener('storage', function(e){
 });
 document.addEventListener('change', function(e){ if (e.target.id === 'l-ver') $('#l-senha').type = e.target.checked ? 'text' : 'password'; });
 
-if (window.__TESTE__) window.__boleia = { fotoLer:fotoLer, impostoAnual:impostoAnual, contaEstadia:contaEstadia, normalizar:normalizar, celCsv:celCsv, lerFoto:function(i, p){ return lerFoto(i, p || function(){}); }, carregarImagem:carregarImagem, iniciarOCR:iniciarOCR, planoAtivo:planoAtivo, atualizarPlano:atualizarPlano, NUVEM:NUVEM, fbBanco:function(c, o){ return fbBanco(c, o); }, fotoParaNuvem:function(b){ return fotoParaNuvem(b); }, sincronizar:sincronizar, custoPorKm:custoPorKm, contaFrete:contaFrete, agendaViagem:agendaViagem, contaViagem:contaViagem, salvar:function(){ salvar(); }, estado:function(){ return S; } };
+if (window.__TESTE__) window.__boleia = { compararViagem:compararViagem, pedagioDaRota:pedagioDaRota, acharCidade:acharCidade, consumoDasViagens:consumoDasViagens, fotoLer:fotoLer, impostoAnual:impostoAnual, contaEstadia:contaEstadia, normalizar:normalizar, celCsv:celCsv, lerFoto:function(i, p){ return lerFoto(i, p || function(){}); }, carregarImagem:carregarImagem, iniciarOCR:iniciarOCR, planoAtivo:planoAtivo, atualizarPlano:atualizarPlano, NUVEM:NUVEM, fbBanco:function(c, o){ return fbBanco(c, o); }, fotoParaNuvem:function(b){ return fotoParaNuvem(b); }, sincronizar:sincronizar, custoPorKm:custoPorKm, contaFrete:contaFrete, agendaViagem:agendaViagem, contaViagem:contaViagem, salvar:function(){ salvar(); }, estado:function(){ return S; } };
 /* Recarregou com a "página extra" do botão voltar por cima: só tira a marca, sem voltar
    (voltar aqui podia levar para fora do app quando ele é a primeira página aberta) */
 try { if (history.state && history.state.cadernoGuarda) history.replaceState(null, ''); } catch (e) {}
@@ -3813,7 +3855,7 @@ var SIM;   /* última simulação desta sessão */
 function numOuNulo(v, min, max){ if (v === null || v === undefined || v === '') return null; v = +v; return (isFinite(v) && v >= min && v <= max) ? v : null; }
 function normalizarCustos(o){
   /* função (e não variável) porque roda antes deste trecho do arquivo ser lido */
-  var c = { dieselPreco:null, consumo:null, pneuPreco:null, pneuVidaKm:null, pneuRecap:null, kmMes:null, oficinaMes:null, fixosMes:null };
+  var c = { dieselPreco:null, consumo:null, pneuPreco:null, pneuVidaKm:null, pneuRecap:null, kmMes:null, oficinaMes:null, fixosMes:null, perdaAno:null };
   if (!o || typeof o !== 'object') return c;
   c.dieselPreco = numOuNulo(o.dieselPreco, 0.5, 30);
   c.consumo     = numOuNulo(o.consumo, 0.5, 20);
@@ -3823,6 +3865,7 @@ function normalizarCustos(o){
   c.kmMes       = numOuNulo(o.kmMes, 100, 50000);
   c.oficinaMes  = numOuNulo(o.oficinaMes, 0, 200000);
   c.fixosMes    = numOuNulo(o.fixosMes, 0, 200000);
+  c.perdaAno    = numOuNulo(o.perdaAno, 0, 500000);
   return c;
 }
 function fmtNum(v, casas){
@@ -3911,6 +3954,8 @@ function custoPorKm(){
     { id:'fixos', nome:'Seguro, documentos e DAS', icone:'🛡️', v: (fixos.v !== null && kmMes.v) ? fixos.v / kmMes.v : null, fonte: fonteDe(fixos, kmMes),
       det: (fixos.v !== null ? brl(fixos.v) + ' por mês' : 'falta o gasto por mês') + ', ' + (kmMes.v ? fmtNum(kmMes.v, 0) + ' km por mês' : 'falta quantos km roda por mês') }
   ];
+  /* perda de valor do caminhão: só entra se o motorista informar */
+  if (c.perdaAno && kmMes.v) itens.push({ id:'perda', nome:'Perda de valor do caminhão', icone:'📉', v:c.perdaAno / 12 / kmMes.v, fonte:'digitado', det:brl(c.perdaAno) + ' por ano, ' + fmtNum(kmMes.v, 0) + ' km por mês' });
   var total = itens.reduce(function(t, i){ return t + (i.v || 0); }, 0);
   return { itens:itens, total:total, faltam:itens.filter(function(i){ return i.v === null; }), cons:cons, preco:preco, kml:kml, kmMes:kmMes, oficina:oficina, fixos:fixos };
 }
@@ -3992,6 +4037,7 @@ function abrirCustos(){
     campoNumero('k-kmmes', 'Quantos km roda por mês', c.kmMes, sugestaoCaderno(kmMesDoCaderno(), function(x){ return fmtNum(x, 0); }) || 'Ex.: 8.000') +
     campoNumero('k-oficina', 'Oficina, peças e óleo por mês (R$)', c.oficinaMes, sugestaoCaderno(gastoMesDoCaderno(['oficina']), function(x){ return fmtNum(x, 2); }) || 'Ex.: 1.200,00', '', true) +
     campoNumero('k-fixos', 'Seguro, rastreador, documentos e DAS por mês (R$)', c.fixosMes, sugestaoCaderno(gastoMesDoCaderno(['seguro','documentos','das']), function(x){ return fmtNum(x, 2); }) || 'Ex.: 900,00', '', true) +
+    campoNumero('k-perda', 'Quanto o caminhão perde de valor por ano (R$)', c.perdaAno, 'Ex.: 15.000,00', 'Compare o preço dele hoje com o de um ano mais velho. Se não souber, deixe em branco.', true) +
     '<div id="k-erro" class="erro" role="alert"></div>' +
     '<div class="modal-botoes fixo">' +
       '<button type="button" class="btn btn-azul btn-largo" data-acao="custos-salvar">✓ Salvar custos</button>' +
@@ -4013,7 +4059,8 @@ function salvarCustos(){
     pneuRecap:   lerCampoNum('k-recap', 0, 20000, 'Recapagem', e),
     kmMes:       lerCampoNum('k-kmmes', 100, 50000, 'Km por mês', e),
     oficinaMes:  lerCampoNum('k-oficina', 0, 200000, 'Oficina por mês', e),
-    fixosMes:    lerCampoNum('k-fixos', 0, 200000, 'Seguro e documentos por mês', e)
+    fixosMes:    lerCampoNum('k-fixos', 0, 200000, 'Seguro e documentos por mês', e),
+    perdaAno:    lerCampoNum('k-perda', 0, 500000, 'Perda de valor por ano', e)
   };
   if ((n.pneuPreco && !n.pneuVidaKm) || (!n.pneuPreco && n.pneuVidaKm)) e.push('Para os pneus, preencha o preço e quantos km ele roda (os dois).');
   if (e.length) return mostrarErro('k-erro', e);
@@ -4223,9 +4270,12 @@ function contaViagem(e, ck){
   var d1 = new Date(ag.chegada.getFullYear(), ag.chegada.getMonth(), ag.chegada.getDate());
   var dias = Math.round((d1 - d0) / 864e5) + 1;
   var comida = r2((e.porDia || 0) * dias);
-  var dinheiro = r2((diesel || 0) + (e.ped || 0) + comida);
+  var dinheiro = r2((diesel || 0) + (e.vale ? 0 : (e.ped || 0)) + comida + (e.extra || 0));
+  /* desgaste: não sai do bolso na viagem, mas chega (pneus, oficina, seguro, perda de valor) */
+  var desgaste = ck.itens.filter(function(i){ return i.id !== 'diesel' && i.v !== null; }).map(function(i){ return { nome:i.nome, icone:i.icone, valor:r2(i.v * e.km) }; });
+  var gasta = r2(desgaste.reduce(function(t, i){ return t + i.valor; }, 0));
   return { horas:horas, ag:ag, litros:litros, diesel:diesel, dias:dias, comida:comida, dinheiro:dinheiro,
-           custoCaminhao: r2(ck.total * e.km) };
+           desgaste:desgaste, gasta:gasta, custo:r2(dinheiro + gasta), faltam:ck.itens.filter(function(i){ return i.id !== 'diesel' && i.v === null; }) };
 }
 
 function dataHoraLocal(d){ return isoDe(d) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
@@ -4240,6 +4290,9 @@ function normalizarViagem(v){
   var km = numV(v.km, 1, 10000); if (!km) return null;
   return { id:idLimpo(v.id), origem:str(v.origem), destino:str(v.destino), km:Math.round(km), saida:String(v.saida).slice(0, 16),
            vel:numV(v.vel, 20, 90), kml:numV(v.kml, 0.8, 15), preco:numV(v.preco, 0.5, 30), ped:numV(v.ped, 0, 100000), porDia:numV(v.porDia, 0, 10000),
+           eixos:numV(v.eixos, 2, 12), altura:numV(v.altura, 1.5, 7), largura:numV(v.largura, 1.5, 7), extra:numV(v.extra, 0, 100000), frete:numV(v.frete, 0, 10000000), vale:v.vale === true,
+           rota:normalizarRota(v.rota), ini:normalizarPonto(v.ini), fim:normalizarPonto(v.ini) ? normalizarPonto(v.fim) : null, prev:normalizarPrevisto(v.prev),
+           fora:Array.isArray(v.fora) ? v.fora.map(idLimpo).filter(Boolean).slice(0, 200) : [],
            criado:+v.criado || 0, upd:quandoUpd(v.upd) || quandoUpd(v.criado) || 1 };
 }
 
@@ -4255,7 +4308,7 @@ function linkWazeIr(destino){ return 'https://waze.com/ul?q=' + encodeURICompone
 function abrirViagem(base){
   var ck = custoPorKm(), v = base || VIAGEM || {};
   var saida = dataDeLocal(v.saida) || null;
-  FORM = { tipo:'viagem', passo:1, id: v.id || null, quando: saida ? 'outro' : 'agora' };
+  FORM = { tipo:'viagem', passo:1, id: v.id || null, quando: saida ? 'outro' : 'agora', vale: v.vale ? 'sim' : 'nao', rota: v.rota || null };
   var amanha = new Date(); amanha.setDate(amanha.getDate() + 1); amanha.setHours(5, 0, 0, 0);
   var kmlCad = ck.kml.v, precoCad = ck.preco.v;
   function txt(x){ return (x === null || x === undefined) ? '' : x; }
@@ -4266,15 +4319,17 @@ function abrirViagem(base){
 
     '<div class="passo-wiz" data-passo="1">' +
       '<h3 class="pergunta">Para onde você vai?</h3>' +
-      campoTexto('v-origem', 'Saindo de (cidade e estado)', v.origem || '', 'Ex.: Ribeirão Preto, SP') +
-      campoTexto('v-destino', 'Indo para (cidade e estado)', v.destino || '', 'Ex.: Porto Alegre, RS') +
-      '<p class="ajuda">Escreva o estado junto (SP, RS...). Assim o mapa acha a cidade certa.</p>' +
+      campoTexto('v-origem', 'Saindo de (cidade e estado)', v.origem || '', 'Ex.: Ribeirão Preto, SP', ' list="lista-cidades"') +
+      campoTexto('v-destino', 'Indo para (cidade e estado)', v.destino || '', 'Ex.: Porto Alegre, RS', ' list="lista-cidades"') +
+      '<p class="ajuda">Escreva o estado junto (SP, RS...). Assim o mapa acha a cidade certa.</p><datalist id="lista-cidades"></datalist>' +
     '</div>' +
 
     '<div class="passo-wiz" data-passo="2" hidden>' +
-      '<h3 class="pergunta">Quantos km tem a viagem?</h3>' +
+      '<h3 class="pergunta">Qual é o caminho?</h3>' +
+      (rotaLigada() ? campoMedidas(v) + '<button type="button" class="btn btn-azul btn-largo" id="v-calc-rota" data-acao="rota-calcular">🛣️ Calcular km, pedágio e altura</button>' +
+        '<p class="ajuda">Precisa de internet. Ou digite os km aqui embaixo.</p><div id="v-rota" aria-live="polite"></div>' : '') +
       '<a class="btn btn-claro btn-largo" id="v-ver-km" href="#" target="_blank" rel="noopener">🗺️ Ver os km no Google Maps</a>' +
-      '<p class="ajuda">O Google Maps vai abrir com o caminho. Veja os km que aparecem embaixo, volte para o Boleia e digite aqui.</p>' +
+      '<p class="ajuda">No Google Maps, veja os km que aparecem embaixo, volte para o Boleia e digite aqui.</p>' +
       campoNumero('v-km', 'Km da viagem', v.km || '', 'Ex.: 1.250') +
     '</div>' +
 
@@ -4290,8 +4345,14 @@ function abrirViagem(base){
 
     '<div class="passo-wiz" data-passo="4" hidden>' +
       '<h3 class="pergunta">Gastos da viagem <small>(se não souber, deixe em branco)</small></h3>' +
+      '<div id="v-ped-info"></div>' +
       campoDinheiro('v-ped', 'Pedágio da viagem (na categoria do seu caminhão)', txt(v.ped), '', 'Ex.: 480,00') +
+      '<fieldset class="campo"><legend>Quem contratou já pagou o vale-pedágio?</legend><div class="escolhas">' +
+        '<button type="button" class="escolha escolha-sim" data-acao="viagem-vale" data-valor="sim" aria-pressed="' + (v.vale === true) + '"><span class="ico" aria-hidden="true">✅</span><span>Sim</span></button>' +
+        '<button type="button" class="escolha escolha-nao" data-acao="viagem-vale" data-valor="nao" aria-pressed="' + (v.vale !== true) + '"><span class="ico" aria-hidden="true">✋</span><span>Não, eu pago</span></button></div></fieldset>' +
       campoDinheiro('v-dia', 'Comida e banho por dia', txt(v.porDia), 'O que você costuma gastar num dia de estrada.', 'Ex.: 100,00') +
+      campoDinheiro('v-extra', 'Arla, chapa, balsa, estacionamento e outros', txt(v.extra), '', 'Ex.: 150,00') +
+      campoDinheiro('v-frete', 'Quanto vai receber de frete', txt(v.frete), 'Para mostrar quanto sobra.', 'Ex.: 6.500,00') +
       /* se o caderno ainda não sabe o diesel, os campos ficam abertos: sem eles a conta sai sem o diesel */
       '<details class="mais"' + (v.vel || v.kml || v.preco || !kmlCad || !precoCad ? ' open' : '') + '><summary>⚙️ Velocidade e diesel <small>' +
         (kmlCad && precoCad ? '(já vem do seu caderno)' : '(preencha: o caderno ainda não sabe)') + '</small></summary>' +
@@ -4307,7 +4368,18 @@ function abrirViagem(base){
       '<button type="button" class="btn btn-azul btn-largo" data-acao="viagem-proximo" id="v-prox">Próximo →</button>' +
       '<button type="button" class="btn btn-claro btn-largo" data-acao="viagem-voltar" id="v-volta" hidden>← Voltar</button>' +
     '</div>');
+  if (v.rota && rotaLigada()) mostrarRotaTela(v.rota, v.eixos || S.perfil.eixos || 2);
   atualizarQuando();
+}
+function saidaDoForm(){
+  if (FORM.quando === 'outro') return dataDeLocal($('#v-saida').value) || new Date();
+  var s = new Date(); if (FORM.quando === 'amanha') s.setDate(s.getDate() + 1); return s;
+}
+function pedInfo(){
+  var m = rotaLigada() ? lerMedidas() : {}, o = $('#v-origem').value.trim(), d = $('#v-destino').value.trim(), r = rotaValida(FORM.rota, o, d, m), ex = m.eixos || S.perfil.eixos || 2, p = pedagioDaRota(r, ex, saidaDoForm()), u = ultimoPedagio(o, d), h = '';
+  if (p && p.pracas) h += '<div class="alerta alerta-azul"><p>🛣️ Pedágio estimado: <strong>' + brl(p.valor) + '</strong> (' + p.pracas + (p.pracas > 1 ? ' praças' : ' praça') + ' × ' + ex + ' eixos)' + (p.semTarifa ? ', mais ' + p.semTarifa + ' sem valor no mapa' : '') + '. Se deixar em branco, uso este valor.</p></div>';
+  if (u) h += '<p class="ajuda">Na última vez nesta rota, você anotou <strong>' + brl(u.valor) + '</strong> de pedágio (' + fmtData(u.data) + ').</p>';
+  $('#v-ped-info').innerHTML = h;
 }
 function atualizarQuando(){
   $$('[data-acao="viagem-quando"]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-valor') === FORM.quando)); });
@@ -4316,7 +4388,7 @@ function atualizarQuando(){
 function validarPasso(n){
   var err = [];
   if (n === 1 && !$('#v-destino').value.trim()) err.push('Escreva para onde você vai. Exemplo: Porto Alegre, RS');
-  if (n === 2){ var km = lerInteiro($('#v-km').value); if (!(km > 0 && km <= 10000)) err.push('Digite os km da viagem (entre 1 e 10.000). Se não souber, toque em "Ver os km no Google Maps".'); }
+  if (n === 2){ var km = lerInteiro($('#v-km').value); if (!(km > 0 && km <= 10000)) err.push('Digite os km da viagem (entre 1 e 10.000). Se não souber, toque em "Ver os km no Google Maps".'); if (rotaLigada()){ var md = lerMedidas(); if (($('#v-eixos').value || '').trim() && !md.eixos) err.push('Confira os eixos: de 2 a 12.'); if (($('#v-altura').value || '').trim() && !md.altura) err.push('Confira a altura, em metros. Exemplo: 4,20'); } }
   if (n === 3 && FORM.quando === 'outro' && !dataDeLocal($('#v-saida').value)) err.push('Escolha o dia e a hora da saída.');
   if (n === 4){
     var vel = lerValor($('#v-vel').value), kml = lerValor($('#v-kml').value), pr = lerValor($('#v-preco').value);
@@ -4340,6 +4412,8 @@ function viagemPasso(n){
   $('#v-passo-barra').style.width = (n / 4 * 100) + '%';
   $('#v-prox').textContent = n === 4 ? '✓ Ver o plano da viagem' : 'Próximo →';
   $('#v-volta').hidden = n === 1;
+  if (n === 4) pedInfo();
+  if (n === 2) conferirRota();
   if (n === 2) $('#v-ver-km').href = linkMapsRota($('#v-origem').value.trim(), $('#v-destino').value.trim());
   var m = $('#modal'); if (m) m.scrollTop = 0;
   var foco = $('.passo-wiz[data-passo="' + n + '"] input'); if (foco && n !== 3) try { foco.focus(); } catch (e) {}
@@ -4351,7 +4425,9 @@ function lerViagemDoForm(){
   else if (FORM.quando === 'amanha'){ saida = new Date(); saida.setDate(saida.getDate() + 1); saida.setHours(5, 0, 0, 0); }
   else saida = dataDeLocal($('#v-saida').value);
   function n(id){ var x = lerValor($('#' + id).value); return isNaN(x) ? null : x; }
-  return normalizarViagem({ id: FORM.id || 'novo', origem:$('#v-origem').value.trim(), destino:$('#v-destino').value.trim(),
+  var md = rotaLigada() ? lerMedidas() : {}, velha = FORM.id ? viagemPorId(FORM.id) : null, rota = rotaValida(FORM.rota, $('#v-origem').value.trim(), $('#v-destino').value.trim(), md);
+  return normalizarViagem({ id: FORM.id || 'novo', eixos:md.eixos, altura:md.altura, largura:md.largura, extra:n('v-extra'), frete:n('v-frete'), vale:FORM.vale === 'sim', rota:rota,
+    ini:velha && velha.ini, fim:velha && velha.fim, prev:velha && velha.prev, fora:velha && velha.fora, origem:$('#v-origem').value.trim(), destino:$('#v-destino').value.trim(),
     km:lerInteiro($('#v-km').value), saida:dataHoraLocal(saida), vel:n('v-vel'), kml:n('v-kml'), preco:n('v-preco'), ped:n('v-ped'), porDia:n('v-dia') });
 }
 function calcularViagem(){
@@ -4365,8 +4441,10 @@ function calcularViagem(){
 }
 /* Junta o que ele digitou com o que o caderno sabe */
 function entradaDaViagem(v, ck){
+  var est = v.rota ? pedagioDaRota(v.rota, v.eixos || S.perfil.eixos || 2, dataDeLocal(v.saida)) : null;
   return { origem:v.origem, destino:v.destino, km:v.km, saida:dataDeLocal(v.saida), vel: v.vel || 60,
-           kml: v.kml || ck.kml.v, preco: v.preco || ck.preco.v, ped: v.ped || 0, porDia: v.porDia || 0 };
+           kml: v.kml || ck.kml.v, preco: v.preco || ck.preco.v, ped: v.ped !== null && v.ped !== undefined ? v.ped : (est ? est.valor : 0),
+           porDia: v.porDia || 0, extra: v.extra || 0, vale: !!v.vale, est: est, pedDoMapa: !(v.ped !== null && v.ped !== undefined) && !!(est && est.pracas) };
 }
 function mostrarViagem(v){
   var ck = custoPorKm(), e = entradaDaViagem(v, ck), r = contaViagem(e, ck);
@@ -4384,12 +4462,19 @@ function mostrarViagem(v){
     (rota ? '<p style="font-size:21px;font-weight:800">' + esc(rota) + ' · ' + fmtNum(e.km, 0) + ' km</p>' : '') +
     (guardada ? '<p class="selo-guardada">💾 Viagem guardada. Ela fica no Início até você apagar.</p>' : '') +
     '<div class="caixa-lucro caixa-azul"><span class="rotulo">💵 Leve pelo menos</span><span class="valor-gigante">' + brl(r.dinheiro) + '</span>' +
-      '<p style="margin:6px 0 0;font-size:19px">' + [semDiesel ? '' : 'diesel ' + brl(r.diesel), e.ped ? 'pedágio ' + brl(e.ped) : '', r.comida ? 'comida e banho ' + brl(r.comida) + ' (' + r.dias + (r.dias > 1 ? ' dias' : ' dia') + ')' : ''].filter(Boolean).join(' + ') + '</p></div>' +
+      '<p style="margin:6px 0 0;font-size:19px">' + [semDiesel ? '' : 'diesel ' + brl(r.diesel), e.ped && !e.vale ? 'pedágio ' + brl(e.ped) + (e.pedDoMapa ? ' (estimado)' : '') : '', r.comida ? 'comida e banho ' + brl(r.comida) + ' (' + r.dias + (r.dias > 1 ? ' dias' : ' dia') + ')' : '', e.extra ? 'outros ' + brl(e.extra) : ''].filter(Boolean).join(' + ') + '</p>' +
+      '<p style="margin:6px 0 0;font-size:18px">Com 10% de reserva para imprevisto: <strong>' + brl(r.dinheiro * 1.1) + '</strong></p></div>' +
+    (!e.ped && !(e.est && !e.est.pracas) ? '<div class="alerta alerta-ambar"><p>Falta o pedágio nesta conta. Se o caminho tem pedágio, toque em <strong>Mudar os números</strong>.</p></div>' : '') +
+    (e.pedDoMapa && e.est.semTarifa ? '<div class="alerta alerta-ambar"><p>⚠️ Há pedágio sem valor no mapa neste caminho. O total pode ser maior.</p></div>' : '') +
     (semDiesel ? '<div class="alerta alerta-ambar"><p>Falta o preço do diesel ou os km por litro, então o diesel não entrou na conta. Toque em <strong>Mudar os números</strong> e preencha no último passo.</p></div>' : '') +
     '<div class="grade-2 resumo-viagem">' +
       '<div class="cartao-mini"><span class="rotulo">⛽ Diesel</span><strong>' + (r.litros ? fmtNum(r.litros, 0) + ' litros' : '—') + '</strong>' + (e.kml ? '<small>' + fmtNum(e.kml, 2) + ' km por litro</small>' : '') + '</div>' +
       '<div class="cartao-mini"><span class="rotulo">🏁 Chegada</span><strong>' + fmtQuando(r.ag.chegada, ref) + '</strong><small>' + fmtHoras(r.horas) + ' dirigindo' + (r.ag.noites ? ', ' + r.ag.noites + (r.ag.noites > 1 ? ' noites' : ' noite') + ' de descanso' : '') + '</small></div>' +
     '</div>' +
+    custoViagemHtml(v, e, r) +
+    (v.rota ? '<details class="mais"' + (baixos(v.rota.lim, v.rota, 0).length ? ' open' : '') + '><summary>🛣️ Pedágio, altura e largura no caminho</summary>' + pedagioHtml(v.rota, v.eixos || S.perfil.eixos || 2, e.saida) + alturaHtml(v.rota) + '</details><p class="ajuda"><strong>Pedágio, altura e largura são só uma recomendação.</strong> Meça a carga e siga as placas da estrada.</p>' : '') +
+    (guardada && !v.ini ? '<button type="button" class="btn btn-verde btn-largo" data-acao="viagem-comecar" data-id="' + esc(v.id) + '">🚚 Comecei a viagem</button>' : '') +
+    (v.ini ? '<button type="button" class="btn btn-verde btn-largo" data-acao="viagem-resultado" data-id="' + esc(v.id) + '">📊 Previsto e real</button>' : '') +
     '<h3>▶ Seguir viagem</h3>' +
     '<div class="fila-botoes coluna">' +
       '<a class="btn btn-azul btn-largo" data-ir="maps" href="' + esc(linkMapsIr(e.destino)) + '" target="_blank" rel="noopener">🗺️ Ir com o Google Maps</a>' +
@@ -4409,7 +4494,18 @@ function mostrarViagem(v){
       '<button type="button" class="btn btn-claro btn-largo" data-acao="fechar-modal">Fechar</button>' +
     '</div>');
   FORM = { tipo:'resultado' };
-  VIAGEM._r = { dinheiro:r.dinheiro, litros:r.litros, chegada:fmtQuando(r.ag.chegada, ref), noites:r.ag.noites, km:e.km, rota:rota };
+  VIAGEM._r = { dinheiro:r.dinheiro, litros:r.litros, chegada:fmtQuando(r.ag.chegada, ref), noites:r.ag.noites, km:e.km, rota:rota, ped:e.vale ? 0 : e.ped, estimado:e.pedDoMapa };
+}
+/* Os dois montes: o que sai do bolso e o desgaste que chega depois */
+function custoViagemHtml(v, e, r){
+  var sobra = v.frete ? r2(v.frete - r.custo) : null;
+  return '<section class="custo-viagem"><h3>💰 Quanto a viagem custa de verdade</h3><ul class="lista-pracas">' +
+    '<li><span>💵 Sai do bolso na viagem</span><strong>' + brl(r.dinheiro) + '</strong></li>' +
+    r.desgaste.map(function(i){ return '<li><span>' + i.icone + ' ' + esc(i.nome) + ' <small>(para guardar)</small></span><strong>' + brl(i.valor) + '</strong></li>'; }).join('') +
+    '<li class="total"><span>Custo da viagem</span><strong>' + brl(r.custo) + '</strong></li>' +
+    (v.frete ? '<li><span>🚚 Frete</span><strong>' + brl(v.frete) + '</strong></li><li class="total ' + (sobra < 0 ? 'ruim' : 'bom') + '"><span>' + (sobra < 0 ? 'Falta' : 'Sobra de verdade') + '</span><strong>' + brl(Math.abs(sobra)) + '</strong></li>' : '') + '</ul>' +
+    (r.faltam.length ? '<p class="ajuda">⚠️ Ainda falta: ' + r.faltam.map(function(i){ return i.nome.toLowerCase(); }).join(', ') + '. O custo real é maior. Preencha na aba Caminhão, em <strong>Ajustar os custos</strong>.</p>' : '') +
+    '<p class="ajuda">O que está como <strong>para guardar</strong> não sai do bolso agora. Separe esse dinheiro para o pneu, a oficina e o seguro.' + (v.vale && e.ped ? ' O pedágio de ' + brl(e.ped) + ' ficou fora, porque quem contratou pagou.' : '') + '</p></section>';
 }
 function guardarViagem(){
   if (!VIAGEM) return;
@@ -4447,12 +4543,12 @@ function viagensHtml(){
   if (!S.viagens.length) return '';
   var agora = new Date(), lim = new Date(agora.getTime() - 864e5);
   var lista = S.viagens.slice().sort(function(a, b){ return a.saida < b.saida ? -1 : 1; });
-  var prox = lista.filter(function(v){ return dataDeLocal(v.saida) >= lim; });
-  var velhas = lista.filter(function(v){ return dataDeLocal(v.saida) < lim; }).reverse();
+  var prox = lista.filter(function(v){ return !v.ini && dataDeLocal(v.saida) >= lim; });
+  var velhas = lista.filter(function(v){ return v.fim || (!v.ini && dataDeLocal(v.saida) < lim); }).reverse();
   function item(v){
     var rota = [v.origem, v.destino].filter(Boolean).join(' → ') || 'Viagem';
-    return '<li class="viagem-item"><button type="button" class="viagem-botao" data-acao="viagem-abrir" data-id="' + esc(v.id) + '">' +
-      '<span class="viagem-rota">' + esc(rota) + '</span><span class="viagem-quando">' + fmtQuando(dataDeLocal(v.saida), agora) + ' · ' + fmtNum(v.km, 0) + ' km</span>' +
+    return '<li class="viagem-item"><button type="button" class="viagem-botao" data-acao="' + (v.fim ? 'viagem-resultado' : 'viagem-abrir') + '" data-id="' + esc(v.id) + '">' +
+      '<span class="viagem-rota">' + esc(rota) + '</span><span class="viagem-quando">' + fmtQuando(dataDeLocal(v.saida), agora) + ' · ' + fmtNum(v.km, 0) + ' km' + (v.fim ? ' · fechada' : '') + '</span>' +
       '<span class="viagem-abrir" aria-hidden="true">Abrir ›</span></button></li>';
   }
   return '<section class="cartao" aria-labelledby="t-viagens"><h2 id="t-viagens">🗺️ Minhas viagens</h2>' +
@@ -4465,7 +4561,8 @@ function viagemParaFrete(){
   if (!VIAGEM) return;
   var s = SIM || { modo:'total', volta:true, vale:'sim' };
   s.origem = VIAGEM.origem; s.destino = VIAGEM.destino; s.km = VIAGEM.km;
-  if (VIAGEM.ped) s.ped = VIAGEM.ped;
+  if (VIAGEM.ped || VIAGEM._r && VIAGEM._r.ped) s.ped = VIAGEM.ped || VIAGEM._r.ped;
+  s.vale = VIAGEM.vale ? 'sim' : s.vale;
   if (VIAGEM.porDia && VIAGEM._r){
     var dias = Math.max(1, Math.round(VIAGEM._r.noites + 1));
     s.outros = r2(VIAGEM.porDia * dias);
@@ -4499,6 +4596,7 @@ function textoViagem(){
   var r = VIAGEM._r;
   return '🗺️ Viagem' + (r.rota ? ' ' + r.rota : '') + ' (' + fmtNum(r.km, 0) + ' km)\n' +
     '💵 Levar pelo menos ' + brl(r.dinheiro) + '\n' +
+    (r.ped ? '🛣️ Pedágio ' + (r.estimado ? 'estimado ' : '') + brl(r.ped) + '\n' : '') +
     (r.litros ? '⛽ ' + fmtNum(r.litros, 0) + ' litros de diesel\n' : '') +
     '🏁 Chegada ' + r.chegada + (r.noites ? ', com ' + r.noites + (r.noites > 1 ? ' noites' : ' noite') + ' de descanso' : '') + '\n\n' +
     'Planejei no Boleia, app grátis do caminhoneiro: ' + enderecoSite();
@@ -4524,6 +4622,375 @@ function abrirPeloLink(){
   else if (h === 'imposto') mostrarAba('imposto', true);
   else if (h === 'direitos'){ mostrarAba('manual', true); setTimeout(function(){ var d = $('#direitos'); if (d) d.scrollIntoView({ block:'start' }); }, 50); }
   else if (h === 'custos'){ mostrarAba('caminhao', true); setTimeout(function(){ var c = $('#custo-km'); if (c) c.scrollIntoView({ block:'start' }); }, 50); }
+}
+
+
+/* =========================================================
+   CAMINHO: km, pedágio por eixo e placas de altura e largura
+   É SEMPRE uma recomendação. O app nunca diz que a carga passa: o mapa não tem todas as pontes e ruas.
+   Pedágios e placas: OpenStreetMap (ODbL), guardados no nosso site (estrada.json).
+   O caminho vem de um serviço aberto (config.js, "rotas"); vazio desliga e o motorista digita os km.
+   ========================================================= */
+var ESTRADA_DADOS, ESTRADA_CIDADES, ROTA_OCUPADA, ROTA_ULTIMA;
+
+function rotaLigada(){ return !!(window.BOLEIA_CONFIG && window.BOLEIA_CONFIG.rotas); }
+function baixarJson(nome){ return fetch(nome).then(function(r){ if (!r.ok) throw new Error('dados'); return r.json(); }); }
+function carregarCidades(){
+  if (!ESTRADA_CIDADES) ESTRADA_CIDADES = baixarJson('cidades.json').then(function(l){ return l.map(function(c){ return { nome:c[0], uf:c[1], lat:c[2], lon:c[3], chave:chaveCidade(c[0]) }; }); })
+    .catch(function(e){ ESTRADA_CIDADES = null; throw e; });
+  return ESTRADA_CIDADES;
+}
+function carregarEstrada(){
+  if (!ESTRADA_DADOS) ESTRADA_DADOS = baixarJson('estrada.json').catch(function(e){ ESTRADA_DADOS = null; throw e; });
+  return ESTRADA_DADOS;
+}
+function chaveCidade(t){ return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+/* "Porto Alegre, RS" -> a cidade; devolve { cidade } ou { erro } */
+function acharCidade(texto, lista){
+  var t = chaveCidade(texto), m = /^(.*) ([a-z]{2})$/.exec(t), uf = m && UFS.indexOf(m[2].toUpperCase()) >= 0 ? m[2].toUpperCase() : '', nome = uf ? m[1] : t;
+  var l = lista.filter(function(c){ return c.chave === nome && (!uf || c.uf === uf); });
+  if (!l.length && uf) l = lista.filter(function(c){ return c.chave === t; });
+  if (l.length === 1) return { cidade:l[0] };
+  if (!l.length) return { erro:'Não achei a cidade "' + texto + '". Confira o nome e escreva o estado junto. Exemplo: Porto Alegre, RS' };
+  return { erro:'Existe ' + l[0].nome + ' em mais de um estado (' + l.map(function(c){ return c.uf; }).join(', ') + '). Escreva o estado junto. Exemplo: ' + l[0].nome + ', ' + l[0].uf };
+}
+function sugerirCidades(campo){
+  var t = chaveCidade(campo.value); if (t.length < 3 || !rotaLigada()) return;
+  carregarCidades().then(function(l){
+    var d = $('#lista-cidades'); if (!d) return;
+    d.innerHTML = l.filter(function(c){ return c.chave.indexOf(t) === 0; }).slice(0, 8).map(function(c){ return '<option value="' + esc(c.nome + ', ' + c.uf) + '">'; }).join('');
+  }).catch(function(){});
+}
+
+function decodificarCaminho(s){
+  var o = [], i = 0, la = 0, lo = 0;
+  function n(){ var r = 0, sh = 0, b; do { b = s.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32); return r & 1 ? ~(r >> 1) : r >> 1; }
+  while (i < s.length){ la += n(); lo += n(); o.push([la / 1e6, lo / 1e6]); }
+  return o;
+}
+/* Quais pontos ficam em cima do caminho (até "raio" metros), com o km e o rumo da viagem naquele lugar */
+function pontosNoCaminho(caminho, pontos, raio){
+  var cel = {}, melhor = {}, andou = 0, G = 20;
+  pontos.forEach(function(p, i){ var k = Math.floor(p[0] * G) + '|' + Math.floor(p[1] * G); (cel[k] = cel[k] || []).push(i); });
+  for (var i = 1; i < caminho.length; i++){
+    var a = caminho[i - 1], b = caminho[i], c = Math.cos(a[0] * Math.PI / 180), dx = (b[1] - a[1]) * 111320 * c, dy = (b[0] - a[0]) * 110570, L = Math.hypot(dx, dy);
+    if (!L) continue;
+    var margem = 0.0005;
+    for (var y = Math.floor((Math.min(a[0], b[0]) - margem) * G); y <= Math.floor((Math.max(a[0], b[0]) + margem) * G); y++)
+      for (var x = Math.floor((Math.min(a[1], b[1]) - margem) * G); x <= Math.floor((Math.max(a[1], b[1]) + margem) * G); x++)
+        (cel[y + '|' + x] || []).forEach(function(j){
+          var p = pontos[j], px = (p[1] - a[1]) * 111320 * c, py = (p[0] - a[0]) * 110570, t = Math.max(0, Math.min(1, (px * dx + py * dy) / L / L)), d = Math.hypot(px - t * dx, py - t * dy);
+          if (d <= raio && (!melhor[j] || d < melhor[j].d)) melhor[j] = { i:j, d:d, km:(andou + t * L) / 1000, rumo:(Math.atan2(dx, dy) * 180 / Math.PI + 360) % 360 };
+        });
+    andou += L;
+  }
+  return Object.keys(melhor).map(function(k){ return melhor[k]; }).sort(function(a, b){ return a.km - b.km; });
+}
+function difRumo(a, b){ var d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; }
+/* No mapa, o "rumo" do pedágio é para onde a cabine olha: de frente para quem vem. */
+function pedagiosDoCaminho(caminho, lista){
+  var r = [];
+  pontosNoCaminho(caminho, lista, 8).forEach(function(a){
+    var p = lista[a.i];
+    if (p[3] === 0 && p[4] === 0) return;   /* cabine que não cobra */
+    if (p[2].length && !p[2].some(function(d){ return difRumo(d + 180, a.rumo) <= 60; })) return;
+    var u = r[r.length - 1];
+    if (u && a.km - u.km < 1){ if (u.sem < 0 && p[3] >= 0){ u.sem = p[3]; u.fds = p[4]; u.nome = p[5]; } return; }   /* várias cabines da mesma praça */
+    r.push({ km:Math.round(a.km), nome:p[5], sem:p[3], fds:p[4] });
+  });
+  return r;
+}
+function limitesDoCaminho(caminho, lista){
+  var r = [];
+  pontosNoCaminho(caminho, lista, 6).forEach(function(a){
+    var p = lista[a.i];
+    if (p[2] >= 0){ var d = difRumo(a.rumo, p[2]); if (Math.min(d, 180 - d) > 30) return; }   /* rua que só cruza por cima ou por baixo */
+    var u = r[r.length - 1];
+    if (u && a.km - u.km < 1 && u.alt === p[3] && u.larg === p[4]) return;
+    r.push({ km:Math.round(a.km), alt:p[3], larg:p[4], lat:p[0], lon:p[1] });
+  });
+  return r;
+}
+function pedirCaminho(de, para, medidas, tipo){
+  var opc = { height:2, width:2, length:10, weight:10 };
+  if (medidas){ opc.height = medidas.altura; opc.width = medidas.largura; }
+  var corpo = { locations:[{ lat:de.lat, lon:de.lon }, { lat:para.lat, lon:para.lon }], costing:tipo || 'truck', units:'kilometers', directions_type:'none' };
+  if (corpo.costing === 'truck') corpo.costing_options = { truck:opc };
+  var parar = new AbortController(), rel = setTimeout(function(){ parar.abort(); }, 25000);
+  return fetch(window.BOLEIA_CONFIG.rotas + '/route', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(corpo), signal:parar.signal, credentials:'omit' })
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok || !j.trip){ var e = new Error('rota'); e.semCaminho = j.error_code === 442 || j.error_code === 171; throw e; } return j.trip; }); })
+    .then(function(t){ clearTimeout(rel); return { km:t.summary.length, caminho:t.legs.reduce(function(l, x){ return l.concat(decodificarCaminho(x.shape)); }, []) }; }, function(e){ clearTimeout(rel); throw e; });
+}
+function esperar(ms){ return new Promise(function(ok){ setTimeout(ok, ms); }); }
+function baixos(limites, m, folga){ return limites.filter(function(l){ return (l.alt && l.alt < m.altura + folga) || (l.larg && l.larg < m.largura + (folga ? 0.1 : 0)); }); }
+
+/* Calcula o caminho; m = { altura, largura } em metros */
+function calcularCaminho(origem, destino, m){
+  var restrito = false;
+  return Promise.all([carregarCidades(), carregarEstrada()]).then(function(d){
+    var de = acharCidade(origem, d[0]), para = acharCidade(destino, d[0]);
+    if (de.erro || para.erro){ var e = new Error('cidade'); e.aviso = de.erro || para.erro; throw e; }
+    if (de.cidade === para.cidade){ var e2 = new Error('cidade'); e2.aviso = 'A saída e a chegada são a mesma cidade. Para viagem dentro da cidade, digite os km.'; throw e2; }
+    return pedirCaminho(de.cidade, para.cidade).catch(function(e){
+      if (!e.semCaminho) throw e;
+      restrito = true;   /* centro com caminhão proibido: usa o caminho comum e avisa */
+      return esperar(1100).then(function(){ return pedirCaminho(de.cidade, para.cidade, null, 'auto'); });
+    }).then(function(r){
+      var rota = { origem:de.cidade.nome + ', ' + de.cidade.uf, destino:para.cidade.nome + ', ' + para.cidade.uf, km:Math.max(1, Math.round(r.km)), altura:m.altura, largura:m.largura, mapa:d[1].data, restrito:restrito, desvio:null,
+                   ped:pedagiosDoCaminho(r.caminho, d[1].pedagios), lim:baixos(limitesDoCaminho(r.caminho, d[1].limites), m, 0.2) };
+      if (!baixos(rota.lim, m, 0).length) return rota;
+      return esperar(1100).then(function(){ return pedirCaminho(de.cidade, para.cidade, m); }).then(function(x){
+        if (!baixos(limitesDoCaminho(x.caminho, d[1].limites), m, 0).length) rota.desvio = Math.max(0, Math.round(x.km) - rota.km);
+        return rota;
+      }).catch(function(){ return rota; });
+    });
+  }).then(normalizarRota);
+}
+function normalizarRota(r){
+  if (!r || typeof r !== 'object' || !numV(r.km, 1, 10000)) return null;
+  function l(x, n){ return Array.isArray(x) ? x.slice(0, n).filter(function(i){ return i && typeof i === 'object'; }) : []; }
+  return { origem:str(r.origem).slice(0, 80), destino:str(r.destino).slice(0, 80), km:Math.round(+r.km), altura:numV(r.altura, 1, 7) || 4.4, largura:numV(r.largura, 1, 7) || 2.6,
+    mapa:ehISO(r.mapa) ? r.mapa : '', restrito:!!r.restrito, desvio:numV(r.desvio, 0, 10000),
+    ped:l(r.ped, 80).map(function(p){ var s = numV(p.sem, 0, 10000), f = numV(p.fds, 0, 10000); return { km:numV(p.km, 0, 10000) || 0, nome:str(p.nome).slice(0, 60), sem:s === null ? -1 : s, fds:f === null ? -1 : f }; }),
+    lim:l(r.lim, 40).map(function(p){ return { km:numV(p.km, 0, 10000) || 0, alt:numV(p.alt, 0, 9) || 0, larg:numV(p.larg, 0, 9) || 0, lat:numV(p.lat, -40, 10) || 0, lon:numV(p.lon, -80, -30) || 0 }; }) };
+}
+/* Pedágio: soma da tarifa por eixo × eixos no chão. Sábado e domingo têm outra tarifa em algumas praças. */
+function pedagioDaRota(rota, eixos, saida){
+  if (!rota) return null;
+  var fds = saida && (saida.getDay() === 0 || saida.getDay() === 6), soma = 0, sem = 0;
+  rota.ped.forEach(function(p){ var t = fds ? p.fds : p.sem; if (t < 0) sem++; else soma += t; });
+  return { valor:r2(soma * eixos / 100), porEixo:r2(soma / 100), pracas:rota.ped.length, semTarifa:sem };
+}
+function fmtMetro(m){ return fmtNum(m, 2) + ' m'; }
+function linkPonto(l){ return 'https://www.google.com/maps/search/?api=1&query=' + l.lat + '%2C' + l.lon; }
+function diasDoMapa(rota){ return rota.mapa ? Math.floor((Date.now() - dataDeISO(rota.mapa)) / 864e5) : 0; }
+
+function pedagioHtml(rota, eixos, saida){
+  var p = pedagioDaRota(rota, eixos, saida); if (!p) return '';
+  var h = '<div class="cartao-mini rota-ped"><span class="rotulo">🛣️ Pedágio estimado</span><strong>' + (p.pracas ? brl(p.valor) : 'nenhum no mapa') + '</strong>' +
+    (p.pracas ? '<small>' + p.pracas + (p.pracas > 1 ? ' praças' : ' praça') + ' × ' + eixos + ' eixos (' + brl(p.porEixo) + ' por eixo)</small>' : '') + '</div>';
+  if (p.semTarifa) h += '<div class="alerta alerta-ambar"><p>⚠️ ' + (p.semTarifa > 1 ? p.semTarifa + ' pedágios deste caminho estão' : 'Um pedágio deste caminho está') + ' sem valor no mapa. <strong>O total pode ser maior.</strong></p></div>';
+  if (p.pracas) h += '<details class="mais"><summary>Ver as praças</summary><ul class="lista-pracas">' + rota.ped.map(function(x){
+      var t = saida && (saida.getDay() === 0 || saida.getDay() === 6) ? x.fds : x.sem;
+      return '<li><span>km ' + fmtNum(x.km, 0) + ' · ' + esc(x.nome) + '</span><strong>' + (t < 0 ? 'sem valor' : brl(t * eixos / 100)) + '</strong></li>'; }).join('') + '</ul></details>';
+  return h + '<p class="ajuda">Estimativa pelos eixos que vão no chão. Tarifas copiadas do mapa aberto em ' + fmtData(rota.mapa) + ', que pode estar atrasado' + (diasDoMapa(rota) > 90 ? ' (<strong>a cópia já tem mais de 3 meses</strong>)' : '') + '. Confira no site da concessionária.</p>';
+}
+function alturaHtml(rota){
+  var m = { altura:rota.altura, largura:rota.largura }, ruins = baixos(rota.lim, m, 0), perto = rota.lim.filter(function(l){ return ruins.indexOf(l) < 0; }), h = '<h3>📏 Altura e largura no caminho</h3>';
+  if (m.altura > 4.4 || m.largura > 2.6) h += '<div class="alerta alerta-vermelho"><p><strong>' + (m.altura > 4.4 ? 'Altura acima de 4,40 m' : 'Largura acima de 2,60 m') + ': precisa de autorização especial (AET).</strong> Peça ao órgão da rodovia antes de sair.</p></div>';
+  function item(l){
+    var q = [l.alt && l.alt < m.altura + 0.2 ? 'altura ' + fmtMetro(l.alt) : '', l.larg && l.larg < m.largura + 0.1 ? 'largura ' + fmtMetro(l.larg) : ''].filter(Boolean).join(' e ');
+    return '<li><span>Perto do km ' + fmtNum(l.km, 0) + ': placa de <strong>' + q + '</strong></span><a href="' + esc(linkPonto(l)) + '" target="_blank" rel="noopener">Ver no mapa</a></li>';
+  }
+  if (ruins.length) h += '<div class="alerta alerta-vermelho" id="rota-alerta"><p><strong>🔴 Atenção: há placa menor que o seu caminhão</strong> (' + fmtMetro(m.altura) + ' de altura, ' + fmtMetro(m.largura) + ' de largura).</p><ul class="lista-limites">' + ruins.map(item).join('') + '</ul>' +
+    '<p>' + (rota.desvio !== null ? 'O mapa mostra um caminho que desvia dessas placas, ' + (rota.desvio < 2 ? 'com quase a mesma distância' : 'com cerca de <strong>' + fmtNum(rota.desvio, 0) + ' km a mais</strong>') + '. ' : '') + 'O Google Maps e o Waze não sabem a sua altura. Combine o caminho com quem conhece a região.</p></div>';
+  if (perto.length) h += '<div class="alerta alerta-ambar"><p><strong>🟡 Passa apertado:</strong> a folga é de menos de 20 cm na altura ou 10 cm na largura.</p><ul class="lista-limites">' + perto.map(item).join('') + '</ul></div>';
+  if (rota.restrito) h += '<div class="alerta alerta-ambar"><p>⚠️ Há rua com <strong>restrição para caminhão</strong> perto da saída ou da chegada. Pergunte ao cliente por onde o caminhão entra.</p></div>';
+  if (!ruins.length && !perto.length) h += '<div class="alerta alerta-azul"><p><strong>Não achei placa baixa ou estreita marcada no mapa.</strong> Isso <strong>não garante</strong> que o caminhão passa.</p></div>';
+  return h + recomendacaoHtml();
+}
+function recomendacaoHtml(){
+  return '<div class="recomendacao"><p><strong>Isto é só uma recomendação.</strong> Muitas pontes, fios, árvores e ruas estreitas não estão no mapa, e a conta vai de centro a centro das cidades.</p>' +
+    '<p>Antes de sair: <strong>meça a carga</strong>, pergunte ao cliente sobre a rua da entrega e siga sempre <strong>as placas da estrada</strong>. Na dúvida, pare e não passe.</p></div>' +
+    '<p class="ajuda">Mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> e colaboradores (ODbL). <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Avisar erro no mapa</a>. Caminho: Valhalla, FOSSGIS.</p>';
+}
+
+/* ---------- Tela: passo 2 da viagem ---------- */
+function campoMedidas(v){
+  var p = S.perfil;
+  return '<div class="grade-2">' +
+      campoNumero('v-eixos', 'Eixos no chão', v.eixos || p.eixos || '', 'Ex.: 3', 'Conte só os que vão rodar. Eixo erguido não conta.') +
+      campoNumero('v-altura', 'Altura com a carga (metros)', v.altura || p.altura || '', 'Ex.: 4,20', 'Do chão até o ponto mais alto. Meça com a carga.') +
+    '</div>' + campoNumero('v-largura', 'Largura com a carga (metros)', v.largura || p.largura || '', 'Em branco, uso 2,60');
+}
+function lerMedidas(){
+  function n(id){ var x = lerValor(($('#' + id) || {}).value || ''); return isNaN(x) ? null : x; }
+  function metro(x){ return x !== null && x >= 100 ? x / 100 : x; }   /* 420 = 4,20 m */
+  return { eixos:numV(lerInteiro(($('#v-eixos') || {}).value || ''), 2, 12), altura:numV(metro(n('v-altura')), 1.5, 7), largura:numV(metro(n('v-largura')), 1.5, 7) };
+}
+function errosMedidas(m){
+  var e = [];
+  if (!m.eixos) e.push('Digite quantos eixos vão no chão (de 2 a 12).');
+  if (!m.altura) e.push('Digite a altura com a carga, em metros. Exemplo: 4,20');
+  if (($('#v-largura').value || '').trim() && !m.largura) e.push('Confira a largura, em metros. Exemplo: 2,60');
+  return e;
+}
+function calcularRotaTela(){
+  if (ROTA_OCUPADA || !FORM || FORM.tipo !== 'viagem') return;
+  if (!online()) return mostrarErro('v-erro', ['Sem internet agora. Digite os km e o pedágio, ou tente de novo quando tiver sinal.']);
+  var m = lerMedidas(), e = errosMedidas(m), o = $('#v-origem').value.trim(), d = $('#v-destino').value.trim();
+  if (!o) e.unshift('Volte e escreva de onde você sai.');
+  if (e.length) return mostrarErro('v-erro', e);
+  $('#v-erro').innerHTML = ''; m.largura = m.largura || 2.6;
+  if (!S.perfil.cienteRota){
+    return confirmar({ titulo:'Antes de usar', texto:'O pedágio, a altura e a largura são <strong>só uma recomendação</strong>. O mapa não tem todas as pontes, fios e ruas estreitas. <strong>Meça a carga e siga as placas.</strong> A decisão de passar é sempre sua.<br><br>Para achar o caminho, o app manda as duas cidades e as medidas ao serviço de mapas, <strong>sem o seu nome</strong>.', sim:'Entendi', nao:'Voltar' })
+      .then(function(ok){ if (!ok) return; S.perfil.cienteRota = Date.now(); salvar(); calcularRotaTela(); });
+  }
+  var b = $('#v-calc-rota'), meu = FORM; ROTA_OCUPADA = true; b.disabled = true; b.textContent = 'Calculando...';
+  calcularCaminho(o, d, m).then(function(r){
+    S.perfil.eixos = m.eixos; S.perfil.altura = m.altura; S.perfil.largura = m.largura; salvar();
+    if (FORM !== meu || !$('#v-km')) return;
+    if (semMudar(o, d)){ $('#v-origem').value = r.origem; $('#v-destino').value = r.destino; }
+    meu.rota = r; $('#v-km').value = milhar(r.km); mostrarRotaTela(r, m.eixos);
+  }).catch(function(x){
+    if (FORM !== meu || !$('#v-erro')) return;
+    mostrarErro('v-erro', [x.aviso || 'O serviço de mapas não respondeu. Tente de novo daqui a pouco, ou digite os km e o pedágio.']);
+  }).then(function(){ ROTA_OCUPADA = false; var y = $('#v-calc-rota'); if (y){ y.disabled = false; y.textContent = '🛣️ Calcular km, pedágio e altura'; } });
+}
+function semMudar(o, d){ return $('#v-origem').value.trim() === o && $('#v-destino').value.trim() === d; }
+function mostrarRotaTela(r, eixos){
+  var c = $('#v-rota'); if (!c) return;
+  c.innerHTML = '<div class="cartao-mini"><span class="rotulo">🚚 Caminho</span><strong>' + fmtNum(r.km, 0) + ' km</strong><small>de centro a centro</small></div>' + pedagioHtml(r, eixos, null) + alturaHtml(r);
+}
+/* Mudou a cidade ou a medida depois de calcular: tira o resultado velho da tela, para ninguém seguir aviso errado */
+function conferirRota(){
+  var r = FORM && FORM.rota, c = $('#v-rota'); if (!r || !c) return;
+  var o = $('#v-origem').value.trim(), d = $('#v-destino').value.trim(), m = lerMedidas();
+  if (rotaValida(r, o, d, m)){ if (m.eixos) mostrarRotaTela(r, m.eixos); return; }
+  if (chaveCidade(r.origem) !== chaveCidade(o) || chaveCidade(r.destino) !== chaveCidade(d)){ if (lerInteiro($('#v-km').value) === r.km) $('#v-km').value = ''; }
+  FORM.rota = null;
+  c.innerHTML = '<div class="alerta alerta-ambar"><p>Você mudou a cidade ou a medida. Toque em <strong>Calcular</strong> de novo.</p></div>';
+}
+/* O caminho calculado só vale para a mesma viagem e as mesmas medidas */
+function rotaValida(r, origem, destino, m){
+  return r && chaveCidade(r.origem) === chaveCidade(origem) && chaveCidade(r.destino) === chaveCidade(destino) && r.altura === (m.altura || r.altura) && r.largura === (m.largura || 2.6) ? r : null;
+}
+
+
+/* =========================================================
+   COMECEI / CHEGUEI: previsto e real
+   O previsto nunca vira gasto. O real vem só do que foi anotado no caderno entre a saída e a chegada.
+   Desgaste (pneus, oficina, seguro) não tem "real" por viagem e fica fora da comparação.
+   ========================================================= */
+var FORA_DA_VIAGEM;   /* seguro, documentos e DAS não são gastos da viagem */
+function viagemPorId(id){ return S.viagens.filter(function(x){ return x.id === id; })[0]; }
+function rotaTxt(v){ return [v.origem, v.destino].filter(Boolean).join(' → ') || 'Viagem'; }
+function viagemAndando(){ return S.viagens.filter(function(v){ return v.ini && !v.fim; })[0]; }
+function normalizarPonto(p){ return p && typeof p === 'object' && numV(p.km, 1, 9999999) && ehISO(p.data) ? { km:Math.round(+p.km), data:p.data, em:quandoUpd(p.em) || 1 } : null; }
+function normalizarPrevisto(p){
+  if (!p || typeof p !== 'object') return null;
+  var r = {}; ['km','litros','kml','diesel','ped','comida'].forEach(function(k){ r[k] = numV(p[k], 0, 1000000); }); r.vale = !!p.vale; return r;
+}
+function gastosDaViagem(v, comFora){
+  FORA_DA_VIAGEM = ['seguro', 'documentos', 'das'];
+  if (!v || !v.ini) return [];
+  var ate = v.fim ? v.fim.data : hojeISO();
+  return S.lanc.filter(function(l){
+    if (l.tipo !== 'gasto' || FORA_DA_VIAGEM.indexOf(l.categoria) >= 0 || l.data < v.ini.data || l.data > ate) return false;
+    if (l.data === v.ini.data && l.criado < v.ini.em) return false;   /* anotado antes de sair: é da viagem anterior */
+    if (v.fim && l.data === v.fim.data && S.viagens.some(function(w){ return w.ini && w.id !== v.id && w.ini.em > v.ini.em && w.ini.data <= l.data && l.criado >= w.ini.em; })) return false;
+    return comFora || v.fora.indexOf(l.id) < 0;
+  });
+}
+/* Junta previsto e real. "falta" = não anotou nada desse tipo: não dá para dizer que economizou. */
+function compararViagem(v){
+  var g = gastosDaViagem(v), p = v.prev || {}, km = v.fim ? v.fim.km - v.ini.km : null;
+  function tot(cats){ return soma(g.filter(function(l){ return cats.indexOf(l.categoria) >= 0; })); }
+  var litros = r2(g.filter(function(l){ return l.categoria === 'diesel'; }).reduce(function(t, l){ return t + (+l.litros || 0); }, 0));
+  var semLitros = g.some(function(l){ return l.categoria === 'diesel' && !(l.litros > 0); });
+  var linhas = [ { id:'diesel', nome:'Diesel', prev:p.diesel, real:tot(['diesel']) }, { id:'pedagio', nome:'Pedágio', prev:p.vale ? 0 : p.ped, real:tot(['pedagio']) },
+                 { id:'outros', nome:'Comida e outros', prev:p.comida, real:tot(['outros']) }, { id:'conserto', nome:'Pneu e oficina', prev:0, real:tot(['pneus', 'oficina']) } ];
+  linhas.forEach(function(l){ l.falta = l.prev > 0 && !l.real; l.semPrev = l.prev === null || l.prev === undefined; l.dif = l.falta || l.semPrev ? null : r2(l.real - l.prev); });
+  linhas = linhas.filter(function(l){ return l.prev > 0 || l.real > 0; });
+  var ok = linhas.filter(function(l){ return l.dif !== null; }), sp = ok.reduce(function(t, l){ return t + l.prev; }, 0), sr = ok.reduce(function(t, l){ return t + l.real; }, 0);
+  var completo = ok.length === linhas.length && linhas.some(function(l){ return l.prev > 0; });
+  return { linhas:linhas, km:km, kmPrev:p.km, litros:litros, kml:km > 0 && litros > 0 && !semLitros ? km / litros : null, kmlPrev:p.kml, real:soma(g), prevTotal:r2(sp), realTotal:r2(sr), dif:r2(sr - sp),
+           erro:completo && sp > 0 ? Math.abs(sr - sp) / sp : null, faltas:linhas.filter(function(l){ return l.falta; }), itens:g };
+}
+
+function perguntarKm(titulo, texto, acao, kmPadrao){
+  abrirModal('<div class="modal-topo"><h2 id="m-tit" tabindex="-1">' + titulo + '</h2><button type="button" class="btn btn-claro fechar" data-acao="fechar-modal" aria-label="Fechar">✕</button></div>' + texto +
+    campoNumero('vc-km', 'KM do painel agora', kmPadrao || '', 'Ex.: 412.800') + '<div id="vc-erro" class="erro" role="alert"></div>' +
+    '<div class="modal-botoes"><button type="button" class="btn btn-verde btn-largo" data-acao="' + acao + '">' + titulo + '</button><button type="button" class="btn btn-claro btn-largo" data-acao="fechar-modal">Agora não</button></div>');
+}
+function comecarViagem(id){
+  var v = viagemPorId(id); if (!v || v.ini) return;
+  var outra = viagemAndando();
+  if (outra){ aviso('Já tem viagem em andamento', 'Primeiro toque em <strong>Cheguei</strong> na viagem ' + esc(rotaTxt(outra)) + '.'); return; }
+  perguntarKm('🚚 Comecei a viagem', '<p>' + esc(rotaTxt(v)) + '. Encha o tanque antes de sair: assim a conta do diesel sai certa.</p>', 'viagem-comecar-ok');
+  FORM = { tipo:'viagem-km', id:id };
+}
+function kmDigitado(){ var k = lerInteiro($('#vc-km').value); return k > 0 && k < 10000000 ? k : null; }
+function anotarKm(km){ if (S.caminhao.km === null || km >= S.caminhao.km){ S.caminhao.km = km; S.caminhao.kmData = hojeISO(); } }
+function confirmarComeco(){
+  var v = viagemPorId(FORM.id), km = kmDigitado(); if (!v) return;
+  if (!km) return mostrarErro('vc-erro', ['Digite o KM que aparece no painel.']);
+  var ck = custoPorKm(), e = entradaDaViagem(v, ck), r = contaViagem(e, ck);
+  v.prev = { km:v.km, litros:r.litros, kml:e.kml, diesel:r.diesel, ped:e.ped, comida:r2(r.comida + e.extra), vale:e.vale };
+  v.ini = { km:km, data:hojeISO(), em:Date.now() }; v.fim = null; v.fora = [];
+  anotarKm(km); salvar(); fecharModal(true); render(); toast('Boa viagem! Anote o diesel e o pedágio como sempre.');
+}
+function chegarViagem(id){
+  var v = viagemPorId(id); if (!v || !v.ini || v.fim) return;
+  perguntarKm('🏁 Cheguei', '<p>' + esc(rotaTxt(v)) + '. Você saiu com <strong>' + fmtKm(v.ini.km) + '</strong>.</p><p>Se puder, encha o tanque e anote esse diesel antes de tocar em Cheguei.</p>', 'viagem-chegar-ok');
+  FORM = { tipo:'viagem-km', id:id };
+}
+function confirmarChegada(){
+  var v = viagemPorId(FORM.id), km = kmDigitado(); if (!v) return;
+  if (!km || km <= v.ini.km) return mostrarErro('vc-erro', ['O KM da chegada tem que ser maior que ' + fmtKm(v.ini.km) + '.']);
+  if (km - v.ini.km > 20000) return mostrarErro('vc-erro', ['Deu mais de 20.000 km de viagem. Confira o KM do painel.']);
+  v.fim = { km:km, data:hojeISO(), em:Date.now() }; anotarKm(km); salvar(); fecharModal(true); render(); mostrarPrevistoReal(v.id);
+}
+function difTxt(l){ return l.falta ? 'não anotado' : l.semPrev ? 'sem previsão' : Math.abs(l.dif) < 1 ? 'Igual ao previsto' : brl(Math.abs(l.dif)) + (l.dif > 0 ? ' a mais' : ' a menos'); }
+function notaTxt(c){
+  if (c.erro === null) return '⚪ Faltam anotações para comparar tudo';
+  return c.erro <= 0.05 ? '🟢 A previsão acertou' : c.erro <= 0.15 ? '🟡 A previsão chegou perto' : '🔴 A previsão ficou longe';
+}
+function frasesResultado(v, c){
+  var f = [];
+  if (c.kmPrev && c.km && Math.abs(c.km - c.kmPrev) >= Math.max(10, c.kmPrev * 0.02)) f.push('Rodou ' + fmtNum(Math.abs(c.km - c.kmPrev), 0) + ' km a ' + (c.km > c.kmPrev ? 'mais' : 'menos') + ' que o previsto.');
+  if (c.kml && c.kmlPrev && Math.abs(c.kml - c.kmlPrev) >= 0.05) f.push('Fez ' + fmtNum(c.kml, 2) + ' km por litro. O plano usou ' + fmtNum(c.kmlPrev, 2) + '.');
+  c.faltas.forEach(function(l){ f.push(l.nome + ': não achei anotação. Se gastou, anote no Caderno com a data da viagem.'); });
+  return f;
+}
+/* Depois de 3 viagens fechadas com diesel: o consumo real das últimas 5 */
+function consumoDasViagens(){
+  var l = S.viagens.filter(function(v){ return v.ini && v.fim; }).map(compararViagem).filter(function(c){ return c.kml >= 0.8 && c.kml <= 15; }).slice(-5);
+  if (l.length < 3) return null;
+  return { n:l.length, kml:r2(l.reduce(function(t, c){ return t + c.km; }, 0) / l.reduce(function(t, c){ return t + c.litros; }, 0)) };
+}
+function mostrarPrevistoReal(id){
+  var v = viagemPorId(id); if (!v || !v.ini) return;
+  var c = compararViagem(v), fr = frasesResultado(v, c), ap = v.fim ? consumoDasViagens() : null, atual = custoPorKm().kml.v, todos = gastosDaViagem(v, true);
+  abrirModal('<div class="modal-topo"><h2 id="m-tit" tabindex="-1">📊 Previsto e real</h2><button type="button" class="btn btn-claro fechar" data-acao="fechar-modal" aria-label="Fechar">✕</button></div>' +
+    '<p style="font-size:21px;font-weight:800">' + esc(rotaTxt(v)) + '</p>' +
+    (v.fim ? '<p class="nota-viagem">' + notaTxt(c) + '</p>' : '<p class="nota-viagem">🚚 Viagem em andamento: gastou ' + brl(c.real) + ' até agora</p>') +
+    '<ul class="lista-comparar">' + c.linhas.map(function(l){ return '<li class="' + (l.dif > 1 ? 'mais' : l.dif !== null && l.dif < -1 ? 'menos' : '') + '"><strong>' + l.nome + '</strong><span>Previsto <b>' + (l.semPrev ? '—' : brl(l.prev)) + '</b></span><span>Real <b>' + (l.falta ? '—' : brl(l.real)) + '</b></span><em>' + difTxt(l) + '</em></li>'; }).join('') +
+      (c.km ? '<li><strong>Km</strong><span>Previsto <b>' + fmtNum(c.kmPrev || v.km, 0) + '</b></span><span>Real <b>' + fmtNum(c.km, 0) + '</b></span><em>' + (c.kml ? fmtNum(c.kml, 2) + ' km por litro' : '') + '</em></li>' : '') + '</ul>' +
+    (fr.length ? '<ul class="frases">' + fr.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    (v.fim && v.frete ? '<div class="caixa-lucro"><span class="rotulo">Frete menos o que gastou na viagem</span><span class="valor-gigante">' + brl(v.frete - c.real) + '</span><p class="ajuda" style="margin:4px 0 0">Ainda sem descontar o desgaste do caminhão.</p></div>' : '') +
+    (ap && (!atual || Math.abs(ap.kml - atual) / ap.kml > 0.03) ? '<div class="alerta alerta-azul"><p>Nas últimas ' + ap.n + ' viagens, o caminhão fez <strong>' + fmtNum(ap.kml, 2) + ' km por litro</strong>. Usar esse número nos próximos planos?</p><button type="button" class="btn btn-azul" data-acao="viagem-consumo" data-valor="' + ap.kml + '">Usar ' + fmtNum(ap.kml, 2) + '</button></div>' : '') +
+    (todos.length ? '<details class="mais"' + (FORM && FORM.itens ? ' open' : '') + '><summary>Gastos desta viagem (' + c.itens.length + ')</summary><ul class="lista-pracas">' + todos.map(function(l){ var fora = v.fora.indexOf(l.id) >= 0;
+      return '<li' + (fora ? ' class="fora"' : '') + '><span>' + fmtData(l.data).slice(0, 5) + ' · ' + esc(nomeCat(l.categoria)) + ' · ' + brl(l.valor) + '</span><button type="button" class="btn-link" data-acao="viagem-item" data-id="' + esc(v.id) + '" data-valor="' + esc(l.id) + '">' + (fora ? 'Pôr de volta' : 'Não é desta viagem') + '</button></li>'; }).join('') + '</ul></details>' : '') +
+    '<p class="ajuda">O diesel sai aproximado se o tanque não estava cheio na saída e na chegada.</p>' +
+    '<div class="modal-botoes">' + (v.fim ? '<button type="button" class="btn btn-whats btn-largo" data-acao="compartilhar-resultado" data-id="' + esc(v.id) + '">📲 Mandar no WhatsApp</button>' : '<button type="button" class="btn btn-verde btn-largo" data-acao="viagem-chegar" data-id="' + esc(v.id) + '">🏁 Cheguei</button>') +
+      '<button type="button" class="btn btn-claro btn-largo" data-acao="viagem-abrir" data-id="' + esc(v.id) + '">🗺️ Ver o plano</button><button type="button" class="btn btn-claro btn-largo" data-acao="fechar-modal">Fechar</button></div>');
+  FORM = { tipo:'resultado' };
+}
+function alternarItem(id, lancId){
+  var v = viagemPorId(id); if (!v) return;
+  var i = v.fora.indexOf(lancId); if (i >= 0) v.fora.splice(i, 1); else v.fora.push(lancId);
+  salvar(); render(); FORM = { tipo:'resultado', itens:true }; mostrarPrevistoReal(id);
+}
+function usarConsumo(kml){
+  if (!(kml >= 0.8 && kml <= 15)) return;
+  S.custos.consumo = r2(kml); salvar(); fecharModal(true); render(); toast('Próximos planos com ' + fmtNum(kml, 2) + ' km por litro');
+}
+function textoResultado(id){
+  var v = viagemPorId(id); if (!v || !v.ini) return ''; var c = compararViagem(v);
+  return '📊 Viagem ' + rotaTxt(v) + (c.km ? ' (' + fmtNum(c.km, 0) + ' km)' : '') + '\n' + c.linhas.map(function(l){ return l.nome + ': previsto ' + (l.semPrev ? 'sem valor' : brl(l.prev)) + ', real ' + (l.falta ? 'não anotado' : brl(l.real)); }).join('\n') +
+    (c.kml ? '\nFez ' + fmtNum(c.kml, 2) + ' km por litro' : '') + '\n\nBoleia, app grátis do caminhoneiro: ' + enderecoSite();
+}
+/* Pedágio pago na última vez nesta mesma rota */
+function ultimoPedagio(origem, destino){
+  var l = S.viagens.filter(function(v){ return v.fim && chaveCidade(v.origem) === chaveCidade(origem) && chaveCidade(v.destino) === chaveCidade(destino); }).sort(function(a, b){ return b.fim.em - a.fim.em; });
+  for (var i = 0; i < l.length; i++){ var t = soma(gastosDaViagem(l[i]).filter(function(x){ return x.categoria === 'pedagio'; })); if (t) return { valor:t, data:l[i].fim.data }; }
+  return null;
+}
+function andandoHtml(){
+  var v = viagemAndando(); if (!v) return '';
+  return '<section class="cartao viagem-andando" aria-labelledby="t-and"><h2 id="t-and">🚚 Viagem em andamento</h2><p><strong>' + esc(rotaTxt(v)) + '</strong><br>Gastou ' + brl(soma(gastosDaViagem(v))) + ' desde ' + fmtData(v.ini.data).slice(0, 5) + '.</p>' +
+    '<div class="fila-botoes coluna"><button type="button" class="btn btn-verde btn-largo" data-acao="viagem-chegar" data-id="' + esc(v.id) + '">🏁 Cheguei</button><button type="button" class="btn btn-claro btn-largo" data-acao="viagem-resultado" data-id="' + esc(v.id) + '">Ver os gastos até agora</button></div></section>';
 }
 
 

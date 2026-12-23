@@ -7,6 +7,8 @@
       Para ligar: cobranca: true e os links de pagamento da Hotmart em checkout. */
 window.BOLEIA_CONFIG = {
   firebase: { apiKey: 'AIzaSyCVFjYWNKc9sIj8UA-rsPbzqQcUAazU7gw', projeto: 'boleia-518612', googleId: '571105024129-u9klvs2r5gvf1ib56f7r0t2bbb58vdfm.apps.googleusercontent.com' },
+  /* Caminho da viagem: serviço aberto e voluntário (termos: poucos acessos, uso extra). '' desliga; o motorista digita os km. */
+  rotas: 'https://valhalla1.openstreetmap.de',
   cobranca: false,
   checkout: { anual: '', mensal: '' },
   precos: { anual: 'R$ 179,00', mensal: 'R$ 19,90 por mês' },
